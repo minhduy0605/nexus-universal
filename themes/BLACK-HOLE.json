@@ -6,39 +6,34 @@
   "accentColor": "#fb923c",
   "accentRgb": "251, 146, 60",
   "secondaryColor": "#facc15",
-  "description": "Hố đen Gargantua với chân trời sự kiện đen sâu và đĩa bồi tụ cam vàng uốn cong ánh sáng chuẩn OLED.",
+  "description": "Hố đen vũ trụ Gargantua 60fps với đĩa bồi tụ plasma xoay liên tục, dòng vật chất xoắn ốc bị hút vào chân trời sự kiện và vòng thấu kính hấp dẫn.",
   "bg": [
     "#000000",
-    "#07040a",
+    "#050208",
     "#000000"
   ],
   "vignetteRgb": "251, 146, 60",
   "blooms": [
     {
-      "x": 0.82,
-      "y": 0.46,
+      "x": 0.64,
+      "y": 0.48,
       "r": 0.44,
-      "color": "rgba(251, 146, 60, 0.20)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.28,
-      "r": 0.34,
-      "color": "rgba(250, 204, 21, 0.08)",
-      "px": -0.5,
-      "py": -0.4
+      "color": "rgba(251, 146, 60, 0.18)"
     }
   ],
   "layers": [
     {
       "type": "stars",
-      "count": 72
+      "count": 90
     },
     {
       "type": "blackHole",
-      "x": 0.66,
+      "x": 0.64,
       "y": 0.48
     }
   ],
-  "desc": "Hố đen vũ trụ Gargantua chuẩn OLED đen tuyệt đối với vòng đĩa bồi tụ cam rực uốn cong ánh sáng."
+  "desc": "Hố đen vũ trụ chuyển động 60fps với đĩa bồi tụ xoay thực, vật chất xoắn ốc và vòng thấu kính hấp dẫn.",
+  "bgImage": null,
+  "vignetteAlpha": 0.1,
+  "dockEffect": null
 }

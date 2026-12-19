@@ -1,50 +1,24 @@
 {
   "id": "BATMAN-GOTHAM",
   "name": "Batman Gotham",
-  "origin": "DC · Gotham",
+  "origin": "DC • GOTHAM NOIR",
   "category": "hero",
-  "accentColor": "#facc15",
-  "accentRgb": "250, 204, 21",
-  "secondaryColor": "#64748b",
-  "description": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mây mưa thành phố Gotham đen thép đầy uy lực.",
+  "accentColor": "#cbd5e1",
+  "accentRgb": "203, 213, 225",
+  "secondaryColor": "#facc15",
+  "desc": "Batman đứng trên mái nhà Gotham phong cách Noir cổ điển, kết hợp mưa đêm 60fps đập mép khung chat bắn nước lên.",
   "bg": [
-    "#06080f",
-    "#101522",
-    "#04050a"
+    "#07080d",
+    "#12151f",
+    "#040508"
   ],
-  "vignetteRgb": "250, 204, 21",
-  "blooms": [
-    {
-      "x": 0.8,
-      "y": 0.24,
-      "r": 0.44,
-      "color": "rgba(250, 204, 21, 0.14)"
-    },
-    {
-      "x": 0.22,
-      "y": 0.74,
-      "r": 0.4,
-      "color": "rgba(100, 116, 139, 0.12)",
-      "px": -0.5,
-      "py": -0.4
-    }
-  ],
+  "bgImage": "assets/wallpapers/batman-gotham.webp",
+  "dockEffect": "rain",
   "layers": [
     {
-      "type": "skyline"
-    },
-    {
-      "type": "heroEmblem",
-      "variant": "batSignal",
-      "x": 0.74,
-      "y": 0.34
-    },
-    {
       "type": "rain",
-      "count": 62,
-      "color": "rgba(203, 213, 225, 0.34)"
+      "count": 64,
+      "color": "rgba(203, 213, 225, 0.38)"
     }
-  ],
-  "desc": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mưa đêm Gotham phía trên dãy nhà chọc trời.",
-  "dockEffect": "rain"
+  ]
 }

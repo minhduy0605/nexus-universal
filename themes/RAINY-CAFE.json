@@ -6,7 +6,7 @@
   "accentColor": "#f59e0b",
   "accentRgb": "245, 158, 11",
   "secondaryColor": "#d97706",
-  "description": "Quán cà phê đêm mưa với tách espresso bốc khói góc phải, mưa rơi chéo và ánh đèn vàng hổ phách thư giãn.",
+  "description": "Quán cà phê lofi đêm mưa dưới mái hiên sáng đèn, bàn gỗ cùng ly cà phê nóng bốc khói và mưa rơi bắn nước lên khung chat.",
   "bg": [
     "#170f0a",
     "#291b10",
@@ -16,29 +16,32 @@
   "blooms": [
     {
       "x": 0.74,
-      "y": 0.36,
-      "r": 0.48,
-      "color": "rgba(245, 158, 11, 0.16)"
-    },
-    {
-      "x": 0.26,
       "y": 0.74,
-      "r": 0.42,
-      "color": "rgba(217, 119, 6, 0.12)",
-      "px": -0.5,
-      "py": -0.4
+      "r": 0.3,
+      "color": "rgba(245, 158, 11, 0.14)"
     }
   ],
   "layers": [
     {
       "type": "rain",
-      "count": 56,
-      "color": "rgba(253, 224, 71, 0.32)"
+      "count": 64,
+      "color": "rgba(186, 230, 253, 0.38)"
     },
     {
-      "type": "lofiWindow"
+      "type": "coffeeSteam",
+      "x": 0.755,
+      "y": 0.69
+    },
+    {
+      "type": "fireflies",
+      "count": 12,
+      "color": "#fde68a"
     }
   ],
-  "desc": "Quán cà phê mưa đêm với ánh đèn vàng hổ phách, ly cà phê nóng bốc khói và hạt mưa trượt trên kính.",
-  "dockEffect": "rain"
+  "desc": "Lofi cà phê mưa dưới mái hiên sáng đèn ấm áp, ly cà phê nóng bốc khói và hạt mưa bắn nước.",
+  "dockEffect": "rain",
+  "bgImage": "assets/wallpapers/rainy-cafe.webp",
+  "bgImageOpacity": 0.95,
+  "bgImageScrim": 0.06,
+  "vignetteAlpha": 0.08
 }

@@ -1,52 +1,29 @@
 {
   "id": "THE-FLASH",
   "name": "The Flash",
-  "origin": "DC · Speed Force",
+  "origin": "DC • SPEED FORCE",
   "category": "hero",
-  "accentColor": "#ef4444",
-  "accentRgb": "239, 68, 68",
-  "secondaryColor": "#facc15",
-  "description": "Biểu tượng tia sét vàng Speed Force trong vòng đỏ rực kèm chớp điện vàng cam và vệt tốc độ ánh sáng.",
+  "accentColor": "#facc15",
+  "accentRgb": "250, 204, 21",
+  "secondaryColor": "#ef4444",
+  "desc": "The Flash lao đi trong luồng sét vàng Speed Force sạch chữ, kết hợp vệt tốc độ và tia sét 60fps.",
   "bg": [
-    "#240507",
-    "#42090d",
-    "#140304"
+    "#240505",
+    "#400909",
+    "#140303"
   ],
-  "vignetteRgb": "239, 68, 68",
-  "blooms": [
-    {
-      "x": 0.76,
-      "y": 0.34,
-      "r": 0.5,
-      "color": "rgba(250, 204, 21, 0.20)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.68,
-      "r": 0.46,
-      "color": "rgba(239, 68, 68, 0.18)",
-      "px": -0.6,
-      "py": -0.5
-    }
-  ],
+  "bgImage": "assets/wallpapers/the-flash.webp",
+  "dockEffect": "lightning",
   "layers": [
     {
       "type": "speedLines",
-      "count": 24,
+      "count": 22,
       "color": "rgba(250, 204, 21, 0.45)"
-    },
-    {
-      "type": "heroEmblem",
-      "variant": "flashBolt",
-      "x": 0.78,
-      "y": 0.48
     },
     {
       "type": "lightning",
       "color": "#fde047",
       "freq": 0.32
     }
-  ],
-  "desc": "Biểu tượng tia sét Speed Force vàng trắng rực lửa cùng các vệt tốc độ xé gió đỏ chói.",
-  "dockEffect": "lightning"
+  ]
 }

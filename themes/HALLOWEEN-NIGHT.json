@@ -6,7 +6,7 @@
   "accentColor": "#f97316",
   "accentRgb": "249, 115, 22",
   "secondaryColor": "#a855f7",
-  "description": "Đêm Halloween với bí ngô Jack-o'-lantern phát sáng góc phải, đàn dơi bay qua mặt trăng và tia sét tím ma mị.",
+  "description": "Đêm Halloween 2D với bí ngô khắc mặt phát sáng, phù thủy cưỡi chổi, bóng ma, nhện giăng tơ và quỷ bóng đêm.",
   "bg": [
     "#12061e",
     "#220c32",
@@ -15,34 +15,38 @@
   "vignetteRgb": "249, 115, 22",
   "blooms": [
     {
-      "x": 0.82,
-      "y": 0.18,
-      "r": 0.46,
-      "color": "rgba(249, 115, 22, 0.17)"
+      "x": 0.25,
+      "y": 0.22,
+      "r": 0.34,
+      "color": "rgba(249, 115, 22, 0.14)"
     },
     {
-      "x": 0.24,
-      "y": 0.72,
-      "r": 0.44,
-      "color": "rgba(168, 85, 247, 0.15)",
-      "px": -0.6,
-      "py": -0.5
+      "x": 0.78,
+      "y": 0.76,
+      "r": 0.32,
+      "color": "rgba(168, 85, 247, 0.12)"
     }
   ],
   "layers": [
     {
-      "type": "clouds",
-      "count": 4,
-      "color": "rgba(168, 85, 247, 0.14)"
+      "type": "sparks",
+      "count": 28,
+      "color": "#f97316"
     },
     {
-      "type": "halloweenDecor"
+      "type": "fireflies",
+      "count": 14,
+      "color": "#c084fc"
     },
     {
       "type": "lightning",
-      "color": "#f97316",
-      "freq": 0.14
+      "color": "#a855f7"
     }
   ],
-  "desc": "Đêm Halloween với trăng cam ma mị, bí ngô Jack-o'-lantern phát sáng, bóng ma dễ thương và đàn dơi vỗ cánh bay."
+  "desc": "Đêm Halloween 2D có bí ngô khắc hình, ma, nhện, quỷ sừng và phù thủy bay qua trăng.",
+  "bgImage": "assets/wallpapers/halloween-night.webp",
+  "bgImageOpacity": 0.94,
+  "bgImageScrim": 0.08,
+  "vignetteAlpha": 0.1,
+  "dockEffect": "lightning"
 }

@@ -1,49 +1,29 @@
 {
   "id": "AQUAMAN-ATLANTIS",
   "name": "Aquaman Atlantis",
-  "origin": "DC · Atlantis",
+  "origin": "DC • ATLANTIS",
   "category": "hero",
-  "accentColor": "#14b8a6",
-  "accentRgb": "20, 184, 166",
-  "secondaryColor": "#f59e0b",
-  "description": "Đinh ba vàng quyền năng của vua biển Aquaman tỏa sáng dưới làn nước Atlantis cùng sứa phát quang.",
+  "accentColor": "#f59e0b",
+  "accentRgb": "245, 158, 11",
+  "secondaryColor": "#14b8a6",
+  "desc": "Vua biển Aquaman cầm đinh ba vàng giữa sóng biển hoàng hôn kết hợp mưa biển 60fps đập khung chat.",
   "bg": [
-    "#02181c",
-    "#052e36",
-    "#010e12"
+    "#0c1317",
+    "#18242b",
+    "#070c0f"
   ],
-  "vignetteRgb": "20, 184, 166",
-  "blooms": [
-    {
-      "x": 0.74,
-      "y": 0.26,
-      "r": 0.5,
-      "color": "rgba(20, 184, 166, 0.18)"
-    },
-    {
-      "x": 0.26,
-      "y": 0.76,
-      "r": 0.42,
-      "color": "rgba(245, 158, 11, 0.14)",
-      "px": -0.5,
-      "py": -0.5
-    }
-  ],
+  "bgImage": "assets/wallpapers/aquaman-atlantis.webp",
+  "dockEffect": "rain",
   "layers": [
     {
-      "type": "sunbeams",
-      "color": "rgba(45, 212, 191, 0.18)"
+      "type": "rain",
+      "count": 44,
+      "color": "rgba(186, 230, 253, 0.34)"
     },
     {
-      "type": "jellyfish",
-      "count": 4
-    },
-    {
-      "type": "heroEmblem",
-      "variant": "trident",
-      "x": 0.78,
-      "y": 0.48
+      "type": "fireflies",
+      "count": 14,
+      "color": "#fbbf24"
     }
-  ],
-  "desc": "Đinh ba vàng của vua Atlan phát sáng giữa lòng đại dương Atlantis xanh ngọc và sứa biển."
+  ]
 }

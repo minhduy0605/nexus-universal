@@ -6,7 +6,7 @@
   "accentColor": "#fbbf24",
   "accentRgb": "251, 191, 36",
   "secondaryColor": "#f97316",
-  "description": "Đêm rằm trăng sáng với đèn ông sao phát sáng góc phải, hàng chục đèn trời vàng cam bay lên và mây thu.",
+  "description": "Đêm Trung Thu 2D rực rỡ với trăng rằm, đèn ông sao, lồng đèn, múa lân và rồng vàng đỏ cùng đom đóm lấp lánh.",
   "bg": [
     "#080d24",
     "#151a3a",
@@ -15,33 +15,27 @@
   "vignetteRgb": "251, 191, 36",
   "blooms": [
     {
-      "x": 0.84,
-      "y": 0.2,
-      "r": 0.46,
-      "color": "rgba(251, 191, 36, 0.20)"
-    },
-    {
-      "x": 0.26,
-      "y": 0.78,
-      "r": 0.4,
-      "color": "rgba(249, 115, 22, 0.12)",
-      "px": -0.5,
-      "py": -0.5
+      "x": 0.62,
+      "y": 0.18,
+      "r": 0.36,
+      "color": "rgba(251, 191, 36, 0.14)"
     }
   ],
   "layers": [
     {
       "type": "stars",
-      "count": 60
+      "count": 48
     },
     {
-      "type": "clouds",
-      "count": 4,
-      "color": "rgba(253, 224, 71, 0.08)"
-    },
-    {
-      "type": "midAutumnDecor"
+      "type": "fireflies",
+      "count": 26,
+      "color": "#fde68a"
     }
   ],
-  "desc": "Trăng rằm vàng rực cùng đèn ông sao 5 cánh truyền thống và hàng chục đèn trời bay lên giữa trời đêm Trung Thu."
+  "desc": "Đêm Trung Thu 2D với trăng rằm, đèn ông sao, lồng đèn, lân và rồng vàng đỏ sống động.",
+  "bgImage": "assets/wallpapers/mid-autumn.webp",
+  "bgImageOpacity": 0.94,
+  "bgImageScrim": 0.08,
+  "vignetteAlpha": 0.08,
+  "dockEffect": "petals-gold"
 }

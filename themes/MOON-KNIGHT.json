@@ -1,50 +1,27 @@
 {
   "id": "MOON-KNIGHT",
   "name": "Moon Knight",
-  "origin": "Marvel · Khonshu",
+  "origin": "MARVEL • KHONSHU",
   "category": "hero",
   "accentColor": "#e2e8f0",
   "accentRgb": "226, 232, 240",
-  "secondaryColor": "#38bdf8",
-  "description": "Phi tiêu trăng lưỡi liềm trắng bạc của Moon Knight tỏa sáng lạnh giữa bầu trời đêm Ai Cập đầy sao.",
+  "secondaryColor": "#94a3b8",
+  "desc": "Nghệ thuật đen trắng Moon Knight dưới trăng lưỡi liềm Ai Cập kết hợp bầu trời sao lấp lánh 60fps.",
   "bg": [
-    "#060810",
-    "#111524",
-    "#04050a"
+    "#05070c",
+    "#0c101a",
+    "#030408"
   ],
-  "vignetteRgb": "226, 232, 240",
-  "blooms": [
-    {
-      "x": 0.84,
-      "y": 0.18,
-      "r": 0.48,
-      "color": "rgba(226, 232, 240, 0.18)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.74,
-      "r": 0.38,
-      "color": "rgba(56, 189, 248, 0.10)",
-      "px": -0.5,
-      "py": -0.4
-    }
-  ],
+  "bgImage": "assets/wallpapers/moon-knight.webp",
   "layers": [
     {
       "type": "stars",
-      "count": 56
+      "count": 48
     },
     {
-      "type": "clouds",
-      "count": 4,
-      "color": "rgba(226, 232, 240, 0.12)"
-    },
-    {
-      "type": "heroEmblem",
-      "variant": "moonCrescent",
-      "x": 0.78,
-      "y": 0.48
+      "type": "fireflies",
+      "count": 14,
+      "color": "#f8fafc"
     }
-  ],
-  "desc": "Lưỡi dao Trăng Lưỡi Liềm bạc sáng rực giữa trời đêm Ai Cập tĩnh lặng."
+  ]
 }

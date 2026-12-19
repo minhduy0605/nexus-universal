@@ -1,52 +1,29 @@
 {
   "id": "THOR-STORM",
   "name": "Thor Stormbreaker",
-  "origin": "Marvel · Asgard",
+  "origin": "MARVEL • ASGARD",
   "category": "hero",
   "accentColor": "#38bdf8",
   "accentRgb": "56, 189, 248",
-  "secondaryColor": "#e0f2fe",
-  "description": "Búa thần Mjolnir khắc rune Asgard lơ lửng góc phải giữa mây giông và những tia sét xanh chớp liên hoàn.",
+  "secondaryColor": "#818cf8",
+  "desc": "Búa thần Mjolnir giữa luồng ánh sáng Bifrost kết hợp sấm sét Asgard chẻ ngang 60fps và tia sét bám khung chat.",
   "bg": [
-    "#050d1e",
-    "#0b1c3b",
-    "#030814"
+    "#080d1e",
+    "#121b38",
+    "#050914"
   ],
-  "vignetteRgb": "56, 189, 248",
-  "blooms": [
-    {
-      "x": 0.76,
-      "y": 0.26,
-      "r": 0.5,
-      "color": "rgba(56, 189, 248, 0.20)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.74,
-      "r": 0.4,
-      "color": "rgba(224, 242, 254, 0.12)",
-      "px": -0.5,
-      "py": -0.5
-    }
-  ],
+  "bgImage": "assets/wallpapers/thor-storm.webp",
+  "dockEffect": "lightning",
   "layers": [
-    {
-      "type": "clouds",
-      "count": 5,
-      "color": "rgba(56, 189, 248, 0.14)"
-    },
-    {
-      "type": "heroEmblem",
-      "variant": "mjolnir",
-      "x": 0.78,
-      "y": 0.48
-    },
     {
       "type": "lightning",
       "color": "#7dd3fc",
       "freq": 0.34
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "color": "#bae6fd"
     }
-  ],
-  "desc": "Búa thần Mjolnir khắc cổ ngữ Asgard kèm sấm sét xanh trắng chẻ ngang bầu trời giông bão.",
-  "dockEffect": "lightning"
+  ]
 }

@@ -8,9 +8,9 @@
   "secondaryColor": "#ef4444",
   "description": "Cặp đèn lồng đỏ treo góc phải đung đưa cùng cành mai, cánh hoa mai vàng rơi và kim tuyến cát tường ngày Tết.",
   "bg": [
-    "#2b0508",
-    "#4d0c12",
-    "#1c0406"
+    "#1a0406",
+    "#2e080c",
+    "#120204"
   ],
   "vignetteRgb": "250, 204, 21",
   "blooms": [
@@ -31,12 +31,17 @@
   ],
   "layers": [
     {
-      "type": "sakuraBranch"
+      "type": "petals",
+      "count": 22,
+      "color": "#facc15"
     },
     {
-      "type": "tetScene"
+      "type": "fireflies",
+      "count": 16,
+      "color": "#fde047"
     }
   ],
-  "desc": "Sắc đỏ son ngày Tết với đèn lồng đỏ đung đưa, hoa mai vàng 5 cánh rơi, bao lì xì may mắn và pháo hoa vàng rực rỡ.",
-  "dockEffect": "petals-gold"
+  "desc": "Hình nền cành hoa mai vàng 5 cánh và đèn lồng lụa đỏ chuẩn điện ảnh tối OLED kết hợp cánh hoa mai vàng rơi nhẹ 60fps.",
+  "dockEffect": "petals-gold",
+  "bgImage": "assets/wallpapers/tet-hoa-mai.webp"
 }

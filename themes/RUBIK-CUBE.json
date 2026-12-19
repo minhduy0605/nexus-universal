@@ -6,40 +6,39 @@
   "accentColor": "#38bdf8",
   "accentRgb": "56, 189, 248",
   "secondaryColor": "#facc15",
-  "description": "Khối Rubik 3x3 đẳng trục 6 màu neon nổi bật góc phải trên nền lưới hình học sắc nét.",
+  "description": "Nền gạch Rubik 3D tối chuẩn OLED không icon rối mắt, từng ô vuông và đường vân khối Rubik nổi rõ ràng kèm hiệu ứng sáng chuyển động.",
   "bg": [
-    "#090e1c",
-    "#11192e",
-    "#070b15"
+    "#070b14",
+    "#0e1526",
+    "#050810"
   ],
   "vignetteRgb": "56, 189, 248",
   "blooms": [
     {
       "x": 0.78,
-      "y": 0.26,
-      "r": 0.46,
-      "color": "rgba(56, 189, 248, 0.16)"
+      "y": 0.25,
+      "r": 0.42,
+      "color": "rgba(56, 189, 248, 0.14)"
     },
     {
       "x": 0.22,
-      "y": 0.74,
-      "r": 0.4,
-      "color": "rgba(250, 204, 21, 0.12)",
-      "px": -0.5,
-      "py": -0.5
+      "y": 0.76,
+      "r": 0.38,
+      "color": "rgba(250, 204, 21, 0.10)"
     }
   ],
   "layers": [
     {
-      "type": "rubik3d",
-      "x": 0.8,
-      "y": 0.5
+      "type": "rubik3d"
     },
     {
       "type": "sparks",
-      "count": 18,
+      "count": 14,
       "color": "#38bdf8"
     }
   ],
-  "desc": "Khối Rubik 3x3 nổi 3D đủ 6 màu sắc nét cùng các công thức giải khối lập phương bay lơ lửng."
+  "desc": "Nền ghép ô khối Rubik sắc nét, các đường vân rãnh Rubik hiện rõ ràng cùng hiệu ứng đổi sáng mượt.",
+  "bgImage": null,
+  "vignetteAlpha": 0.14,
+  "dockEffect": "rgb"
 }

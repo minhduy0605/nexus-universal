@@ -1,50 +1,28 @@
 {
   "id": "SUPERMAN-SOLAR",
   "name": "Superman Solar",
-  "origin": "DC · Metropolis",
+  "origin": "DC • METROPOLIS",
   "category": "hero",
-  "accentColor": "#3b82f6",
-  "accentRgb": "59, 130, 246",
-  "secondaryColor": "#ef4444",
-  "description": "Khiên kim cương biểu tượng Superman đỏ vàng rực rỡ giữa tia nắng mặt trời Krypton và bầu trời sao.",
+  "accentColor": "#ef4444",
+  "accentRgb": "239, 68, 68",
+  "secondaryColor": "#a855f7",
+  "desc": "Superman đơn độc giữa bầu trời tím trăng khuyết với đôi mắt tia nhiệt đỏ rực, kết hợp hạt năng lượng 60fps.",
   "bg": [
-    "#061430",
-    "#0e2658",
-    "#040c1f"
+    "#140826",
+    "#240e42",
+    "#0b0517"
   ],
-  "vignetteRgb": "59, 130, 246",
-  "blooms": [
-    {
-      "x": 0.78,
-      "y": 0.22,
-      "r": 0.52,
-      "color": "rgba(250, 204, 21, 0.16)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.74,
-      "r": 0.46,
-      "color": "rgba(59, 130, 246, 0.18)",
-      "px": -0.6,
-      "py": -0.5
-    }
-  ],
+  "bgImage": "assets/wallpapers/superman-solar.webp",
+  "dockEffect": "lightning",
   "layers": [
     {
-      "type": "sunbeams",
-      "color": "rgba(250, 204, 21, 0.18)"
+      "type": "stars",
+      "count": 40
     },
     {
-      "type": "heroEmblem",
-      "variant": "kryptonCrest",
-      "x": 0.78,
-      "y": 0.48
-    },
-    {
-      "type": "speedLines",
-      "count": 14,
-      "color": "rgba(250, 204, 21, 0.32)"
+      "type": "sparks",
+      "count": 20,
+      "color": "#f87171"
     }
-  ],
-  "desc": "Khiên chữ S Krypton đỏ vàng nổi bật giữa bầu trời xanh hoàng gia cùng tia nắng mặt trời."
+  ]
 }

@@ -6,39 +6,34 @@
   "accentColor": "#d97706",
   "accentRgb": "217, 119, 6",
   "secondaryColor": "#fde68a",
-  "description": "Ly trà sữa trân châu phát sáng góc phải cùng hạt trân châu đen bóng lơ lửng và ánh caramel ấm áp dịu mắt.",
+  "description": "Nền 2D Trà Sữa Trân Châu đường đen sắc nét với sắc kem be ấm áp, ly trà sữa dễ thương và dàn trân châu đen chuyển động bồng bềnh.",
   "bg": [
-    "#523b29",
-    "#78583e",
-    "#3d2a1c"
+    "#f5e6cc",
+    "#e6c79c",
+    "#b88450"
   ],
   "vignetteRgb": "217, 119, 6",
-  "blooms": [
-    {
-      "x": 0.74,
-      "y": 0.3,
-      "r": 0.52,
-      "color": "rgba(217, 119, 6, 0.18)"
-    },
-    {
-      "x": 0.25,
-      "y": 0.74,
-      "r": 0.44,
-      "color": "rgba(253, 230, 138, 0.12)",
-      "px": -0.5,
-      "py": -0.5
-    }
-  ],
+  "blooms": [],
   "layers": [
     {
-      "type": "bobaDecor"
+      "type": "bobaPearls",
+      "count": 26
+    },
+    {
+      "type": "fireflies",
+      "count": 14,
+      "color": "#fef3c7"
     }
   ],
-  "desc": "Nền màu trà sữa be kem ấm áp, hạt trân châu đen bóng xếp đầy cạnh dưới cùng ly trà sữa kawaii và icon tim nhỏ dễ thương.",
+  "desc": "Trà sữa trân châu 2D sắc nét, màu be kem rõ ràng cùng dàn trân châu đen chuyển động mượt ở đáy.",
   "accent": {
     "hex": "#f5d0a9",
     "rgb": "245, 208, 169",
     "secondary": "#f472b6"
   },
-  "dockEffect": "boba"
+  "dockEffect": "boba",
+  "bgImage": "assets/wallpapers/boba-milktea.webp",
+  "bgImageOpacity": 0.98,
+  "bgImageScrim": 0.0,
+  "vignetteAlpha": 0.04
 }

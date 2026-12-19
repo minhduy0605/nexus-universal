@@ -7,6 +7,7 @@ export function clamp(val, min, max) {
   return Math.max(min, Math.min(max, n));
 }
 
+const EV_SNOWFLAKE_IMG = (typeof Image !== "undefined") ? (() => { const i = new Image(); i.src = "data:image/png;base64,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"; return i; })() : null;
 function fillGrad(ctx, W, H, top, bot, mid) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, top);
@@ -15,6 +16,36 @@ function fillGrad(ctx, W, H, top, bot, mid) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 }
+
+function drawCoverImage(ctx, img, W, H, t = 0, px = 0, py = 0, opts = {}) {
+  if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return false;
+  const zoom = 1.055 + Math.sin(t * 0.34) * 0.022;
+  const ir = img.naturalWidth / img.naturalHeight;
+  const cr = W / Math.max(1, H);
+  let dw, dh;
+  if (cr > ir) { dw = W * zoom; dh = dw / ir; }
+  else { dh = H * zoom; dw = dh * ir; }
+  const driftX = Math.sin(t * 0.22) * W * 0.012 + (px || 0) * 14;
+  const driftY = Math.cos(t * 0.18) * H * 0.010 + (py || 0) * 10;
+  const dx = (W - dw) * 0.5 + driftX;
+  const dy = (H - dh) * 0.5 + driftY;
+  ctx.save();
+  ctx.globalAlpha = opts.opacity ?? 0.94;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, dx, dy, dw, dh);
+  const scrim = opts.scrim ?? 0.12;
+  if (scrim > 0) {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    g.addColorStop(0, `rgba(4, 6, 14, ${(scrim * 0.55).toFixed(3)})`);
+    g.addColorStop(1, `rgba(4, 6, 14, ${scrim.toFixed(3)})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+  return true;
+}
+
 
 function radialBloom(ctx, x, y, r, rgba0, rgba1 = "rgba(0,0,0,0)") {
   if (r <= 1) return;
@@ -170,6 +201,12 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
   const spec = themeSpec || {};
   const layers = Array.isArray(spec.layers) ? spec.layers : [];
   const bg = spec.bg || ["#030713", "#071024", "#040a18"];
+  let bgImg = null;
+  if (spec.bgImage && typeof Image !== "undefined") {
+    bgImg = new Image();
+    bgImg.crossOrigin = "anonymous";
+    bgImg.src = spec.bgImage;
+  }
   const blooms = Array.isArray(spec.blooms) ? spec.blooms : [];
   const vigRgb = spec.vignetteRgb || spec.accentRgb || "0, 229, 255";
   const vigAlpha = spec.vignetteAlpha ?? 0.12;
@@ -283,6 +320,7 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
     const px = s.mouseX * W * 0.012, py = s.mouseY * H * 0.012;
 
     fillGrad(ctx, W, H, bg[0], bg[1] || bg[0], bg[2]);
+    if (bgImg) drawCoverImage(ctx, bgImg, W, H, t, px, py, { opacity: spec.bgImageOpacity ?? 0.94, scrim: spec.bgImageScrim ?? 0.12 });
     for (let i = 0; i < blooms.length; i++) {
       const b = blooms[i];
       radialBloom(ctx, (b.x ?? 0.5) * W + px * (b.px ?? 0.8), (b.y ?? 0.5) * H + py * (b.py ?? 0.8), (b.r ?? 0.4) * W, b.color);
@@ -771,51 +809,44 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
 
         case "snowflakes": {
           const cnt = l.count ?? 56;
-          if (!pool.length) {
+          const sPool = pool || (pools[li] = []);
+          if (!sPool.length) {
             for (let i = 0; i < cnt; i++) {
-              pool.push({
+              sPool.push({
                 x: Math.random(), y: Math.random(),
-                r: 2.6 + Math.random() * 5.2,
-                vy: 0.0005 + Math.random() * 0.0011,
-                vx: (Math.random() - 0.5) * 0.0003,
+                r: 5.5 + Math.random() * 11.5,
+                vy: 0.00055 + Math.random() * 0.00125,
+                vx: (Math.random() - 0.5) * 0.00032,
                 rot: Math.random() * Math.PI * 2,
-                vr: (Math.random() - 0.5) * 0.02,
+                vr: (Math.random() - 0.5) * 0.018,
                 sway: Math.random() * Math.PI * 2,
-                alpha: 0.45 + Math.random() * 0.5
+                alpha: 0.42 + Math.random() * 0.52
               });
             }
           }
+          const stepMul = (s.step || 1) * s.speed;
+          const spriteReady = EV_SNOWFLAKE_IMG && EV_SNOWFLAKE_IMG.complete && EV_SNOWFLAKE_IMG.naturalWidth > 0;
           ctx.save();
-          ctx.strokeStyle = l.color || "rgba(235, 248, 255, 0.92)";
-          ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-          ctx.lineCap = "round";
-          for (const f of pool) {
-            f.y += f.vy * spd;
-            f.x += (f.vx + Math.sin(t * 1.1 + f.sway) * 0.00022) * spd;
-            f.rot += f.vr * spd;
-            if (f.y > 1.05) { f.y = -0.05; f.x = Math.random(); }
-            if (f.x < -0.05) f.x = 1.05;
-            if (f.x > 1.05) f.x = -0.05;
+          for (let i = 0; i < sPool.length; i++) {
+            const f = sPool[i];
+            f.y += f.vy * stepMul;
+            f.x += (f.vx + Math.sin(t * 1.05 + f.sway) * 0.00024) * stepMul;
+            f.rot += f.vr * stepMul;
+            if (f.y > 1.06) { f.y = -0.06; f.x = Math.random(); }
+            if (f.x < -0.06) f.x = 1.06;
+            if (f.x > 1.06) f.x = -0.06;
             const fx = f.x * W, fy = f.y * H;
-            const sr = Math.max(2.0, f.r * (minDim / 760));
+            const sr = Math.max(4, f.r * (minDim / 780));
             ctx.save();
             ctx.globalAlpha = f.alpha;
             ctx.translate(fx, fy);
             ctx.rotate(f.rot);
-            ctx.lineWidth = Math.max(0.85, sr * 0.22);
-            for (let k = 0; k < 6; k++) {
-              const a = (k * Math.PI) / 3;
-              const ca = Math.cos(a), sa = Math.sin(a);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.lineTo(ca * sr, sa * sr);
-              ctx.moveTo(ca * sr * 0.58, sa * sr * 0.58);
-              ctx.lineTo(Math.cos(a + 0.52) * sr * 0.85, Math.sin(a + 0.52) * sr * 0.85);
-              ctx.moveTo(ca * sr * 0.58, sa * sr * 0.58);
-              ctx.lineTo(Math.cos(a - 0.52) * sr * 0.85, Math.sin(a - 0.52) * sr * 0.85);
-              ctx.stroke();
+            if (spriteReady) {
+              ctx.drawImage(EV_SNOWFLAKE_IMG, -sr, -sr, sr * 2, sr * 2);
+            } else {
+              ctx.fillStyle = "rgba(235, 248, 255, 0.9)";
+              ctx.beginPath(); ctx.arc(0, 0, sr * 0.35, 0, Math.PI * 2); ctx.fill();
             }
-            ctx.beginPath(); ctx.arc(0, 0, Math.max(0.7, sr * 0.16), 0, Math.PI * 2); ctx.fill();
             ctx.restore();
           }
           ctx.restore();
@@ -1048,9 +1079,9 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           });
           // Falling 5-Petal Golden Mai Blossoms + Cute Red Bao Li Xi
           for (const it of pool) {
-            it.y += it.vy * spd;
-            it.x += (it.vx + Math.sin(t + it.phase) * 0.0002) * spd;
-            it.rot += it.vr * spd;
+            it.y += it.vy * (s.step || 1) * s.speed;
+            it.x += (it.vx + Math.sin(t + it.phase) * 0.0002) * (s.step || 1) * s.speed;
+            it.rot += it.vr * (s.step || 1) * s.speed;
             if (it.y > 1.08) { it.y = -0.06; it.x = Math.random(); }
             if (it.x < -0.06) it.x = 1.06;
             if (it.x > 1.06) it.x = -0.06;
@@ -1100,8 +1131,8 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
           // Rising Sky Lanterns
           for (const sl of pool) {
-            sl.y -= sl.vy * spd;
-            sl.x += Math.sin(t * 0.9 + sl.ph) * 0.00018 * spd;
+            sl.y -= sl.vy * (s.step || 1) * s.speed;
+            sl.x += Math.sin(t * 0.9 + sl.ph) * 0.00018 * (s.step || 1) * s.speed;
             if (sl.y < -0.1) { sl.y = 1.1; sl.x = Math.random(); }
             const sx = sl.x * W, sy = sl.y * H, sw = 12 * sc * sl.s, sh = 17 * sc * sl.s;
             radialBloom(ctx, sx, sy, sw * 2.5, "rgba(251, 146, 60, 0.22)");
@@ -1145,7 +1176,7 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           ctx.fillStyle = "#fdba74"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
           // Bats & Cute Floating Ghosts
           for (const b of pool) {
-            b.x += b.vx * spd;
+            b.x += b.vx * (s.step || 1) * s.speed;
             if (b.x > 1.1) { b.x = -0.1; b.y = 0.14 + Math.random() * 0.52; }
             const bx = b.x * W, by = b.y * H + Math.sin(t * 2.6 + b.ph) * 14 * sc;
             if (b.kind === "bat") {
@@ -1213,9 +1244,9 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           }
           ctx.save();
           for (const lf of pool) {
-            lf.y += lf.vy * spd;
-            lf.x += (lf.vx + Math.sin(t * 1.2 + lf.ph) * 0.0003) * spd;
-            lf.rot += lf.vr * spd;
+            lf.y += lf.vy * (s.step || 1) * s.speed;
+            lf.x += (lf.vx + Math.sin(t * 1.2 + lf.ph) * 0.0003) * (s.step || 1) * s.speed;
+            lf.rot += lf.vr * (s.step || 1) * s.speed;
             if (lf.y > 1.08) { lf.y = -0.06; lf.x = Math.random(); }
             if (lf.x > 1.08) lf.x = -0.06;
             const lx = lf.x * W, ly = lf.y * H, r = 12 * lf.s;
@@ -1255,7 +1286,7 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           }
           ctx.save();
           for (const bf of pool) {
-            bf.x += bf.vx * spd;
+            bf.x += bf.vx * (s.step || 1) * s.speed;
             if (bf.x > 1.08) { bf.x = -0.08; bf.y = 0.18 + Math.random() * 0.65; }
             const bx = bf.x * W, by = bf.y * H + Math.sin(t * 2.4 + bf.ph) * 16 * sc;
             const flap = 0.35 + 0.65 * Math.abs(Math.sin(t * 7.5 + bf.ph));
@@ -1359,7 +1390,7 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           // Cute Floating Icons (hearts, sparkles, smiling pearls)
           for (const it of pool) {
             if (it.kind === "pearl") continue;
-            it.y -= it.vy * spd;
+            it.y -= it.vy * (s.step || 1) * s.speed;
             if (it.y < 0.06) { it.y = 0.78; it.x = 0.08 + Math.random() * 0.84; }
             const ix = it.x * W + Math.sin(t * 1.4 + it.ph) * 8 * sc;
             const iy = it.y * H;
@@ -1424,43 +1455,61 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
         }
 
         case "rubik3d": {
-          // Bold Floating 3D Isometric 3x3 Rubik's Cube + Mini Colored Cubes + Algorithm Notation
-          const sc = Math.max(0.38, Math.min(1.2, minDim / 680));
-          const cx = W * (l.x ?? 0.80), cy = H * (l.y ?? 0.50) + Math.sin(t * 1.4) * 8 * sc;
-          const sz = 21 * sc;
-          const ux = sz * 0.866, uy = sz * 0.5;
+          // Clean Full-Bleed Tiled Rubik Grid with Crisp Visible Seams & Subtle Animated Color Pulse (No Icons)
+          const tile = Math.max(44, Math.min(78, Math.round(minDim / 11)));
+          const gap = Math.max(3, Math.round(tile * 0.075));
+          const cols = Math.ceil(W / tile) + 2;
+          const rows = Math.ceil(H / tile) + 2;
+          const offX = ((px || 0) * 10) % tile - tile;
+          const offY = ((py || 0) * 10) % tile - tile;
+          const palette = [
+            "rgba(56, 189, 248, ",  // cyan/blue
+            "rgba(250, 204, 21, ",  // yellow
+            "rgba(239, 68, 68, ",   // red
+            "rgba(34, 197, 94, ",   // green
+            "rgba(249, 115, 22, ",  // orange
+            "rgba(226, 232, 240, "  // white
+          ];
           ctx.save();
-          // Floating algorithm labels softly on left
-          ctx.font = `700 ${Math.round(13 * sc)}px monospace`;
-          ctx.fillStyle = "rgba(148, 163, 184, 0.34)";
-          [["R U R' U'", 0.10, 0.24], ["F R U' R' F'", 0.14, 0.78], ["M2 U M2 U2", 0.44, 0.18]].forEach(([txt, tx, ty], idx) => {
-            ctx.fillText(txt, W * tx, H * ty + Math.sin(t + idx) * 6 * sc);
-          });
-          ctx.translate(cx, cy);
-          radialBloom(ctx, 0, 0, sz * 5.2, "rgba(56, 189, 248, 0.22)");
-          const topC = ["#facc15","#f8fafc","#facc15","#ef4444","#facc15","#22c55e","#f8fafc","#f97316","#facc15"];
-          const leftC = ["#ef4444","#2563eb","#ef4444","#f97316","#ef4444","#facc15","#22c55e","#ef4444","#2563eb"];
-          const rightC = ["#2563eb","#22c55e","#f97316","#2563eb","#2563eb","#f8fafc","#facc15","#2563eb","#22c55e"];
-          const drawTile = (pts, col) => {
-            ctx.fillStyle = col; ctx.strokeStyle = "#090d16"; ctx.lineWidth = Math.max(1.4, 2.2 * sc);
-            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-            for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
-            ctx.closePath(); ctx.fill(); ctx.stroke();
-          };
-          let idx = 0;
-          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const ox = (c - r) * ux, oy = (c + r) * uy - 3 * sz;
-            drawTile([[ox, oy], [ox + ux, oy + uy], [ox, oy + 2 * uy], [ox - ux, oy + uy]], topC[idx++]);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = offX + c * tile;
+              const y = offY + r * tile;
+              const inner = tile - gap;
+              const hash = ((r * 73 + c * 37) ^ (r * 13 + c * 59)) & 255;
+              const colIdx = (hash + Math.floor(r / 3) + Math.floor(c / 3)) % palette.length;
+              const wave = 0.5 + 0.5 * Math.sin(t * 1.15 + c * 0.45 + r * 0.35 + (hash % 7));
+              const isBlockBorderR = (r % 3 === 0);
+              const isBlockBorderC = (c % 3 === 0);
+              // Deep dark matte tile body
+              ctx.fillStyle = "rgba(13, 20, 36, 0.92)";
+              ctx.beginPath();
+              ctx.roundRect ? ctx.roundRect(x + gap * 0.5, y + gap * 0.5, inner, inner, 6) : ctx.rect(x + gap * 0.5, y + gap * 0.5, inner, inner);
+              ctx.fill();
+              // Subtle colored Rubik sticker sheen on selected tiles + clear beveled edge
+              const fillAlpha = 0.055 + wave * 0.13;
+              ctx.fillStyle = palette[colIdx] + fillAlpha.toFixed(3) + ")";
+              ctx.fill();
+              // Top-left specular bevel line so every Rubik seam pops clearly
+              ctx.strokeStyle = palette[colIdx] + (0.22 + wave * 0.30).toFixed(3) + ")";
+              ctx.lineWidth = (isBlockBorderR || isBlockBorderC) ? 1.8 : 1.15;
+              ctx.stroke();
+              // Inner recessed facet highlight
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+              ctx.lineWidth = 1;
+              ctx.strokeRect(x + gap * 0.5 + 3, y + gap * 0.5 + 3, inner - 6, inner - 6);
+            }
           }
-          idx = 0;
-          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const ox = (c - 3) * ux, oy = (c + 3) * uy + (r - 3) * sz;
-            drawTile([[ox, oy], [ox + ux, oy + uy], [ox + ux, oy + uy + sz], [ox, oy + sz]], leftC[idx++]);
+          // Prominent 3x3 Rubik block divider seams (vân khối Rubik rõ nét)
+          ctx.strokeStyle = "rgba(2, 5, 12, 0.92)";
+          ctx.lineWidth = Math.max(3, gap * 1.1);
+          for (let c = 0; c <= cols; c += 3) {
+            const x = offX + c * tile;
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
           }
-          idx = 0;
-          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const ox = c * ux, oy = (6 - c) * uy + (r - 3) * sz;
-            drawTile([[ox, oy], [ox + ux, oy - uy], [ox + ux, oy - uy + sz], [ox, oy + sz]], rightC[idx++]);
+          for (let r = 0; r <= rows; r += 3) {
+            const y = offY + r * tile;
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
           }
           ctx.restore();
           break;
@@ -1607,26 +1656,156 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
         }
 
         case "blackHole": {
-          // Dramatic Gargantua Black Hole with Lensing Halo & Warped Accretion Disk
-          const sc = Math.max(0.42, Math.min(1.25, minDim / 660));
-          const cx = W * (l.x ?? 0.66), cy = H * (l.y ?? 0.48), R = 48 * sc;
-          ctx.save(); ctx.translate(cx, cy);
-          radialBloom(ctx, 0, 0, R * 4.4, "rgba(251, 146, 60, 0.24)");
-          ctx.save(); ctx.rotate(-0.24); ctx.scale(1, 0.28);
-          const dg = ctx.createRadialGradient(0, 0, R * 1.15, 0, 0, R * 3.4);
-          dg.addColorStop(0, "rgba(254, 243, 199, 0.96)"); dg.addColorStop(0.32, "rgba(251, 146, 60, 0.85)");
-          dg.addColorStop(0.68, "rgba(180, 83, 9, 0.38)"); dg.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, R * 3.4, 0, Math.PI * 2); ctx.fill();
+          // True 60fps Animated Gargantua Black Hole: Spinning Relativistic Accretion Disk, Spiralling Matter & Lensing Halo
+          const sc = Math.max(0.45, Math.min(1.35, minDim / 640));
+          const cx = W * (l.x ?? 0.64) + (px || 0) * 18;
+          const cy = H * (l.y ?? 0.48) + (py || 0) * 14;
+          const R = 56 * sc;
+          const pulse = 1 + Math.sin(t * 1.8) * 0.035;
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          // 1. Expanding subtle gravitational wave ripples
+          for (let w = 0; w < 3; w++) {
+            const prog = (t * 0.22 + w / 3) % 1;
+            const wr = R * (1.25 + prog * 4.2);
+            ctx.strokeStyle = `rgba(251, 146, 60, ${((1 - prog) * 0.14).toFixed(3)})`;
+            ctx.lineWidth = 1.4 * sc;
+            ctx.beginPath(); ctx.arc(0, 0, wr, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          // 2. Deep ambient relativistic glow
+          radialBloom(ctx, 0, 0, R * 4.8 * pulse, "rgba(251, 146, 60, 0.22)");
+          radialBloom(ctx, 0, 0, R * 2.5 * pulse, "rgba(254, 215, 170, 0.20)");
+
+          // 3. Back half of warped gravitational lensing halo (upper & lower bent disk light)
+          ctx.save();
+          ctx.rotate(-0.22);
+          for (let ring = 0; ring < 4; ring++) {
+            const rr = R * (1.08 + ring * 0.11);
+            const alpha = (0.72 - ring * 0.15) * (0.88 + 0.12 * Math.sin(t * 2.6 + ring));
+            ctx.strokeStyle = ring === 0 ? `rgba(255, 247, 220, ${alpha.toFixed(3)})` : `rgba(251, 146, 60, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = (4.2 - ring * 0.8) * sc;
+            ctx.beginPath(); ctx.arc(0, 0, rr, Math.PI * 1.03, Math.PI * 1.97); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, rr * 1.02, Math.PI * 0.06, Math.PI * 0.94); ctx.stroke();
+          }
+
+          // 4. Spinning tilted accretion disk (back-to-front animated plasma arcs)
+          ctx.save();
+          ctx.scale(1, 0.27);
+          const dg = ctx.createRadialGradient(0, 0, R * 1.06, 0, 0, R * 3.8);
+          dg.addColorStop(0, "rgba(255, 250, 225, 0.96)");
+          dg.addColorStop(0.24, "rgba(251, 165, 65, 0.85)");
+          dg.addColorStop(0.58, "rgba(194, 65, 12, 0.42)");
+          dg.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = dg;
+          ctx.beginPath(); ctx.arc(0, 0, R * 3.8, 0, Math.PI * 2); ctx.fill();
+
+          // Animated rotating hot plasma streams & Doppler streaks
+          for (let s = 0; s < 14; s++) {
+            const orbitR = R * (1.22 + (s / 14) * 2.35);
+            const angSpd = (1.9 - (s / 14) * 1.15) * (s % 2 === 0 ? 1 : 0.82);
+            const a0 = t * angSpd + s * 1.37;
+            const span = 0.55 + (s % 3) * 0.35;
+            const bright = s < 5 ? "255, 244, 210" : "251, 146, 60";
+            ctx.strokeStyle = `rgba(${bright}, ${(0.72 - (s / 14) * 0.45).toFixed(3)})`;
+            ctx.lineWidth = (3.4 - (s / 14) * 2.0) * sc;
+            ctx.beginPath();
+            ctx.arc(0, 0, orbitR, a0, a0 + span);
+            ctx.stroke();
+          }
+
+          // Spiralling infalling matter particles pulled into the event horizon
+          for (let p = 0; p < 28; p++) {
+            const life = (t * 0.38 + p / 28) % 1;
+            const pr = R * (3.7 - life * 2.62);
+            const pa = p * 2.399 + life * 5.8 + t * 0.9;
+            const pxp = Math.cos(pa) * pr;
+            const pyp = Math.sin(pa) * pr;
+            const a = Math.sin(life * Math.PI) * 0.88;
+            ctx.fillStyle = life > 0.65 ? `rgba(255, 251, 235, ${a.toFixed(3)})` : `rgba(251, 146, 60, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(pxp, pyp, (1.6 + (1 - life) * 1.8) * sc, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
-          // Upper & lower gravitational lensing arcs
-          ctx.strokeStyle = "rgba(254, 215, 170, 0.88)"; ctx.lineWidth = 4.2 * sc;
-          ctx.beginPath(); ctx.arc(0, 0, R * 1.12, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-          ctx.strokeStyle = "rgba(251, 146, 60, 0.55)"; ctx.lineWidth = 2.6 * sc;
-          ctx.beginPath(); ctx.arc(0, 0, R * 1.16, Math.PI * 0.1, Math.PI * 0.9); ctx.stroke();
-          ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+
+          // 5. Pure pitch-black Event Horizon + razor-sharp shimmering photon ring
+          ctx.fillStyle = "#000000";
+          ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(255, 248, 220, ${(0.88 + 0.12 * Math.sin(t * 4.2)).toFixed(3)})`;
+          ctx.lineWidth = 2.2 * sc;
+          ctx.beginPath(); ctx.arc(0, 0, R * 1.02, 0, Math.PI * 2); ctx.stroke();
+
+          // 6. Front crossing equatorial plasma band in front of the black hole shadow
+          ctx.save();
+          ctx.scale(1, 0.27);
+          for (let f = 0; f < 5; f++) {
+            const fr = R * (1.28 + f * 0.34);
+            const fa = (t * (1.7 - f * 0.22) + f * 1.1) % (Math.PI * 2);
+            ctx.strokeStyle = f < 2 ? "rgba(255, 250, 225, 0.92)" : "rgba(251, 146, 60, 0.72)";
+            ctx.lineWidth = (4.0 - f * 0.55) * sc;
+            ctx.beginPath();
+            ctx.arc(0, 0, fr, 0.08 + Math.sin(fa) * 0.08, Math.PI - 0.08 + Math.cos(fa) * 0.08);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.restore();
           ctx.restore();
           break;
         }
+        case "bobaPearls": {
+          // Cute 2D Animated Glossy Tapioca Pearls Floating & Bobbing Along the Bottom
+          const count = l.count ?? 24;
+          const sc = Math.max(0.55, Math.min(1.25, minDim / 720));
+          ctx.save();
+          for (let i = 0; i < count; i++) {
+            const seed = (i * 1.6180339) % 1;
+            const r = (10 + (i % 5) * 3.2) * sc;
+            const bx = ((seed * 1.12 - 0.06) * W + Math.sin(t * (0.55 + (i % 4) * 0.14) + i * 1.7) * 18 * sc + W) % (W + 40) - 20;
+            const baseDepth = H - r * 1.2 - ((i * 29) % Math.max(40, Math.round(H * 0.18)));
+            const by = baseDepth + Math.sin(t * (1.1 + (i % 3) * 0.35) + i * 2.1) * (10 + (i % 4) * 4) * sc;
+            // Soft shadow
+            ctx.fillStyle = "rgba(74, 39, 16, 0.24)";
+            ctx.beginPath(); ctx.arc(bx + 2 * sc, by + 3 * sc, r, 0, Math.PI * 2); ctx.fill();
+            // Rich glossy dark brown pearl body
+            const pg = ctx.createRadialGradient(bx - r * 0.32, by - r * 0.32, r * 0.08, bx, by, r);
+            pg.addColorStop(0, "#6b3e26");
+            pg.addColorStop(0.45, "#2d160c");
+            pg.addColorStop(1, "#160904");
+            ctx.fillStyle = pg;
+            ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill();
+            // Cute 2D crisp specular highlight dot
+            ctx.fillStyle = "rgba(255, 245, 230, 0.72)";
+            ctx.beginPath(); ctx.arc(bx - r * 0.34, by - r * 0.34, r * 0.22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "rgba(255, 245, 230, 0.40)";
+            ctx.beginPath(); ctx.arc(bx - r * 0.14, by - r * 0.52, r * 0.10, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+          break;
+        }
+        case "coffeeSteam": {
+          // Soft Animated Hot Coffee Steam Wisps Rising Gently
+          const sx = W * (l.x ?? 0.755), sy = H * (l.y ?? 0.69);
+          const sc = Math.max(0.5, Math.min(1.25, minDim / 720));
+          ctx.save();
+          for (let i = 0; i < 6; i++) {
+            const life = (t * 0.26 + i / 6) % 1;
+            const y = sy - life * 125 * sc;
+            const x = sx + Math.sin(life * 5.2 + i * 1.4 + t * 1.1) * (14 + life * 16) * sc + (i - 2.5) * 6 * sc;
+            const rad = (10 + life * 24) * sc;
+            const alpha = Math.sin(life * Math.PI) * 0.24;
+            const sg = ctx.createRadialGradient(x, y, 1, x, y, rad);
+            sg.addColorStop(0, `rgba(255, 248, 235, ${alpha.toFixed(3)})`);
+            sg.addColorStop(1, "rgba(255, 248, 235, 0)");
+            ctx.fillStyle = sg;
+            ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+          break;
+        }
+
 
         case "lofiWindow": {
           // Cozy Lofi / Rainy Cafe Scene: Warm Hanging Edison Bulbs + Steaming Coffee Mug + Stacked Books + Music Notes
@@ -1929,6 +2108,7 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
   function tick(ts) {
     if (s.unmounted || s.paused) return;
     const dt = s.lastTs ? clamp((ts - s.lastTs) / 1000, 0.001, 0.05) : 0.016;
+    s.step = clamp(dt * 60, 0.25, 2.2);
     s.lastTs = ts; s.time += dt * s.speed;
     s.mouseX += (s.targetMouseX - s.mouseX) * 0.08; s.mouseY += (s.targetMouseY - s.mouseY) * 0.08;
     if (s.tingBurst > 0.004) s.tingBurst *= Math.pow(0.06, dt); else s.tingBurst = 0;

@@ -1,46 +1,29 @@
 {
   "id": "WANDA-CHAOS",
   "name": "Scarlet Witch",
-  "origin": "Marvel · Chaos Magic",
+  "origin": "MARVEL • CHAOS MAGIC",
   "category": "hero",
-  "accentColor": "#e11d48",
-  "accentRgb": "225, 29, 72",
-  "secondaryColor": "#fb7185",
-  "description": "Vương miện đỏ thẫm Scarlet Witch lơ lửng trong vòng ma thuật lục giác cùng dải năng lượng hỗn mang.",
+  "accentColor": "#ef4444",
+  "accentRgb": "239, 68, 68",
+  "secondaryColor": "#f87171",
+  "desc": "Bóng dáng Scarlet Witch giữa hào quang phép thuật Hỗn Mang đỏ thẫm kết hợp tia lửa đỏ bay 60fps.",
   "bg": [
-    "#1f0409",
-    "#380812",
-    "#120205"
+    "#1a0306",
+    "#30060c",
+    "#100204"
   ],
-  "vignetteRgb": "225, 29, 72",
-  "blooms": [
-    {
-      "x": 0.76,
-      "y": 0.34,
-      "r": 0.52,
-      "color": "rgba(225, 29, 72, 0.22)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.7,
-      "r": 0.42,
-      "color": "rgba(251, 113, 133, 0.14)",
-      "px": -0.6,
-      "py": -0.5
-    }
-  ],
+  "bgImage": "assets/wallpapers/wanda-chaos.webp",
+  "dockEffect": "lightning",
   "layers": [
     {
-      "type": "heroEmblem",
-      "variant": "scarletCrown",
-      "x": 0.78,
-      "y": 0.48
+      "type": "sparks",
+      "count": 28,
+      "color": "#f87171"
     },
     {
-      "type": "sparks",
-      "count": 24,
-      "color": "#f87171"
+      "type": "fireflies",
+      "count": 14,
+      "color": "#ef4444"
     }
-  ],
-  "desc": "Vương miện Scarlet Witch đỏ rực cùng vòng lục giác phép thuật Hỗn Mang xoay quanh."
+  ]
 }
