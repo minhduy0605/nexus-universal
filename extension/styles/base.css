@@ -212,3 +212,16 @@ html.nexus-on .monaco-editor .view-line {
   background: transparent !important;
   backdrop-filter: none !important;
 }
+
+/* Hide AI Disclaimer cleanly while preserving prompt dock bottom spacing */
+html.nexus-on hallucination-disclaimer,
+html.nexus-on .disclaimer-container,
+html.nexus-on [data-test-id*="disclaimer"],
+html.nexus-on .nx-disclaimer-node {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

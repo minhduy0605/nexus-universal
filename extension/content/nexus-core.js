@@ -18,7 +18,7 @@
 
   const DEFAULT_CONFIG = {
     enabled: true,
-    mode: "clean",
+    mode: "ev",
     themeId: "FIREFLIES",
     bgKind: "theme",
     glassOpacity: 4,
@@ -29,7 +29,7 @@
     showWelcome: true,
     showSeam: true,
     showCornerBtn: false,
-    autoIntro: false,
+    autoIntro: true,
     introVol: 55,
     operatorName: "OPERATOR",
     assistantName: "J.A.R.V.I.S.",
@@ -88,7 +88,7 @@
   // =========================================================================
   // INDEXEDDB MEDIA STORE (Metadata separated from Blobs - zero RAM bloat)
   // =========================================================================
-  const MEDIA_DB_NAME = "nexus_universal_media_v1";
+  const MEDIA_DB_NAME = "ev_universal_media_v1";
   const STORE_META = "media_meta";
   const STORE_BLOBS = "media_blobs";
 
@@ -98,7 +98,7 @@
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(STORE_META)) db.createObjectStore(STORE_META, { keyPath: "id" });
-        if (!db.objectStoreNames.contains(STORE_BLOBS)) db.createObjectStore(STORE_BLOBS, { keyPath: "id" });
+        if (!db.objectStoreNames.contains(STORE_BLOBS)) db.createObjectStore(STORE_BLOBS);
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -122,7 +122,7 @@
     return new Promise((resolve, reject) => {
       const tx = db.transaction([STORE_META, STORE_BLOBS], "readwrite");
       tx.objectStore(STORE_META).put(meta);
-      tx.objectStore(STORE_BLOBS).put({ id, blob: file });
+      tx.objectStore(STORE_BLOBS).put(file, id);
       tx.oncomplete = () => resolve(meta);
       tx.onerror = () => reject(tx.error);
     });
@@ -133,7 +133,7 @@
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_BLOBS, "readonly");
       const req = tx.objectStore(STORE_BLOBS).get(id);
-      req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+      req.onsuccess = () => resolve(req.result ? (req.result.blob || req.result) : null);
       req.onerror = () => reject(req.error);
     });
   }
@@ -450,18 +450,127 @@
     }
   }
 
+  const DISCLAIMER_RE = /((gemini|chatgpt|claude|deepseek)\s+(là một ai|is\s+(?:an?\s+)?ai|can make mistakes|có thể mắc sai sót|có thể mắc lỗi)|check important info|kiểm tra thông tin quan trọng|có thể mắc sai sót)/i;
+
+  function parentAcrossShadow(node) {
+    if (!node) return null;
+    if (node.parentElement) return node.parentElement;
+    const rn = node.getRootNode && node.getRootNode();
+    return rn && rn.host ? rn.host : null;
+  }
+
+  function clearDockChildren(node, depth = 0) {
+    if (!node || depth > 9) return;
+    const kids = (node.shadowRoot ? node.shadowRoot.children : null) || node.children;
+    if (!kids) return;
+    for (let i = 0; i < kids.length; i++) {
+      const d = kids[i];
+      if (d.closest && d.closest(CODE_GUARD)) continue;
+      if (d.matches && d.matches("button, [role='button'], [role='menu'], [role='listbox'], [role='option'], mat-chip, img, svg, canvas, video")) continue;
+      try {
+        const cs = getComputedStyle(d);
+        if (isDarkBg(cs.backgroundColor, 0.08) || (cs.backgroundImage && cs.backgroundImage !== "none" && cs.backgroundImage.includes("gradient")) || parseFloat(cs.borderTopLeftRadius) >= 10) {
+          d.classList.add("nx-glass-clear");
+        }
+        const b = getComputedStyle(d, "::before");
+        const a = getComputedStyle(d, "::after");
+        if ((b.content && b.content !== "none" && hasDarkBackdrop(b, 0.14)) || (a.content && a.content !== "none" && hasDarkBackdrop(a, 0.14))) {
+          d.classList.add("nx-dock-no-pseudo");
+        }
+      } catch {}
+      clearDockChildren(d, depth + 1);
+    }
+  }
+
+  function clearBubbleChildren(node, depth = 0) {
+    if (!node || depth > 5) return;
+    const kids = (node.shadowRoot ? node.shadowRoot.children : null) || node.children;
+    if (!kids) return;
+    for (let i = 0; i < kids.length; i++) {
+      const d = kids[i];
+      if (d.closest && d.closest(CODE_GUARD)) continue;
+      if (d.matches && d.matches(`button, [role='button'], mat-icon, svg, img, [role='menu'], [role='tooltip'], ${CODE_GUARD}`)) continue;
+      try {
+        const cs = getComputedStyle(d);
+        if (hasDarkBackdrop(cs, 0.10)) d.classList.add("nx-glass-clear");
+      } catch {}
+      clearBubbleChildren(d, depth + 1);
+    }
+  }
+
+  function markBubbleInContainer(container) {
+    if (!container) return false;
+    const queue = [{ node: container, depth: 0 }];
+    while (queue.length) {
+      const { node, depth } = queue.shift();
+      if (!node || depth > 6) continue;
+      if (node.nodeType === 1) {
+        if (node.matches && node.matches(`button, [role='button'], mat-icon, svg, img, [role='menu'], [role='tooltip'], ${CODE_GUARD}`)) continue;
+        if (node !== container || (node.matches && node.matches("[data-testid='user-message'], .user-message-bubble-color"))) {
+          const rect = node.getBoundingClientRect();
+          if (rect.width >= 40 && rect.height >= 24) {
+            const cs = getComputedStyle(node);
+            const br = parseFloat(cs.borderTopLeftRadius) || 0;
+            const known = node.classList.contains("nx-user-bubble") ||
+              (node.matches && node.matches(".user-query-bubble-with-background, .query-content, [data-test-id='user-query-content'], [class*='query-bubble' i], [data-testid='user-message'], .user-message-bubble-color"));
+            const visual = isDarkBg(cs.backgroundColor, 0.20) && br >= 10;
+            if (known || visual) {
+              node.classList.remove("nx-glass-clear", "nx-fog-kill", "nx-fog-kill-pseudo");
+              node.classList.add("nx-user-bubble");
+              clearBubbleChildren(node, 0);
+              return true;
+            }
+          }
+        }
+      }
+      const kids = (node.shadowRoot ? node.shadowRoot.children : null) || node.children;
+      if (kids) {
+        for (let i = 0; i < kids.length; i++) queue.push({ node: kids[i], depth: depth + 1 });
+      }
+    }
+    return false;
+  }
+
   function tagUserBubbles() {
-    const hosts = document.querySelectorAll("user-query, user-query-content, [data-message-author-role='user'], [data-testid='user-message'], .user-query-bubble-with-background, .query-content");
+    const hosts = document.querySelectorAll("user-query, user-query-content, [data-test-id*='user-query'], [data-message-author-role='user'], [data-testid='user-message'], [data-testid*='user-turn'], [class*='user-message' i], [class*='human-message' i]");
     for (let i = 0; i < hosts.length; i++) {
       const h = hosts[i];
-      if (h.closest && h.closest(CODE_GUARD)) continue;
-      const bubble = h.matches && h.matches(".user-query-bubble-with-background, .query-content, [data-testid='user-message']")
-        ? h
-        : h.querySelector(".user-query-bubble-with-background, .query-content, [data-test-id='user-query-content'], .user-message-bubble-color");
-      if (bubble && !bubble.classList.contains("nx-user-bubble")) {
-        bubble.classList.remove("nx-glass-clear", "nx-fog-kill");
-        bubble.classList.add("nx-user-bubble");
+      if (!h.closest || !h.closest(CODE_GUARD)) markBubbleInContainer(h);
+    }
+  }
+
+  function hideDisclaimers(vw, vh) {
+    document.querySelectorAll("hallucination-disclaimer, .disclaimer-container, [data-test-id*='disclaimer'], footer, [class*='disclaimer' i]").forEach((n) => {
+      if (n.classList.contains("nx-disclaimer-node")) return;
+      if (n.closest && n.closest(`#nexus-bg-root, .nx-prompt-dock, .nx-user-bubble, model-response, user-query, ${CODE_GUARD}`)) return;
+      const txt = (n.textContent || "").trim();
+      if (n.tagName === "HALLUCINATION-DISCLAIMER" || (txt.length >= 12 && txt.length <= 200 && DISCLAIMER_RE.test(txt))) {
+        const r = n.getBoundingClientRect();
+        if (r.height > 0 && r.height <= 96 && r.top >= vh - 200) {
+          n.classList.add("nx-disclaimer-node", "nx-fog-kill");
+          clearAncestorsFog(n);
+        }
       }
+    });
+    // Also probe bottom-center coordinates for unclassed disclaimer text
+    for (const py of [vh - 8, vh - 18, vh - 30]) {
+      if (py < 100) continue;
+      try {
+        const stack = document.elementsFromPoint(Math.round(vw * 0.54), py);
+        for (let k = 0; k < stack.length; k++) {
+          const elP = stack[k];
+          if (elP.classList.contains("nx-disclaimer-node")) continue;
+          if (elP.closest && elP.closest(`.nx-prompt-dock, .nx-user-bubble, model-response, user-query, ${CODE_GUARD}`)) continue;
+          const txt = (elP.textContent || "").trim();
+          if (txt.length >= 12 && txt.length <= 160 && DISCLAIMER_RE.test(txt)) {
+            const r = elP.getBoundingClientRect();
+            if (r.height > 0 && r.height <= 64 && r.top >= vh - 160) {
+              elP.classList.add("nx-disclaimer-node", "nx-fog-kill");
+              clearAncestorsFog(elP);
+            }
+          }
+        }
+      } catch {}
     }
   }
 
@@ -544,11 +653,13 @@
       dock.classList.remove("nx-glass-clear", "nx-fog-kill", "nx-fog-kill-pseudo");
       dock.classList.add("nx-prompt-dock");
       dock.setAttribute("data-nx-dock", "1");
+      clearDockChildren(dock, 0);
       clearAncestorsFog(dock);
     }
 
-    // 3. User Message Bubbles
+    // 3. User Message Bubbles & Disclaimer Hiding
     tagUserBubbles();
+    hideDisclaimers(vw, vh);
 
     // 4. Top-right header pills ("Máy tính", "Hoàn tất", "Chia sẻ")
     if (SITE.id === "gemini") {
@@ -930,12 +1041,15 @@
   async function boot() {
     const stored = await chrome.storage.local.get(STORAGE_KEYS.config);
     config = Object.assign({}, DEFAULT_CONFIG, stored[STORAGE_KEYS.config] || {});
-    if (!config.v102Migrated && (config.glassOpacity === 42 || config.glassOpacity === 16)) {
-      config.glassOpacity = 4;
-      config.oledDim = 16;
-      config.blurPx = 8;
-      config.canvasOpacity = 72;
-      config.v102Migrated = true;
+    if (!config.v103Migrated) {
+      if (config.glassOpacity === 42 || config.glassOpacity === 16) config.glassOpacity = 4;
+      if (config.oledDim === 40 || config.oledDim === 14) config.oledDim = 16;
+      if (config.blurPx === 4 || config.blurPx === 6) config.blurPx = 8;
+      if (config.mode === "clean" && config.autoIntro === false) {
+        config.mode = "ev";
+        config.autoIntro = true;
+      }
+      config.v103Migrated = true;
       chrome.storage.local.set({ [STORAGE_KEYS.config]: config }).catch(() => {});
     }
     syncCssVars();
