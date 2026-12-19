@@ -21,10 +21,10 @@
     mode: "clean",
     themeId: "FIREFLIES",
     bgKind: "theme",
-    glassOpacity: 16,
+    glassOpacity: 4,
     canvasOpacity: 72,
-    oledDim: 14,
-    blurPx: 6,
+    oledDim: 16,
+    blurPx: 8,
     speed: 1.0,
     showWelcome: true,
     showSeam: true,
@@ -185,16 +185,18 @@
     const accent = (activeThemeSpec && activeThemeSpec.accentColor) || (config.mode === "jarvis" ? "#38bdf8" : "#00e5ff");
     const accentRgb = (activeThemeSpec && activeThemeSpec.accentRgb) || (config.mode === "jarvis" ? "56, 189, 248" : "0, 229, 255");
     const secondary = (activeThemeSpec && activeThemeSpec.secondaryColor) || (config.mode === "jarvis" ? "#f59e0b" : "#ff2a45");
-    const ga = Math.max(0.08, Math.min(0.92, (config.glassOpacity || 42) / 100));
-    const ca = Math.max(0.30, Math.min(0.95, (config.canvasOpacity || 76) / 100));
+    const glassRatio = Math.max(0, Math.min(1, (Number(config.glassOpacity) || 0) / 100));
+    const ca = Math.max(0.30, Math.min(0.95, (Number(config.canvasOpacity) || 72) / 100));
     root.style.setProperty("--nx-accent", accent);
     root.style.setProperty("--nx-accent-rgb", accentRgb);
     root.style.setProperty("--nx-secondary", secondary);
-    root.style.setProperty("--nx-glass-a", ga.toFixed(2));
-    root.style.setProperty("--nx-glass-a2", Math.min(0.94, ga + 0.14).toFixed(2));
+    root.style.setProperty("--nx-glass-a", (glassRatio * 0.72).toFixed(3));
+    root.style.setProperty("--nx-glass-a2", (glassRatio * 0.78).toFixed(3));
+    root.style.setProperty("--nx-tint-a", (0.04 + glassRatio * 0.18).toFixed(3));
+    root.style.setProperty("--nx-border-a", (0.58 + glassRatio * 0.30).toFixed(3));
     root.style.setProperty("--nx-canvas-a", ca.toFixed(2));
-    root.style.setProperty("--nx-blur", `${Math.max(0, Math.min(16, Number(config.blurPx) || 0))}px`);
-    root.style.setProperty("--nx-dim", ((Number(config.oledDim) || 40) / 100).toFixed(2));
+    root.style.setProperty("--nx-blur", `${Math.max(0, Math.min(24, Number(config.blurPx) || 8))}px`);
+    root.style.setProperty("--nx-dim", ((Number(config.oledDim) || 16) / 100).toFixed(2));
   }
 
   // =========================================================================
@@ -317,30 +319,290 @@
       dim: 0
     });
     updateSeamPosition();
+    ensureGlassObserver();
     setTimeout(updateSeamPosition, 600);
     setTimeout(updateSeamPosition, 1600);
     setTimeout(updateSeamPosition, 3200);
   }
 
-  // Lightweight sidebar seam update (no continuous MutationObserver!)
+  // =========================================================================
+  // PROVEN LIQUID GLASS DOM ENGINE (WeakSet-cached, 1800ms idle throttle)
+  // Restores 100% transparent sidebar, glowing prompt dock, user bubbles,
+  // top-right glass pills, energy seam, AND frosted right-panel separation.
+  // =========================================================================
+  const CODE_GUARD = "code-block, .code-block, .md-code-block, pre, code, .CodeMirror, .cm-editor, .monaco-editor";
+  const RIGHT_PANEL_SEL = "code-immersive-panel, immersive-panel, document-immersive-panel, extended-response-panel, artifact-panel, computer-use-panel, side-panel, [role='complementary'], .immersive-panel, .extended-response-container";
+  const sideDarkCache = new WeakSet();
+  const sideLightCache = new WeakSet();
+  let currentDockEl = null;
+  let scanTimer = null;
+  let lastScanTs = 0;
+
+  function isDarkBg(bg, minA = 0.14) {
+    if (!bg || bg === "transparent" || bg === "rgba(0, 0, 0, 0)") return false;
+    let m = bg.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/i);
+    if (m) {
+      const a = !m[4] ? 1 : (m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]));
+      return a >= minA && +m[1] < 96 && +m[2] < 96 && +m[3] < 108;
+    }
+    m = bg.match(/color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)/i);
+    if (m) {
+      const a = !m[4] ? 1 : (m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]));
+      return a >= minA && +m[1] < 0.38 && +m[2] < 0.38 && +m[3] < 0.42;
+    }
+    return false;
+  }
+
+  function hasDarkBackdrop(cs, minA = 0.14) {
+    if (!cs) return false;
+    if (isDarkBg(cs.backgroundColor, minA)) return true;
+    if (cs.backgroundImage && cs.backgroundImage !== "none" && cs.backgroundImage.includes("gradient")) return true;
+    return false;
+  }
+
+  function clearSideTree(root) {
+    if (!root) return;
+    const stack = [{ node: root, depth: 0 }];
+    while (stack.length) {
+      const { node, depth } = stack.pop();
+      if (!node || depth > 8) continue;
+      const kids = (node.shadowRoot ? node.shadowRoot.children : null) || node.children;
+      if (!kids) continue;
+      for (let i = 0; i < kids.length; i++) {
+        const n = kids[i];
+        if (!n || n.id === "nexus-bg-root" || n.id === "nexus-energy-seam") continue;
+        if (n.getAttribute && (n.getAttribute("aria-current") === "page" || n.classList.contains("selected"))) continue;
+        if (n.matches && n.matches(`[role='menu'], [role='listbox'], [role='dialog'], .cdk-overlay-pane, ${CODE_GUARD}, ${RIGHT_PANEL_SEL}`)) continue;
+        if (sideDarkCache.has(n)) {
+          if (!n.classList.contains("nx-side-clear")) n.classList.add("nx-side-clear");
+        } else if (!sideLightCache.has(n)) {
+          try {
+            const cs = getComputedStyle(n);
+            if (hasDarkBackdrop(cs, 0.08)) {
+              sideDarkCache.add(n);
+              n.classList.add("nx-side-clear");
+            } else {
+              sideLightCache.add(n);
+            }
+          } catch {}
+        }
+        stack.push({ node: n, depth: depth + 1 });
+      }
+    }
+  }
+
+  function findPromptDock(vw, vh) {
+    const cands = document.querySelectorAll("rich-textarea, #prompt-textarea, .ProseMirror[contenteditable='true'], [role='textbox'], [contenteditable='true'], textarea");
+    let bestAnchor = null;
+    let bestScore = -1;
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
+      if (c.closest && c.closest(`#nexus-bg-root, [role='dialog'], bard-sidenav, side-navigation-v2, nav, aside, ${CODE_GUARD}`)) continue;
+      const r = c.getBoundingClientRect();
+      if (r.width < 12 || r.height < 8 || r.bottom < vh * 0.25) continue;
+      let sc = Math.round((r.bottom / Math.max(1, vh)) * 40);
+      if (c.tagName === "RICH-TEXTAREA" || c.id === "prompt-textarea" || c.classList.contains("ProseMirror")) sc += 70;
+      if (c.closest && c.closest("input-area-v2, input-container, fieldset.input-area, form")) sc += 60;
+      if (sc > bestScore) { bestScore = sc; bestAnchor = c; }
+    }
+    if (!bestAnchor) return null;
+    let cur = bestAnchor.parentElement;
+    let steps = 0;
+    let bestDock = null;
+    let bestDockSc = -1;
+    while (cur && cur !== document.body && steps < 14) {
+      steps++;
+      const tag = cur.tagName;
+      if (tag === "MAIN" || tag === "CHAT-WINDOW" || tag === "CHAT-APP") break;
+      const r = cur.getBoundingClientRect();
+      if (r.height > 480 || r.width > Math.min(1180, vw * 0.94)) break;
+      const btns = cur.querySelectorAll ? cur.querySelectorAll("button, [role='button'], [role='combobox']").length : 0;
+      if (r.width >= 220 && r.height >= 38 && btns >= 1) {
+        const cs = getComputedStyle(cur);
+        const br = parseFloat(cs.borderTopLeftRadius) || 0;
+        const dark = isDarkBg(cs.backgroundColor, 0.18) || cur.classList.contains("nx-prompt-dock");
+        let dsc = (btns >= 2 ? 70 : 40) + (br >= 12 ? 25 : 0) + (dark ? 30 : 0);
+        if (dsc > bestDockSc) { bestDockSc = dsc; bestDock = cur; }
+      }
+      if ((tag === "INPUT-CONTAINER" || tag === "FIELDSET") && bestDock) break;
+      cur = cur.parentElement;
+    }
+    return bestDock || document.querySelector("input-area-v2 .text-input-field, fieldset.input-area, form:has(#prompt-textarea), form:has(.ProseMirror)");
+  }
+
+  function clearAncestorsFog(startEl) {
+    let anc = startEl && startEl.parentElement;
+    let steps = 0;
+    while (anc && anc !== document.body && steps < 10) {
+      steps++;
+      if (!anc.classList.contains("nx-prompt-dock") && !anc.classList.contains("nx-user-bubble") && !(anc.matches && anc.matches(RIGHT_PANEL_SEL))) {
+        anc.classList.add("nx-fog-kill");
+        try {
+          const b = getComputedStyle(anc, "::before");
+          const a = getComputedStyle(anc, "::after");
+          if ((b.content && b.content !== "none" && hasDarkBackdrop(b, 0.14)) || (a.content && a.content !== "none" && hasDarkBackdrop(a, 0.14))) {
+            anc.classList.add("nx-fog-kill-pseudo");
+          }
+        } catch {}
+      }
+      if (anc.tagName === "MAIN" || anc.tagName === "CHAT-APP") break;
+      anc = anc.parentElement;
+    }
+  }
+
+  function tagUserBubbles() {
+    const hosts = document.querySelectorAll("user-query, user-query-content, [data-message-author-role='user'], [data-testid='user-message'], .user-query-bubble-with-background, .query-content");
+    for (let i = 0; i < hosts.length; i++) {
+      const h = hosts[i];
+      if (h.closest && h.closest(CODE_GUARD)) continue;
+      const bubble = h.matches && h.matches(".user-query-bubble-with-background, .query-content, [data-testid='user-message']")
+        ? h
+        : h.querySelector(".user-query-bubble-with-background, .query-content, [data-test-id='user-query-content'], .user-message-bubble-color");
+      if (bubble && !bubble.classList.contains("nx-user-bubble")) {
+        bubble.classList.remove("nx-glass-clear", "nx-fog-kill");
+        bubble.classList.add("nx-user-bubble");
+      }
+    }
+  }
+
+  function tagRightPanels(vw, vh) {
+    // 1. Tag explicit known right-side panels (Canvas, Remote Computer, Artifacts)
+    document.querySelectorAll(RIGHT_PANEL_SEL).forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.width >= 260 && r.height >= vh * 0.45 && r.left >= vw * 0.25) {
+        p.setAttribute("data-nx-right-panel", "1");
+      }
+    });
+    // 2. Catch Gemini Remote Computer ("Máy tính từ xa" / "Remote computer") split container if rendered as generic div
+    if (SITE.id === "gemini") {
+      const headers = document.querySelectorAll("h1, h2, h3, [role='heading'], span, div");
+      for (let i = 0; i < headers.length; i++) {
+        const elN = headers[i];
+        if (elN.children && elN.children.length > 2) continue;
+        const t = (elN.textContent || "").trim();
+        if (t !== "Máy tính từ xa" && t !== "Remote computer" && t !== "Computer") continue;
+        const r = elN.getBoundingClientRect();
+        if (r.top > 120 || r.left < vw * 0.30) continue;
+        let cur = elN.parentElement;
+        let steps = 0;
+        let bestPanel = null;
+        while (cur && cur !== document.body && steps < 10) {
+          steps++;
+          const cr = cur.getBoundingClientRect();
+          if (cr.width >= vw * 0.30 && cr.width <= vw * 0.72 && cr.height >= vh * 0.65 && cr.left >= vw * 0.22) {
+            bestPanel = cur;
+          }
+          cur = cur.parentElement;
+        }
+        if (bestPanel) bestPanel.setAttribute("data-nx-right-panel", "1");
+        break;
+      }
+    }
+  }
+
   function updateSeamPosition() {
-    if (!seamEl) return;
-    if (!config.enabled || !config.showSeam) {
-      seamEl.classList.remove("visible");
+    if (!config.enabled) {
+      if (seamEl) seamEl.classList.remove("visible");
       return;
     }
-    const side = document.querySelector(SITE.sidebarSel);
-    if (!side) {
-      seamEl.classList.remove("visible");
-      return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    // 1. Transparent sidebar + Energy Seam
+    let seamX = null;
+    const sideRoots = document.querySelectorAll("bard-sidenav, side-navigation-v2, side-navigation-content, mat-sidenav, .mat-drawer, nav, aside, [role='navigation']");
+    for (let i = 0; i < sideRoots.length; i++) {
+      const root = sideRoots[i];
+      if (root.getAttribute && root.getAttribute("data-nx-right-panel") === "1") continue;
+      root.classList.add("nx-glass-shell", "nx-side-clear");
+      clearSideTree(root);
+      const r = root.getBoundingClientRect();
+      if (r.width >= 150 && r.width <= 420 && r.height >= vh * 0.45 && r.left <= 32 && r.right >= 140) {
+        const cs = getComputedStyle(root);
+        if (cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.1) {
+          seamX = seamX === null ? r.right : Math.max(seamX, r.right);
+        }
+      }
     }
-    const r = side.getBoundingClientRect();
-    if (r.width >= 150 && r.height >= 200 && r.right > 80 && r.right < window.innerWidth * 0.45) {
-      seamEl.style.left = `${Math.round(r.right)}px`;
-      seamEl.classList.add("visible");
-    } else {
-      seamEl.classList.remove("visible");
+    if (seamEl) {
+      if (config.showSeam && seamX !== null && seamX < vw * 0.45) {
+        seamEl.style.left = `${Math.round(seamX)}px`;
+        seamEl.classList.add("visible");
+      } else {
+        seamEl.classList.remove("visible");
+      }
     }
+
+    // 2. Glowing Liquid Glass Prompt Dock
+    const dock = findPromptDock(vw, vh);
+    if (dock) {
+      if (currentDockEl && currentDockEl !== dock) {
+        currentDockEl.classList.remove("nx-prompt-dock", "nx-dock-no-pseudo");
+        currentDockEl.removeAttribute("data-nx-dock");
+      }
+      currentDockEl = dock;
+      dock.classList.remove("nx-glass-clear", "nx-fog-kill", "nx-fog-kill-pseudo");
+      dock.classList.add("nx-prompt-dock");
+      dock.setAttribute("data-nx-dock", "1");
+      clearAncestorsFog(dock);
+    }
+
+    // 3. User Message Bubbles
+    tagUserBubbles();
+
+    // 4. Top-right header pills ("Máy tính", "Hoàn tất", "Chia sẻ")
+    if (SITE.id === "gemini") {
+      const minLeft = Math.max(360, vw * 0.35);
+      const btns = document.querySelectorAll("button:not([data-nx-glass]):not([data-nx-dock]), [role='button']:not([data-nx-glass]):not([data-nx-dock])");
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        if (b.closest && b.closest("#nexus-bg-root, .nx-prompt-dock, user-query")) continue;
+        const txt = (b.textContent || "").trim();
+        if (txt.length < 2 || txt.length > 44) continue;
+        const r = b.getBoundingClientRect();
+        if (r.top >= 0 && r.top < 96 && r.left >= minLeft && r.width >= 40 && r.height >= 18 && r.height <= 54) {
+          b.setAttribute("data-nx-glass", "1");
+          b.setAttribute("data-nx-pill", "1");
+        }
+      }
+    }
+
+    // 5. Frosted Glass Right Panels (Canvas + Remote Computer)
+    tagRightPanels(vw, vh);
+  }
+
+  function scheduleGlassSync() {
+    if (!config.enabled || document.hidden || scanTimer) return;
+    const elapsed = performance.now() - lastScanTs;
+    const wait = elapsed >= 1800 ? 180 : Math.max(180, 1800 - elapsed);
+    scanTimer = setTimeout(() => {
+      scanTimer = null;
+      const run = () => {
+        if (!config.enabled || document.hidden) return;
+        lastScanTs = performance.now();
+        try { updateSeamPosition(); } catch {}
+      };
+      if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 600 });
+      else run();
+    }, wait);
+  }
+
+  // Scoped lightweight observer (ignores typing & code streaming!)
+  const IGNORED_MUT = "pre, code, .cm-editor, .CodeMirror, .monaco-editor, [contenteditable='true'], textarea, #nexus-bg-root, #nexus-energy-seam";
+  let glassObserver = null;
+  function ensureGlassObserver() {
+    if (glassObserver || !document.body) return;
+    glassObserver = new MutationObserver((recs) => {
+      if (!config.enabled || document.hidden) return;
+      for (let i = 0; i < recs.length; i++) {
+        const t = recs[i].target;
+        if (!t || t.nodeType !== 1) continue;
+        if (t.closest && t.closest(IGNORED_MUT)) continue;
+        scheduleGlassSync();
+        break;
+      }
+    });
+    glassObserver.observe(document.body, { childList: true, subtree: true });
   }
 
   // =========================================================================
@@ -668,11 +930,12 @@
   async function boot() {
     const stored = await chrome.storage.local.get(STORAGE_KEYS.config);
     config = Object.assign({}, DEFAULT_CONFIG, stored[STORAGE_KEYS.config] || {});
-    if (!config.v101Migrated && config.glassOpacity === 42 && config.oledDim === 40) {
-      config.glassOpacity = 16;
-      config.oledDim = 14;
-      config.blurPx = 6;
-      config.v101Migrated = true;
+    if (!config.v102Migrated && (config.glassOpacity === 42 || config.glassOpacity === 16)) {
+      config.glassOpacity = 4;
+      config.oledDim = 16;
+      config.blurPx = 8;
+      config.canvasOpacity = 72;
+      config.v102Migrated = true;
       chrome.storage.local.set({ [STORAGE_KEYS.config]: config }).catch(() => {});
     }
     syncCssVars();

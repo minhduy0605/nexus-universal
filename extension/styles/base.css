@@ -1,15 +1,17 @@
-/* N.E.X.U.S. // Universal - Shared Base Styles (document_start, zero blur bloat) */
+/* N.E.X.U.S. // Universal - Shared Base & Liquid Glass Styles (v1.0.2) */
 :root {
   --nx-accent: #a3e635;
   --nx-accent-rgb: 163, 230, 53;
   --nx-secondary: #fde047;
   --nx-base-rgb: 8, 12, 22;
-  --nx-glass-a: 0.16;
-  --nx-glass-a2: 0.28;
+  --nx-glass-a: 0.00;
+  --nx-glass-a2: 0.04;
+  --nx-tint-a: 0.04;
   --nx-canvas-a: 0.72;
   --nx-border-a: 0.62;
-  --nx-blur: 6px;
-  --nx-dim: 0.14;
+  --nx-spec-a: 0.28;
+  --nx-blur: 8px;
+  --nx-dim: 0.16;
 }
 
 /* Fixed live background mount behind the AI app */
@@ -39,7 +41,7 @@
 #nexus-bg-dim {
   position: absolute !important;
   inset: 0 !important;
-  background: rgba(2, 4, 10, var(--nx-dim, 0.14)) !important;
+  background: rgba(4, 6, 14, var(--nx-dim, 0.16)) !important;
   pointer-events: none !important;
 }
 
@@ -68,11 +70,137 @@
   opacity: 1 !important;
 }
 
-/* Ensure AI app sits cleanly above the background layer */
 html.nexus-on,
 html.nexus-on body {
   background: transparent !important;
   background-color: transparent !important;
+}
+
+/* Proven Liquid Glass Prompt Dock (StyleX/Angular-proof via data-nx-dock + .nx-prompt-dock) */
+html.nexus-on .nx-prompt-dock.nx-prompt-dock,
+html.nexus-on [data-nx-dock="1"][data-nx-dock="1"] {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a, 0)) 0%,
+    rgba(var(--nx-accent-rgb), var(--nx-tint-a, 0.04)) 52%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2, 0.04)) 100%
+  ) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  border: 1.25px solid rgba(var(--nx-accent-rgb), var(--nx-border-a, 0.62)) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--nx-accent-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, var(--nx-spec-a, 0.28)), inset 0 -1px 0 rgba(var(--nx-accent-rgb), 0.18) !important;
+  isolation: isolate;
+}
+
+html.nexus-on .nx-prompt-dock.nx-prompt-dock:focus-within,
+html.nexus-on [data-nx-dock="1"][data-nx-dock="1"]:focus-within {
+  border-color: rgba(var(--nx-accent-rgb), 0.92) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36), 0 0 26px rgba(var(--nx-accent-rgb), 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+html.nexus-on .nx-prompt-dock *:not(button):not([role="button"]):not(img):not(svg):not(canvas):not(video),
+html.nexus-on [data-nx-dock="1"] *:not(button):not([role="button"]):not(img):not(svg):not(canvas):not(video) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.nexus-on .nx-dock-no-pseudo::before,
+html.nexus-on .nx-dock-no-pseudo::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Proven Liquid Glass User Message Bubble */
+html.nexus-on .nx-user-bubble.nx-user-bubble {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-accent-rgb), var(--nx-tint-a, 0.04)) 0%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a, 0)) 55%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2, 0.04)) 100%
+  ) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  border: 1.25px solid rgba(var(--nx-accent-rgb), var(--nx-border-a, 0.62)) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24), 0 0 16px rgba(var(--nx-accent-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, var(--nx-spec-a, 0.28)) !important;
+  color: #f8fafc !important;
+}
+
+html.nexus-on .nx-user-bubble > *:not(button):not([role="button"]):not(img):not(pre):not(code):not(code-block),
+html.nexus-on .nx-glass-clear {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Proven Liquid Glass Top-Right Pills & Floating Popups */
+html.nexus-on [data-nx-glass="1"][data-nx-glass="1"] {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a, 0)) 0%,
+    rgba(var(--nx-accent-rgb), var(--nx-tint-a, 0.04)) 52%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2, 0.04)) 100%
+  ) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 8px)) saturate(135%) !important;
+  border: 1.15px solid rgba(var(--nx-accent-rgb), 0.58) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 10px rgba(var(--nx-accent-rgb), 0.12) !important;
+}
+
+html.nexus-on [data-nx-pill="1"] {
+  border-radius: 999px !important;
+}
+
+html.nexus-on [data-nx-popup="1"] {
+  backdrop-filter: blur(max(var(--nx-blur, 8px), 12px)) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(max(var(--nx-blur, 8px), 12px)) saturate(140%) !important;
+  border-radius: 18px !important;
+}
+
+/* 100% Transparent Sidebar & Bottom Fog Killer */
+html.nexus-on .nx-side-clear.nx-side-clear,
+html.nexus-on .nx-glass-shell.nx-glass-shell,
+html.nexus-on .nx-fog-kill.nx-fog-kill {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html.nexus-on .nx-side-clear::before,
+html.nexus-on .nx-side-clear::after,
+html.nexus-on .nx-fog-kill-pseudo::before,
+html.nexus-on .nx-fog-kill-pseudo::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  display: none !important;
+  content: none !important;
+}
+
+/* Frosted Right Side Panel (Remote Computer / Canvas / Artifacts) — cleanly separated from chat */
+html.nexus-on [data-nx-right-panel="1"][data-nx-right-panel="1"] {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.72)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(max(var(--nx-blur, 8px), 10px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(max(var(--nx-blur, 8px), 10px)) saturate(125%) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.34) !important;
+  border-left: 1.5px solid rgba(var(--nx-accent-rgb), 0.56) !important;
+  border-radius: 16px !important;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.44), inset 1px 0 0 rgba(var(--nx-accent-rgb), 0.18) !important;
 }
 
 /* Never draw borders on individual code editor lines */
