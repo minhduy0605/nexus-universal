@@ -1,0 +1,54 @@
+{
+  "id": "THOR-STORM",
+  "name": "Thor Stormbreaker",
+  "origin": "Marvel · Asgard",
+  "category": "hero",
+  "accentColor": "#38bdf8",
+  "accentRgb": "56, 189, 248",
+  "secondaryColor": "#e0f2fe",
+  "description": "Thần Sấm Asgard gọi bão tố với mây giông dày, tia sét xanh chớp liên hoàn và sóng chấn động Stormbreaker.",
+  "bg": [
+    "#030712",
+    "#0b1a36",
+    "#050d1f"
+  ],
+  "vignetteRgb": "56, 189, 248",
+  "blooms": [
+    {
+      "x": 0.76,
+      "y": 0.26,
+      "r": 0.5,
+      "color": "rgba(56, 189, 248, 0.20)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.74,
+      "r": 0.4,
+      "color": "rgba(224, 242, 254, 0.12)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "clouds",
+      "count": 10,
+      "color": "rgba(186, 230, 253, 0.16)"
+    },
+    {
+      "type": "lightning",
+      "chance": 0.48,
+      "outerColor": "rgba(56, 189, 248, 0.62)",
+      "coreColor": "rgba(240, 249, 255, 0.96)"
+    },
+    {
+      "type": "shockwaves"
+    },
+    {
+      "type": "sparks",
+      "count": 38,
+      "rgb": "125, 211, 252",
+      "speedMult": 1.1
+    }
+  ]
+}

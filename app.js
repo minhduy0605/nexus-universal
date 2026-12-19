@@ -226,6 +226,8 @@ function rebuildAllThemes() {
   document.getElementById("count-suit").textContent = String(allThemes.filter((t) => t.category === "suit").length);
   document.getElementById("count-skill").textContent = String(allThemes.filter((t) => t.category === "skill").length);
   document.getElementById("count-art").textContent = String(allThemes.filter((t) => t.category === "art").length);
+  const ch = document.getElementById("count-hero"); if (ch) ch.textContent = String(allThemes.filter((t) => t.category === "hero").length);
+  const cl = document.getElementById("count-lifestyle"); if (cl) cl.textContent = String(allThemes.filter((t) => t.category === "lifestyle").length);
   document.getElementById("count-custom").textContent = String(customThemes.length);
 }
 

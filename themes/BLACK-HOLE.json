@@ -1,0 +1,65 @@
+{
+  "id": "BLACK-HOLE",
+  "name": "Hố Đen Vũ Trụ",
+  "origin": "Deep Space OLED",
+  "category": "lifestyle",
+  "accentColor": "#fb923c",
+  "accentRgb": "251, 146, 60",
+  "secondaryColor": "#facc15",
+  "description": "Đĩa bồi tụ cam lửa xoay quanh hố đen sâu thẳm trên nền đen tuyệt đối chuẩn OLED cùng sao nền và vòng cung.",
+  "bg": [
+    "#020205",
+    "#09060d",
+    "#030206"
+  ],
+  "vignetteRgb": "251, 146, 60",
+  "blooms": [
+    {
+      "x": 0.82,
+      "y": 0.46,
+      "r": 0.44,
+      "color": "rgba(251, 146, 60, 0.20)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.28,
+      "r": 0.34,
+      "color": "rgba(250, 204, 21, 0.08)",
+      "px": -0.5,
+      "py": -0.4
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 78,
+      "maxY": 0.85,
+      "colors": [
+        "#ffffff",
+        "#fed7aa",
+        "#bae6fd"
+      ]
+    },
+    {
+      "type": "portal",
+      "x": 0.82,
+      "y": 0.46,
+      "rFrac": 0.11,
+      "c1": "rgba(251, 146, 60, 0.56)",
+      "c2": "rgba(250, 204, 21, 0.36)"
+    },
+    {
+      "type": "coronaArcs"
+    },
+    {
+      "type": "shoots",
+      "count": 2
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "251, 146, 60",
+      "speedMult": 0.65
+    }
+  ]
+}

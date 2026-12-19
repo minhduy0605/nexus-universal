@@ -1,0 +1,61 @@
+{
+  "id": "GAMING-RGB",
+  "name": "Gaming RGB",
+  "origin": "PC Battlestation",
+  "category": "lifestyle",
+  "accentColor": "#a855f7",
+  "accentRgb": "168, 85, 247",
+  "secondaryColor": "#06b6d4",
+  "description": "Phong cách PC Gaming với mạch bo mạch phát sáng, lưới năng lượng RGB tím cyan và đường tốc độ sắc nét.",
+  "bg": [
+    "#04040e",
+    "#120826",
+    "#051120"
+  ],
+  "vignetteRgb": "168, 85, 247",
+  "blooms": [
+    {
+      "x": 0.76,
+      "y": 0.26,
+      "r": 0.5,
+      "color": "rgba(168, 85, 247, 0.18)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.74,
+      "r": 0.46,
+      "color": "rgba(6, 182, 212, 0.16)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "circuit",
+      "color": "rgba(168, 85, 247, 0.28)",
+      "pulseColor": "rgba(34, 211, 238, 0.62)"
+    },
+    {
+      "type": "hex",
+      "rgb": "168, 85, 247",
+      "speed": 1.6,
+      "edgeFrac": 0.3,
+      "alpha": 0.16
+    },
+    {
+      "type": "speedLines",
+      "count": 34,
+      "rgb": "34, 211, 238"
+    },
+    {
+      "type": "corners",
+      "color": "rgba(236, 72, 153, 0.36)"
+    },
+    {
+      "type": "sparks",
+      "count": 30,
+      "rgb": "236, 72, 153",
+      "speedMult": 0.95
+    }
+  ]
+}

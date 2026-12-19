@@ -1,0 +1,64 @@
+{
+  "id": "MID-AUTUMN",
+  "name": "Đêm Trăng Trung Thu",
+  "origin": "Rằm Tháng 8",
+  "category": "lifestyle",
+  "accentColor": "#fbbf24",
+  "accentRgb": "251, 191, 36",
+  "secondaryColor": "#f97316",
+  "description": "Trăng rằm vàng rực giữa mây thu êm đềm, đèn trời bay lơ lửng và đàn cá chép trông trăng an yên.",
+  "bg": [
+    "#050816",
+    "#121a34",
+    "#090d1f"
+  ],
+  "vignetteRgb": "251, 191, 36",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.2,
+      "r": 0.46,
+      "color": "rgba(251, 191, 36, 0.20)"
+    },
+    {
+      "x": 0.26,
+      "y": 0.78,
+      "r": 0.4,
+      "color": "rgba(249, 115, 22, 0.12)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 46,
+      "maxY": 0.54,
+      "colors": [
+        "#fef3c7",
+        "#fde68a"
+      ]
+    },
+    {
+      "type": "moon",
+      "x": 0.84,
+      "y": 0.2
+    },
+    {
+      "type": "clouds",
+      "count": 8,
+      "color": "rgba(254, 243, 199, 0.14)"
+    },
+    {
+      "type": "koi",
+      "count": 4
+    },
+    {
+      "type": "fireflies",
+      "count": 36,
+      "minR": 1.6,
+      "maxR": 2.8,
+      "rgb": "251, 191, 36"
+    }
+  ]
+}

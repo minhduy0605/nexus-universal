@@ -1,0 +1,67 @@
+{
+  "id": "NOEL-NIGHT",
+  "name": "Đêm Giáng Sinh",
+  "origin": "Noel 25/12",
+  "category": "lifestyle",
+  "accentColor": "#ef4444",
+  "accentRgb": "239, 68, 68",
+  "secondaryColor": "#22c55e",
+  "description": "Đêm Noel ấm áp giữa rừng thông xanh thẫm, tuyết rơi trắng mịn và ánh đèn lễ hội đỏ vàng lung linh.",
+  "bg": [
+    "#040e09",
+    "#0a2216",
+    "#14080a"
+  ],
+  "vignetteRgb": "239, 68, 68",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.24,
+      "r": 0.46,
+      "color": "rgba(239, 68, 68, 0.16)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.74,
+      "r": 0.44,
+      "color": "rgba(34, 197, 94, 0.14)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 48,
+      "maxY": 0.52,
+      "colors": [
+        "#fef08a",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "forestTrunks"
+    },
+    {
+      "type": "petals",
+      "count": 52,
+      "colors": [
+        "rgba(255, 255, 255, 0.84)",
+        "rgba(224, 242, 254, 0.66)"
+      ]
+    },
+    {
+      "type": "fireflies",
+      "count": 34,
+      "minR": 1.6,
+      "maxR": 2.6,
+      "rgb": "250, 204, 21"
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "rgb": "248, 113, 113",
+      "speedMult": 0.55
+    }
+  ]
+}

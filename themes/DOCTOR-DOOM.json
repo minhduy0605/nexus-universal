@@ -1,0 +1,56 @@
+{
+  "id": "DOCTOR-DOOM",
+  "name": "Doctor Doom",
+  "origin": "Marvel · Latveria",
+  "category": "hero",
+  "accentColor": "#10b981",
+  "accentRgb": "16, 185, 129",
+  "secondaryColor": "#94a3b8",
+  "description": "Quyền năng tối thượng của Victor Von Doom: vòng ma thuật lục bảo Latveria, giáp thép và tia sét xanh lục.",
+  "bg": [
+    "#030b07",
+    "#071f14",
+    "#050d0a"
+  ],
+  "vignetteRgb": "16, 185, 129",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.3,
+      "r": 0.5,
+      "color": "rgba(16, 185, 129, 0.18)"
+    },
+    {
+      "x": 0.22,
+      "y": 0.72,
+      "r": 0.4,
+      "color": "rgba(148, 163, 184, 0.10)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "cloakBands"
+    },
+    {
+      "type": "mandala",
+      "color": "rgba(16, 185, 129, 0.34)"
+    },
+    {
+      "type": "armorRibs"
+    },
+    {
+      "type": "lightning",
+      "chance": 0.26,
+      "outerColor": "rgba(16, 185, 129, 0.52)",
+      "coreColor": "rgba(167, 243, 208, 0.92)"
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "52, 211, 153",
+      "speedMult": 0.75
+    }
+  ]
+}

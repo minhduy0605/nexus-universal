@@ -1,0 +1,56 @@
+{
+  "id": "AUTUMN-MAPLE",
+  "name": "Thu Lá Đỏ",
+  "origin": "Mùa Thu",
+  "category": "lifestyle",
+  "accentColor": "#f97316",
+  "accentRgb": "249, 115, 22",
+  "secondaryColor": "#facc15",
+  "description": "Rừng thu chiều tà ấm áp với lá phong đỏ cam vàng rơi chậm và ánh nắng xiên xuyên kẽ cây.",
+  "bg": [
+    "#100704",
+    "#241108",
+    "#160a05"
+  ],
+  "vignetteRgb": "249, 115, 22",
+  "blooms": [
+    {
+      "x": 0.76,
+      "y": 0.28,
+      "r": 0.5,
+      "color": "rgba(249, 115, 22, 0.17)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.76,
+      "r": 0.38,
+      "color": "rgba(250, 204, 21, 0.10)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "forestTrunks"
+    },
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "petals",
+      "count": 48,
+      "colors": [
+        "rgba(249, 115, 22, 0.82)",
+        "rgba(239, 68, 68, 0.72)",
+        "rgba(250, 204, 21, 0.68)"
+      ]
+    },
+    {
+      "type": "fireflies",
+      "count": 24,
+      "minR": 1.4,
+      "maxR": 2.2,
+      "rgb": "251, 191, 36"
+    }
+  ]
+}

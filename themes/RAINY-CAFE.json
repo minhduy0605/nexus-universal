@@ -1,0 +1,57 @@
+{
+  "id": "RAINY-CAFE",
+  "name": "Cà Phê Mưa Đêm",
+  "origin": "Cozy Espresso",
+  "category": "lifestyle",
+  "accentColor": "#f59e0b",
+  "accentRgb": "245, 158, 11",
+  "secondaryColor": "#d97706",
+  "description": "Hạt mưa rơi chéo bên khung cửa quán cà phê tối cùng ánh đèn hổ phách mờ dịu, đọc tài liệu cực thư giãn.",
+  "bg": [
+    "#0c0805",
+    "#1c120a",
+    "#100b07"
+  ],
+  "vignetteRgb": "245, 158, 11",
+  "blooms": [
+    {
+      "x": 0.74,
+      "y": 0.36,
+      "r": 0.48,
+      "color": "rgba(245, 158, 11, 0.16)"
+    },
+    {
+      "x": 0.26,
+      "y": 0.74,
+      "r": 0.42,
+      "color": "rgba(217, 119, 6, 0.12)",
+      "px": -0.5,
+      "py": -0.4
+    }
+  ],
+  "layers": [
+    {
+      "type": "noirLights"
+    },
+    {
+      "type": "rain",
+      "count": 76,
+      "slant": 0.18,
+      "colors": [
+        "rgba(251, 191, 36, 0.34)",
+        "rgba(254, 243, 199, 0.24)"
+      ]
+    },
+    {
+      "type": "fireflies",
+      "count": 24,
+      "minR": 1.6,
+      "maxR": 3.0,
+      "rgb": "251, 191, 36"
+    },
+    {
+      "type": "grain",
+      "count": 55
+    }
+  ]
+}

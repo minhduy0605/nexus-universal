@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "N.E.X.U.S. // Universal",
-  "short_name": "N.E.X.U.S.",
-  "version": "1.0.3",
-  "description": "Neural Extension for Universal Styling — Lightweight OLED glassmorphism, 25 live themes, and Clean / E.V. / J.A.R.V.I.S. modes for Gemini, Claude, ChatGPT, and DeepSeek.",
+  "short_name": "NEXUS",
+  "version": "1.0.0",
+  "description": "N.E.X.U.S. // Universal AI HUD (Clean, E.V., J.A.R.V.I.S.) for Gemini, Claude & ChatGPT with original Intro, Biometrics, Mask Calibration, Stark Fabricator 3D and Liquid Glass.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -31,91 +31,17 @@
   "content_scripts": [
     {
       "matches": [
-        "https://gemini.google.com/*"
-      ],
-      "css": [
-        "styles/base.css",
-        "styles/gemini.css"
-      ],
-      "js": [
-        "engine/theme-engine.js",
-        "content/nexus-core.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": false
-    },
-    {
-      "matches": [
-        "https://claude.ai/*"
-      ],
-      "css": [
-        "styles/base.css",
-        "styles/claude.css"
-      ],
-      "js": [
-        "engine/theme-engine.js",
-        "content/nexus-core.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": false
-    },
-    {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://chat.openai.com/*"
-      ],
-      "css": [
-        "styles/base.css",
-        "styles/chatgpt.css"
-      ],
-      "js": [
-        "engine/theme-engine.js",
-        "content/nexus-core.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": false
-    },
-    {
-      "matches": [
-        "https://chat.deepseek.com/*"
-      ],
-      "css": [
-        "styles/base.css",
-        "styles/deepseek.css"
-      ],
-      "js": [
-        "engine/theme-engine.js",
-        "content/nexus-core.js"
-      ],
-      "run_at": "document_start",
-      "all_frames": false
-    },
-    {
-      "matches": [
-        "https://minhduy0605.github.io/*"
-      ],
-      "js": [
-        "content/hub-bridge.js"
-      ],
-      "run_at": "document_idle",
-      "all_frames": false
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "data/catalog.json",
-        "data/themes/*.json",
-        "icons/*.png"
-      ],
-      "matches": [
         "https://gemini.google.com/*",
         "https://claude.ai/*",
         "https://chatgpt.com/*",
         "https://chat.openai.com/*",
-        "https://chat.deepseek.com/*",
         "https://minhduy0605.github.io/*"
-      ]
+      ],
+      "js": [
+        "content/ev-hud.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
     }
   ]
 }

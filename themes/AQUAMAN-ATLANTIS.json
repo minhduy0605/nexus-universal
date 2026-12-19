@@ -1,0 +1,54 @@
+{
+  "id": "AQUAMAN-ATLANTIS",
+  "name": "Aquaman Atlantis",
+  "origin": "DC · Atlantis",
+  "category": "hero",
+  "accentColor": "#14b8a6",
+  "accentRgb": "20, 184, 166",
+  "secondaryColor": "#f59e0b",
+  "description": "Vương quốc biển sâu Atlantis huyền ảo với sinh vật phát quang, tia sáng xuyên mặt nước và bụi vàng đinh ba.",
+  "bg": [
+    "#020c12",
+    "#062530",
+    "#03141c"
+  ],
+  "vignetteRgb": "20, 184, 166",
+  "blooms": [
+    {
+      "x": 0.74,
+      "y": 0.26,
+      "r": 0.5,
+      "color": "rgba(20, 184, 166, 0.18)"
+    },
+    {
+      "x": 0.26,
+      "y": 0.76,
+      "r": 0.42,
+      "color": "rgba(245, 158, 11, 0.14)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "jellyfish",
+      "count": 6
+    },
+    {
+      "type": "fireflies",
+      "count": 36,
+      "minR": 1.4,
+      "maxR": 2.5,
+      "rgb": "251, 191, 36"
+    },
+    {
+      "type": "sparks",
+      "count": 20,
+      "rgb": "45, 212, 191",
+      "speedMult": 0.5
+    }
+  ]
+}

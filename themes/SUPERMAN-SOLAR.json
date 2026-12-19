@@ -1,0 +1,57 @@
+{
+  "id": "SUPERMAN-SOLAR",
+  "name": "Superman Solar",
+  "origin": "DC · Metropolis",
+  "category": "hero",
+  "accentColor": "#3b82f6",
+  "accentRgb": "59, 130, 246",
+  "secondaryColor": "#ef4444",
+  "description": "Ánh sáng mặt trời vàng Krypton rực rỡ trên nền trời sao xanh thẳm kèm đường tốc độ bay siêu thanh.",
+  "bg": [
+    "#03091a",
+    "#0a1d42",
+    "#14070c"
+  ],
+  "vignetteRgb": "59, 130, 246",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.22,
+      "r": 0.52,
+      "color": "rgba(250, 204, 21, 0.16)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.74,
+      "r": 0.46,
+      "color": "rgba(59, 130, 246, 0.18)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 54,
+      "maxY": 0.62,
+      "colors": [
+        "#e0f2fe",
+        "#fef08a"
+      ]
+    },
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "speedLines",
+      "count": 36,
+      "rgb": "96, 165, 250"
+    },
+    {
+      "type": "sparks",
+      "count": 28,
+      "rgb": "248, 113, 113",
+      "speedMult": 0.9
+    }
+  ]
+}

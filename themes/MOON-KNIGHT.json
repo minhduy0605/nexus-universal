@@ -1,0 +1,62 @@
+{
+  "id": "MOON-KNIGHT",
+  "name": "Moon Knight",
+  "origin": "Marvel · Khonshu",
+  "category": "hero",
+  "accentColor": "#e2e8f0",
+  "accentRgb": "226, 232, 240",
+  "secondaryColor": "#38bdf8",
+  "description": "Hiệp sĩ Ánh Trăng trắng bạc của Khonshu với vầng trăng sáng lạnh, mây đêm Ai Cập, dải băng áo choàng và bụi bạc.",
+  "bg": [
+    "#04060c",
+    "#0e1526",
+    "#060912"
+  ],
+  "vignetteRgb": "226, 232, 240",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.18,
+      "r": 0.48,
+      "color": "rgba(226, 232, 240, 0.18)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.74,
+      "r": 0.38,
+      "color": "rgba(56, 189, 248, 0.10)",
+      "px": -0.5,
+      "py": -0.4
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 56,
+      "maxY": 0.56,
+      "colors": [
+        "#ffffff",
+        "#cbd5e1"
+      ]
+    },
+    {
+      "type": "moon",
+      "x": 0.84,
+      "y": 0.18
+    },
+    {
+      "type": "clouds",
+      "count": 8,
+      "color": "rgba(226, 232, 240, 0.14)"
+    },
+    {
+      "type": "cloakBands"
+    },
+    {
+      "type": "sparks",
+      "count": 28,
+      "rgb": "248, 250, 252",
+      "speedMult": 0.6
+    }
+  ]
+}

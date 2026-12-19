@@ -1,0 +1,56 @@
+{
+  "id": "SPRING-BLOSSOM",
+  "name": "Xuân Đào Nở",
+  "origin": "Mùa Xuân",
+  "category": "lifestyle",
+  "accentColor": "#fb7185",
+  "accentRgb": "251, 113, 133",
+  "secondaryColor": "#fde047",
+  "description": "Cành đào xuân nở rộ trong nắng sớm nhẹ nhàng, cánh hoa hồng phớt bay cùng đom đóm đầu mùa.",
+  "bg": [
+    "#0c060c",
+    "#1f0e1c",
+    "#120914"
+  ],
+  "vignetteRgb": "251, 113, 133",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.24,
+      "r": 0.48,
+      "color": "rgba(251, 113, 133, 0.16)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.76,
+      "r": 0.36,
+      "color": "rgba(253, 224, 71, 0.08)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "sakuraBranch"
+    },
+    {
+      "type": "petals",
+      "count": 46,
+      "colors": [
+        "rgba(251, 113, 133, 0.80)",
+        "rgba(253, 164, 175, 0.68)",
+        "rgba(255, 228, 230, 0.56)"
+      ]
+    },
+    {
+      "type": "fireflies",
+      "count": 22,
+      "minR": 1.2,
+      "maxR": 2.0,
+      "rgb": "253, 224, 71"
+    }
+  ]
+}

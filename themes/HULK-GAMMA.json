@@ -1,0 +1,53 @@
+{
+  "id": "HULK-GAMMA",
+  "name": "Hulk Gamma",
+  "origin": "Marvel · Gamma",
+  "category": "hero",
+  "accentColor": "#22c55e",
+  "accentRgb": "34, 197, 94",
+  "secondaryColor": "#a855f7",
+  "description": "Năng lượng bức xạ Gamma xanh lục bùng nổ với sóng chấn động mạnh mẽ và hồ quang phóng xạ trên nền tím tối.",
+  "bg": [
+    "#040d06",
+    "#0b2411",
+    "#12081c"
+  ],
+  "vignetteRgb": "34, 197, 94",
+  "blooms": [
+    {
+      "x": 0.74,
+      "y": 0.34,
+      "r": 0.52,
+      "color": "rgba(34, 197, 94, 0.20)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.72,
+      "r": 0.42,
+      "color": "rgba(168, 85, 247, 0.13)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "shockwaves"
+    },
+    {
+      "type": "coronaArcs"
+    },
+    {
+      "type": "hex",
+      "rgb": "34, 197, 94",
+      "speed": 1.35,
+      "edgeFrac": 0.28,
+      "alpha": 0.15
+    },
+    {
+      "type": "sparks",
+      "count": 36,
+      "rgb": "74, 222, 128",
+      "speedMult": 0.95
+    }
+  ]
+}

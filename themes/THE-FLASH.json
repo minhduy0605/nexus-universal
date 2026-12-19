@@ -1,0 +1,51 @@
+{
+  "id": "THE-FLASH",
+  "name": "The Flash",
+  "origin": "DC · Speed Force",
+  "category": "hero",
+  "accentColor": "#ef4444",
+  "accentRgb": "239, 68, 68",
+  "secondaryColor": "#facc15",
+  "description": "Tốc độ ánh sáng Speed Force với tia sét vàng cam dày đặc, vệt tốc độ đỏ rực và mưa tia lửa siêu tốc.",
+  "bg": [
+    "#120305",
+    "#29080c",
+    "#160507"
+  ],
+  "vignetteRgb": "239, 68, 68",
+  "blooms": [
+    {
+      "x": 0.76,
+      "y": 0.34,
+      "r": 0.5,
+      "color": "rgba(250, 204, 21, 0.20)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.68,
+      "r": 0.46,
+      "color": "rgba(239, 68, 68, 0.18)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "speedLines",
+      "count": 52,
+      "rgb": "250, 204, 21"
+    },
+    {
+      "type": "lightning",
+      "chance": 0.52,
+      "outerColor": "rgba(249, 115, 22, 0.60)",
+      "coreColor": "rgba(254, 240, 138, 0.96)"
+    },
+    {
+      "type": "sparks",
+      "count": 44,
+      "rgb": "253, 224, 71",
+      "speedMult": 1.35
+    }
+  ]
+}

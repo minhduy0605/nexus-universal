@@ -1,0 +1,56 @@
+{
+  "id": "IRON-MAN",
+  "name": "Iron Man MK-85",
+  "origin": "Marvel · Stark",
+  "category": "hero",
+  "accentColor": "#f59e0b",
+  "accentRgb": "245, 158, 11",
+  "secondaryColor": "#ef4444",
+  "description": "Bộ giáp Stark đỏ vàng kim huyền thoại với sườn giáp Nano, tâm ngắm HUD, mạch Arc Reactor và tia năng lượng.",
+  "bg": [
+    "#120405",
+    "#29090b",
+    "#140806"
+  ],
+  "vignetteRgb": "245, 158, 11",
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.3,
+      "r": 0.48,
+      "color": "rgba(245, 158, 11, 0.18)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.72,
+      "r": 0.44,
+      "color": "rgba(239, 68, 68, 0.16)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "armorRibs"
+    },
+    {
+      "type": "circuit",
+      "color": "rgba(245, 158, 11, 0.30)",
+      "pulseColor": "rgba(56, 189, 248, 0.68)"
+    },
+    {
+      "type": "reticle",
+      "color": "rgba(250, 204, 21, 0.38)"
+    },
+    {
+      "type": "corners",
+      "color": "rgba(56, 189, 248, 0.34)"
+    },
+    {
+      "type": "sparks",
+      "count": 30,
+      "rgb": "253, 224, 71",
+      "speedMult": 0.85
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "BOBA-MILKTEA",
+  "name": "Trà Sữa Trân Châu",
+  "origin": "Chill Drink",
+  "category": "lifestyle",
+  "accentColor": "#d97706",
+  "accentRgb": "217, 119, 6",
+  "secondaryColor": "#fde68a",
+  "description": "Tông nâu caramel và kem sữa ấm áp với các hạt trân châu tròn trôi lơ lửng cùng bọt khí nhẹ dịu mắt.",
+  "bg": [
+    "#140c06",
+    "#29180c",
+    "#1a1008"
+  ],
+  "vignetteRgb": "217, 119, 6",
+  "blooms": [
+    {
+      "x": 0.74,
+      "y": 0.3,
+      "r": 0.52,
+      "color": "rgba(217, 119, 6, 0.18)"
+    },
+    {
+      "x": 0.25,
+      "y": 0.74,
+      "r": 0.44,
+      "color": "rgba(253, 230, 138, 0.12)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "clouds",
+      "count": 6,
+      "color": "rgba(254, 243, 199, 0.10)"
+    },
+    {
+      "type": "fireflies",
+      "count": 46,
+      "minR": 2.8,
+      "maxR": 5.2,
+      "rgb": "180, 105, 45"
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "rgb": "253, 230, 138",
+      "speedMult": 0.42
+    },
+    {
+      "type": "grain",
+      "count": 45
+    }
+  ]
+}

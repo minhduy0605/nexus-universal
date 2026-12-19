@@ -1,29 +1,141 @@
+<div align="center">
+
 # N.E.X.U.S. // Universal
 
-**Neural Extension for Universal Styling** — Tiện ích mở rộng trình duyệt (Manifest V3) siêu nhẹ dành cho **Gemini, Claude, ChatGPT và DeepSeek**, đi kèm kho **25 nền động 24 FPS** tối ưu cho màn hình OLED và 3 chế độ giao diện tách biệt (**Clean**, **E.V.**, **J.A.R.V.I.S.**).
+**Liquid Glass AI HUD & 60FPS Live Canvas Extension cho Gemini, ChatGPT & Claude**
 
-## Điểm nổi bật
+[![Tải Extension v1.0.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.0.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
+[![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(54_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
 
-- **Không cần Tampermonkey:** Cài trực tiếp như một Extension Manifest V3 trên Brave, Chrome, Edge, Opera, Cốc Cốc.
-- **3 chế độ giao diện (Lazy-load, 0 RAM thừa):**
-  - **Clean (Mặc định):** Màn hình chào mừng theo giờ (< 1 giây) kèm tia sáng mảnh rồi tan thẳng vào giao diện kính mượt mà.
-  - **E.V. (Spider-Man):** Màn quét sinh trắc học 3 nhịp (Node & Phiên thật, DNA, Sóng thần kinh) lấy cảm hứng từ hệ thống quét DODC, nhảy thông số động mỗi phiên.
-  - **J.A.R.V.I.S. (Iron Man):** Màn khởi động Arc Reactor SVG xanh cyan/vàng đồng gọn nhẹ, hỗ trợ tự đặt tên trợ lý.
-- **Tối ưu GPU / RAM:** Inject CSS thuần theo từng trang ở `document_start`, tách riêng khung kính mờ ngăn cách cho Canvas / Artifact / Panel bên phải, cache nền tĩnh Canvas bằng offscreen canvas, chạy 24 FPS ở 0.65x và tự dừng khi ẩn tab.
-- **Khóa triệt để lỗi âm thanh Intro:** Dùng mã phiên `sessionToken` và xóa hẳn thẻ `<video>` + thu hồi `Blob URL` ngay khi bấm bỏ qua.
-- **Liên kết 2 chiều với Web Hub:** Chọn nhanh 25 nền ngay trong popup Extension hoặc bấm áp dụng trực tiếp từ GitHub Pages Web Hub.
+![Version](https://img.shields.io/badge/version-1.0.0-3b82f6?style=flat-square)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square)
+![Platforms](https://img.shields.io/badge/AI-Gemini%20%7C%20ChatGPT%20%7C%20Claude-ec4899?style=flat-square)
+![Privacy](https://img.shields.io/badge/100%25_Local-CSP_Safe-10b981?style=flat-square)
 
-## Cài đặt nhanh trong 30 giây
+<br />
 
-1. Tải bản phát hành mới nhất (`nexus-universal-extension-v1.0.0.zip`) và **giải nén** ra một thư mục cố định trên máy.
-2. Mở trình duyệt, vào `brave://extensions` (hoặc `chrome://extensions` / `edge://extensions`).
-3. Bật **Developer mode (Chế độ dành cho nhà phát triển)** ở góc trên phải.
-4. Bấm **Load unpacked (Tải tiện ích đã giải nén)** và chọn thư mục `extension/` vừa giải nén.
-5. Ghim icon **N.E.X.U.S.** lên thanh công cụ và mở Gemini, Claude, ChatGPT hoặc DeepSeek để sử dụng.
+<img src="docs/screenshots/gemini.png" alt="N.E.X.U.S. // Universal trên Gemini" width="100%" />
 
-## Cấu trúc kho mã nguồn
+</div>
 
-- `extension/`: Toàn bộ mã nguồn Extension Manifest V3 (nạp trực tiếp vào trình duyệt).
-- `themes/` & `catalog.json`: Kho 25 nền động JSON dùng chung cho cả Extension và Web Hub.
-- `index.html`, `style.css`, `app.js`, `theme-engine.js`: Trang GitHub Pages Web Hub xem trước nền toàn màn hình.
-- `skills/nexus-theme-creator/SKILL.md`: Skill tạo thêm nền JSON mới chuẩn 42 layer.
+---
+
+## Tính năng nổi bật
+
+- **Kính lỏng Liquid Glass đồng bộ 3 AI:** Xả trong suốt sidebar, khung nhập chat, bong bóng tin nhắn, thẻ đính kèm và khối code trên **Gemini**, **ChatGPT** và **Claude** mà vẫn giữ chữ sắc nét, không phá layout code/Canvas.
+- **3 Chế độ HUD tích hợp sẵn (`Clean` · `E.V.` · `J.A.R.V.I.S.`):** Đổi tức thì từ Popup trên thanh công cụ hoặc trong bảng Cài đặt HUD.
+- **Chuỗi Intro & Stark Fabricator 3D:** Giữ trọn trải nghiệm Intro Video + Freeze-Frame Outro, Boot, FaceID + Vân tay chạy động theo phiên, hiệu chuẩn mặt nạ và kho chọn nền 3D.
+- **Kho nền 54 chủ đề & Đồng bộ Web Hub 2 chiều:** Bấm chọn nền trên [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) là tự đẩy thẳng vào Stark Fabricator bên tab AI theo thời gian thực.
+- **Kho Media cục bộ (`IndexedDB`):** Tự nạp video Intro và video nền cá nhân (`.mp4` / `.webm`), tự xả RAM và tạm dừng khi ẩn tab.
+
+---
+
+## Trưng bày giao diện
+
+### 1. Chạy mượt trên cả 3 nền tảng AI
+
+| ChatGPT (`Spider-Gwen`) | Claude (`Cyber Tokyo`) |
+| :---: | :---: |
+| <img src="docs/screenshots/chatgpt.png" alt="ChatGPT Liquid Glass" width="100%" /> | <img src="docs/screenshots/claude.png" alt="Claude Liquid Glass" width="100%" /> |
+
+### 2. Stark Fabricator 3D & Web Hub 54 Nền
+
+| Stark Fabricator 3D (Chọn nền ngay trong AI) | Web Hub GitHub Pages (54 Nền OLED 60fps) |
+| :---: | :---: |
+| <img src="docs/screenshots/fabricator.png" alt="Stark Fabricator 3D" width="100%" /> | <img src="docs/screenshots/webhub.png" alt="N.E.X.U.S. Web Hub" width="100%" /> |
+
+### 3. Popup điều khiển nhanh & Bảng tinh chỉnh chi tiết
+
+| Popup thanh công cụ (3 chế độ) | Bảng Cài đặt HUD & Tinh chỉnh Glass/OLED |
+| :---: | :---: |
+| <img src="docs/screenshots/popup.png" alt="Extension Popup" width="280" /> | <img src="docs/screenshots/settings.png" alt="HUD Settings" width="300" /> |
+
+---
+
+## 3 Chế độ giao diện
+
+| Chế độ | Phong cách | Hành vi khi mở tab AI |
+| :--- | :--- | :--- |
+| **E.V.** *(mặc định)* | Trải nghiệm gốc đầy đủ: Intro Video + Freeze-Frame Outro, Boot, FaceID + Vân tay, Mặt nạ và Stark Fabricator 3D | Chạy chuỗi Intro & xác minh đầy đủ |
+| **J.A.R.V.I.S.** | Toàn bộ lõi Intro và HUD gốc với bộ nhãn `J.A.R.V.I.S.` cùng tông xanh dương và vàng Stark | Chạy chuỗi Intro & xác minh theo phong cách J.A.R.V.I.S. |
+| **Clean** | Tối giản, bỏ qua màn Intro và xác minh khi mở tab mới | Vào thẳng khung chat kính lỏng |
+
+---
+
+## Hướng dẫn cài đặt (30 giây)
+
+### Bước 1: Tải Extension
+Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.0.0**:
+
+> **[⬇ Tải ngay `nexus-universal-extension-v1.zip`](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)**
+
+*(Hoặc clone toàn bộ repo này và dùng trực tiếp thư mục `extension/` bên trong.)*
+
+### Bước 2: Cài lên Brave / Chrome / Edge
+1. Giải nén file `nexus-universal-extension-v1.zip` ra một thư mục cố định trên máy (không xóa thư mục này sau khi cài).
+2. Mở trình duyệt và gõ vào thanh địa chỉ:
+   - **Brave:** `brave://extensions`
+   - **Chrome:** `chrome://extensions`
+   - **Edge:** `edge://extensions`
+3. Bật công tắc **Developer mode** (Chế độ cho nhà phát triển) ở góc trên bên phải.
+4. Bấm nút **Load unpacked** (Tải tiện ích đã giải nén) và chọn thư mục `nexus-universal-extension`.
+5. Ghim biểu tượng **N.E.X.U.S.** lên thanh công cụ trình duyệt cho tiện bấm.
+
+### Bước 3: Kích hoạt & Chọn nền
+1. Mở [Gemini](https://gemini.google.com/), [ChatGPT](https://chatgpt.com/) hoặc [Claude](https://claude.ai/) rồi bấm `F5`.
+2. Mở [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) để xem trước 54 nền động, bấm **Gửi HUD** hoặc **Copy ID** rồi dán vào **Stark Fabricator 3D** (`Alt + E`).
+3. Muốn thêm Video Intro hoặc Video nền cá nhân: bấm biểu tượng bánh răng góc dưới (hoặc nút **Kho Media** trong Popup) để chọn file `.mp4` / `.webm` từ máy.
+
+---
+
+## Phím tắt & Nền tảng hỗ trợ
+
+| Phím tắt | Tác dụng |
+| :--- | :--- |
+| `Alt + E` | Mở / đóng **Stark Fabricator 3D** |
+| `←` / `→` | Chuyển nền trước / sau trong Stark Fabricator |
+| `↑` / `↓` hoặc `+` / `-` | Tăng / giảm âm lượng khi phát Intro Video |
+| `Esc` | Bỏ qua Intro (chuyển sang Boot) hoặc đóng lớp phủ HUD |
+
+| Nền tảng | Tên miền | Tối ưu riêng |
+| :--- | :--- | :--- |
+| **Google Gemini** | `gemini.google.com` | Liquid Glass toàn khung, Energy Seam, kính mờ tách riêng khung *Máy tính từ xa* & Canvas, ẩn dòng miễn trừ trách nhiệm |
+| **ChatGPT** | `chatgpt.com`, `chat.openai.com` | Xóa dải đen mờ `--app-shell-content-fade`, kính lỏng cho bong bóng chat, sidebar và thẻ file, dời nút HUD gọn không che nút Voice/Gửi |
+| **Claude** | `claude.ai` | Nhận diện hệ màu `oklab(...)`, xả trong suốt thanh header trên cùng, kính lỏng cho khối code và hộp thông báo, ẩn dòng miễn trừ trách nhiệm |
+
+---
+
+## Cấu trúc dự án
+
+```text
+nexus-universal/
+├── index.html                  # Giao diện Web Hub trên GitHub Pages
+├── app.js                      # Logic Web Hub & cầu nối đồng bộ HUD
+├── styles.css                  # CSS của Web Hub
+├── catalog.json                # Danh mục 54 nền động
+├── themes/                     # 54 file JSON định nghĩa từng nền
+├── downloads/
+│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.0.0
+├── docs/
+│   └── screenshots/            # Ảnh trưng bày trên README
+└── extension/                  # Mã nguồn Extension Manifest V3 (v1.0.0)
+    ├── manifest.json
+    ├── background.js
+    ├── content/ev-hud.js
+    ├── popup/
+    └── icons/
+```
+
+---
+
+## Riêng tư & Hiệu năng
+
+- **100% cục bộ:** Cài đặt, video Intro và video nền lưu hoàn toàn trên trình duyệt của bạn (`chrome.storage.local` và `IndexedDB`), không thu thập hay gửi dữ liệu ra ngoài.
+- **An toàn CSP:** Không dùng `innerHTML`, `outerHTML`, `eval` hay `new Function`.
+- **Tối ưu GPU/RAM:** Tự tạm dừng vòng lặp Canvas và video nền khi bạn chuyển tab hoặc thu nhỏ cửa sổ.
+
+---
+
+<div align="center">
+  Made by <a href="https://github.com/minhduy0605">minhduy0605</a>
+</div>

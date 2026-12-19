@@ -1,0 +1,69 @@
+{
+  "id": "HALLOWEEN-NIGHT",
+  "name": "Đêm Halloween",
+  "origin": "31/10 Spooky",
+  "category": "lifestyle",
+  "accentColor": "#f97316",
+  "accentRgb": "249, 115, 22",
+  "secondaryColor": "#a855f7",
+  "description": "Đêm lễ hội hóa trang huyền bí với trăng sáng, mạng nhện ma mị, sương mù, đom đóm ma trơi và tia sét tím.",
+  "bg": [
+    "#090412",
+    "#1b0a29",
+    "#120618"
+  ],
+  "vignetteRgb": "249, 115, 22",
+  "blooms": [
+    {
+      "x": 0.82,
+      "y": 0.18,
+      "r": 0.46,
+      "color": "rgba(249, 115, 22, 0.17)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.72,
+      "r": 0.44,
+      "color": "rgba(168, 85, 247, 0.15)",
+      "px": -0.6,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "moon",
+      "x": 0.84,
+      "y": 0.18
+    },
+    {
+      "type": "clouds",
+      "count": 9,
+      "color": "rgba(192, 132, 252, 0.14)"
+    },
+    {
+      "type": "web",
+      "x": 0.9,
+      "y": 0.12,
+      "radius": 0.58,
+      "spokes": 12,
+      "rings": 6,
+      "rotSpeed": 0.018,
+      "pulseSpeed": 0.1,
+      "stroke": "rgba(255, 255, 255, 0.18)",
+      "pulseColor": "rgba(249, 115, 22, 0.54)"
+    },
+    {
+      "type": "lightning",
+      "chance": 0.22,
+      "outerColor": "rgba(168, 85, 247, 0.48)",
+      "coreColor": "rgba(233, 213, 255, 0.90)"
+    },
+    {
+      "type": "fireflies",
+      "count": 32,
+      "minR": 1.5,
+      "maxR": 2.5,
+      "rgb": "249, 115, 22"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "SUMMER-OCEAN",
+  "name": "Hè Biển Đêm",
+  "origin": "Mùa Hè",
+  "category": "lifestyle",
+  "accentColor": "#06b6d4",
+  "accentRgb": "6, 182, 212",
+  "secondaryColor": "#38bdf8",
+  "description": "Đêm hè đại dương phát quang với sứa biển trôi lơ lửng, bầu trời sao và tia sáng lam mát dịu.",
+  "bg": [
+    "#020a14",
+    "#061e34",
+    "#031222"
+  ],
+  "vignetteRgb": "6, 182, 212",
+  "blooms": [
+    {
+      "x": 0.72,
+      "y": 0.32,
+      "r": 0.5,
+      "color": "rgba(6, 182, 212, 0.16)"
+    },
+    {
+      "x": 0.25,
+      "y": 0.74,
+      "r": 0.42,
+      "color": "rgba(56, 189, 248, 0.11)",
+      "px": -0.6,
+      "py": -0.4
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 44,
+      "maxY": 0.48,
+      "colors": [
+        "#e0f2fe",
+        "#7dd3fc"
+      ]
+    },
+    {
+      "type": "clouds",
+      "count": 7,
+      "color": "rgba(186, 230, 253, 0.12)"
+    },
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "jellyfish",
+      "count": 5
+    },
+    {
+      "type": "fireflies",
+      "count": 28,
+      "minR": 1.3,
+      "maxR": 2.2,
+      "rgb": "34, 211, 238"
+    }
+  ]
+}

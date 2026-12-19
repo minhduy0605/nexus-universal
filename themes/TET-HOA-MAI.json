@@ -1,0 +1,63 @@
+{
+  "id": "TET-HOA-MAI",
+  "name": "Tết Hoa Mai Vàng",
+  "origin": "Tết Nguyên Đán",
+  "category": "lifestyle",
+  "accentColor": "#facc15",
+  "accentRgb": "250, 204, 21",
+  "secondaryColor": "#ef4444",
+  "description": "Sắc đỏ son hoàng gia và vàng kim ngày Tết với cành hoa, cánh mai vàng rơi cùng họa tiết mandala cát tường.",
+  "bg": [
+    "#140406",
+    "#2b090c",
+    "#190608"
+  ],
+  "vignetteRgb": "250, 204, 21",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.25,
+      "r": 0.48,
+      "color": "rgba(250, 204, 21, 0.18)"
+    },
+    {
+      "x": 0.22,
+      "y": 0.76,
+      "r": 0.44,
+      "color": "rgba(239, 68, 68, 0.16)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "mandala",
+      "color": "rgba(250, 204, 21, 0.28)"
+    },
+    {
+      "type": "sakuraBranch"
+    },
+    {
+      "type": "petals",
+      "count": 50,
+      "colors": [
+        "rgba(250, 204, 21, 0.86)",
+        "rgba(253, 224, 71, 0.74)",
+        "rgba(245, 158, 11, 0.68)"
+      ]
+    },
+    {
+      "type": "sparks",
+      "count": 30,
+      "rgb": "254, 240, 138",
+      "speedMult": 0.7
+    },
+    {
+      "type": "fireflies",
+      "count": 26,
+      "minR": 1.4,
+      "maxR": 2.3,
+      "rgb": "250, 204, 21"
+    }
+  ]
+}

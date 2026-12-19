@@ -1,0 +1,63 @@
+{
+  "id": "LOFI-STUDY",
+  "name": "Góc Học Tập Lofi",
+  "origin": "Study Focus",
+  "category": "lifestyle",
+  "accentColor": "#c084fc",
+  "accentRgb": "192, 132, 252",
+  "secondaryColor": "#fbbf24",
+  "description": "Không gian cày bài đêm khuya cực êm mắt với mưa rơi nhẹ, ánh đèn bàn vàng ấm và lớp nhiễu phim cổ điển.",
+  "bg": [
+    "#080612",
+    "#161029",
+    "#0d0a1a"
+  ],
+  "vignetteRgb": "192, 132, 252",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.72,
+      "r": 0.48,
+      "color": "rgba(251, 191, 36, 0.14)"
+    },
+    {
+      "x": 0.24,
+      "y": 0.28,
+      "r": 0.44,
+      "color": "rgba(192, 132, 252, 0.13)",
+      "px": -0.5,
+      "py": -0.4
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 36,
+      "maxY": 0.48,
+      "colors": [
+        "#f5d0fe",
+        "#fef3c7"
+      ]
+    },
+    {
+      "type": "rain",
+      "count": 52,
+      "slant": 0.12,
+      "colors": [
+        "rgba(192, 132, 252, 0.32)",
+        "rgba(251, 191, 36, 0.24)"
+      ]
+    },
+    {
+      "type": "fireflies",
+      "count": 26,
+      "minR": 1.4,
+      "maxR": 2.3,
+      "rgb": "251, 191, 36"
+    },
+    {
+      "type": "grain",
+      "count": 60
+    }
+  ]
+}
