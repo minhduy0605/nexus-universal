@@ -8,9 +8,9 @@
   "secondaryColor": "#38bdf8",
   "description": "Đấu trường Esports tốc độ cao với lưới Synthwave 3D, tâm ngắm HUD chiến thuật và sóng xung kích đỏ điện.",
   "bg": [
-    "#06040a",
-    "#1a0710",
-    "#070b18"
+    "#16060b",
+    "#260a14",
+    "#0c0407"
   ],
   "vignetteRgb": "239, 68, 68",
   "blooms": [
@@ -31,24 +31,13 @@
   ],
   "layers": [
     {
-      "type": "synthwave"
+      "type": "synthwave",
+      "color": "#f43f5e"
     },
     {
-      "type": "reticle",
-      "color": "rgba(239, 68, 68, 0.34)"
-    },
-    {
-      "type": "shockwaves"
-    },
-    {
-      "type": "corners",
-      "color": "rgba(56, 189, 248, 0.32)"
-    },
-    {
-      "type": "sparks",
-      "count": 28,
-      "rgb": "248, 113, 113",
-      "speedMult": 1.0
+      "type": "esportsDecor"
     }
-  ]
+  ],
+  "desc": "Đấu trường Esports với cúp vô địch vàng, song kiếm năng lượng đỏ và lưới sàn Synthwave.",
+  "dockEffect": "rgb"
 }

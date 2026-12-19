@@ -8,9 +8,9 @@
   "secondaryColor": "#38bdf8",
   "description": "Phòng thí nghiệm lượng tử với lưới lục giác phân tử, radar quét dữ liệu và bản vẽ kỹ thuật tinh gọn.",
   "bg": [
-    "#020b0d",
-    "#061e24",
-    "#031015"
+    "#031312",
+    "#072220",
+    "#020c0b"
   ],
   "vignetteRgb": "45, 212, 191",
   "blooms": [
@@ -31,28 +31,8 @@
   ],
   "layers": [
     {
-      "type": "blueprint",
-      "color": "rgba(45, 212, 191, 0.09)"
-    },
-    {
-      "type": "hex",
-      "rgb": "45, 212, 191",
-      "speed": 1.15,
-      "edgeFrac": 0.32,
-      "alpha": 0.16
-    },
-    {
-      "type": "radar",
-      "x": 0.84,
-      "y": 0.32,
-      "rFrac": 0.16,
-      "rgb": "45, 212, 191",
-      "beamColor": "rgba(153, 246, 228, 0.72)"
-    },
-    {
-      "type": "circuit",
-      "color": "rgba(56, 189, 248, 0.24)",
-      "pulseColor": "rgba(45, 212, 191, 0.56)"
+      "type": "stemAtom"
     }
-  ]
+  ],
+  "desc": "Phòng thí nghiệm STEM với mô hình nguyên tử Bohr có electron quay quanh hạt nhân và ký hiệu Toán Lý bay nhẹ."
 }

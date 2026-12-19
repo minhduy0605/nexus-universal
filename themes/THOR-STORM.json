@@ -6,11 +6,11 @@
   "accentColor": "#38bdf8",
   "accentRgb": "56, 189, 248",
   "secondaryColor": "#e0f2fe",
-  "description": "Thần Sấm Asgard gọi bão tố với mây giông dày, tia sét xanh chớp liên hoàn và sóng chấn động Stormbreaker.",
+  "description": "Búa thần Mjolnir khắc rune Asgard lơ lửng góc phải giữa mây giông và những tia sét xanh chớp liên hoàn.",
   "bg": [
-    "#030712",
-    "#0b1a36",
-    "#050d1f"
+    "#050d1e",
+    "#0b1c3b",
+    "#030814"
   ],
   "vignetteRgb": "56, 189, 248",
   "blooms": [
@@ -32,23 +32,21 @@
   "layers": [
     {
       "type": "clouds",
-      "count": 10,
-      "color": "rgba(186, 230, 253, 0.16)"
+      "count": 5,
+      "color": "rgba(56, 189, 248, 0.14)"
+    },
+    {
+      "type": "heroEmblem",
+      "variant": "mjolnir",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "lightning",
-      "chance": 0.48,
-      "outerColor": "rgba(56, 189, 248, 0.62)",
-      "coreColor": "rgba(240, 249, 255, 0.96)"
-    },
-    {
-      "type": "shockwaves"
-    },
-    {
-      "type": "sparks",
-      "count": 38,
-      "rgb": "125, 211, 252",
-      "speedMult": 1.1
+      "color": "#7dd3fc",
+      "freq": 0.34
     }
-  ]
+  ],
+  "desc": "Búa thần Mjolnir khắc cổ ngữ Asgard kèm sấm sét xanh trắng chẻ ngang bầu trời giông bão.",
+  "dockEffect": "lightning"
 }

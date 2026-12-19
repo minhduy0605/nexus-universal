@@ -6,11 +6,11 @@
   "accentColor": "#d97706",
   "accentRgb": "217, 119, 6",
   "secondaryColor": "#fde68a",
-  "description": "Tông nâu caramel và kem sữa ấm áp với các hạt trân châu tròn trôi lơ lửng cùng bọt khí nhẹ dịu mắt.",
+  "description": "Ly trà sữa trân châu phát sáng góc phải cùng hạt trân châu đen bóng lơ lửng và ánh caramel ấm áp dịu mắt.",
   "bg": [
-    "#140c06",
-    "#29180c",
-    "#1a1008"
+    "#523b29",
+    "#78583e",
+    "#3d2a1c"
   ],
   "vignetteRgb": "217, 119, 6",
   "blooms": [
@@ -31,26 +31,14 @@
   ],
   "layers": [
     {
-      "type": "clouds",
-      "count": 6,
-      "color": "rgba(254, 243, 199, 0.10)"
-    },
-    {
-      "type": "fireflies",
-      "count": 46,
-      "minR": 2.8,
-      "maxR": 5.2,
-      "rgb": "180, 105, 45"
-    },
-    {
-      "type": "sparks",
-      "count": 22,
-      "rgb": "253, 230, 138",
-      "speedMult": 0.42
-    },
-    {
-      "type": "grain",
-      "count": 45
+      "type": "bobaDecor"
     }
-  ]
+  ],
+  "desc": "Nền màu trà sữa be kem ấm áp, hạt trân châu đen bóng xếp đầy cạnh dưới cùng ly trà sữa kawaii và icon tim nhỏ dễ thương.",
+  "accent": {
+    "hex": "#f5d0a9",
+    "rgb": "245, 208, 169",
+    "secondary": "#f472b6"
+  },
+  "dockEffect": "boba"
 }

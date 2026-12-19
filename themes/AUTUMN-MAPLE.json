@@ -8,9 +8,9 @@
   "secondaryColor": "#facc15",
   "description": "Rừng thu chiều tà ấm áp với lá phong đỏ cam vàng rơi chậm và ánh nắng xiên xuyên kẽ cây.",
   "bg": [
-    "#100704",
-    "#241108",
-    "#160a05"
+    "#1c0c06",
+    "#36180a",
+    "#140905"
   ],
   "vignetteRgb": "249, 115, 22",
   "blooms": [
@@ -31,26 +31,14 @@
   ],
   "layers": [
     {
-      "type": "forestTrunks"
+      "type": "sunbeams",
+      "color": "rgba(251, 146, 60, 0.14)"
     },
     {
-      "type": "sunbeams"
-    },
-    {
-      "type": "petals",
-      "count": 48,
-      "colors": [
-        "rgba(249, 115, 22, 0.82)",
-        "rgba(239, 68, 68, 0.72)",
-        "rgba(250, 204, 21, 0.68)"
-      ]
-    },
-    {
-      "type": "fireflies",
-      "count": 24,
-      "minR": 1.4,
-      "maxR": 2.2,
-      "rgb": "251, 191, 36"
+      "type": "mapleLeaves",
+      "count": 30
     }
-  ]
+  ],
+  "desc": "Rừng thu ấm áp với lá phong đỏ cam 5 thùy xoay rơi theo gió cùng tia nắng chiều xuyên nhẹ.",
+  "dockEffect": "leaves"
 }

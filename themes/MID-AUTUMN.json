@@ -6,11 +6,11 @@
   "accentColor": "#fbbf24",
   "accentRgb": "251, 191, 36",
   "secondaryColor": "#f97316",
-  "description": "Trăng rằm vàng rực giữa mây thu êm đềm, đèn trời bay lơ lửng và đàn cá chép trông trăng an yên.",
+  "description": "Đêm rằm trăng sáng với đèn ông sao phát sáng góc phải, hàng chục đèn trời vàng cam bay lên và mây thu.",
   "bg": [
-    "#050816",
-    "#121a34",
-    "#090d1f"
+    "#080d24",
+    "#151a3a",
+    "#070a1a"
   ],
   "vignetteRgb": "251, 191, 36",
   "blooms": [
@@ -32,33 +32,16 @@
   "layers": [
     {
       "type": "stars",
-      "count": 46,
-      "maxY": 0.54,
-      "colors": [
-        "#fef3c7",
-        "#fde68a"
-      ]
-    },
-    {
-      "type": "moon",
-      "x": 0.84,
-      "y": 0.2
+      "count": 60
     },
     {
       "type": "clouds",
-      "count": 8,
-      "color": "rgba(254, 243, 199, 0.14)"
+      "count": 4,
+      "color": "rgba(253, 224, 71, 0.08)"
     },
     {
-      "type": "koi",
-      "count": 4
-    },
-    {
-      "type": "fireflies",
-      "count": 36,
-      "minR": 1.6,
-      "maxR": 2.8,
-      "rgb": "251, 191, 36"
+      "type": "midAutumnDecor"
     }
-  ]
+  ],
+  "desc": "Trăng rằm vàng rực cùng đèn ông sao 5 cánh truyền thống và hàng chục đèn trời bay lên giữa trời đêm Trung Thu."
 }

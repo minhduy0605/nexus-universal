@@ -288,7 +288,8 @@
       "accentRgb": "251, 113, 133",
       "secondaryColor": "#fde047",
       "description": "Cành đào xuân nở rộ trong nắng sớm nhẹ nhàng, cánh hoa hồng phớt bay cùng đom đóm đầu mùa.",
-      "file": "themes/SPRING-BLOSSOM.json"
+      "file": "themes/SPRING-BLOSSOM.json",
+      "desc": "Sắc xuân dịu nhẹ với cành anh đào, cánh hoa hồng bay trong gió và đàn bướm nhỏ vỗ cánh phát sáng."
     },
     {
       "id": "SUMMER-OCEAN",
@@ -299,7 +300,8 @@
       "accentRgb": "6, 182, 212",
       "secondaryColor": "#38bdf8",
       "description": "Đêm hè đại dương phát quang với sứa biển trôi lơ lửng, bầu trời sao và tia sáng lam mát dịu.",
-      "file": "themes/SUMMER-OCEAN.json"
+      "file": "themes/SUMMER-OCEAN.json",
+      "desc": "Biển đêm mùa hè xanh ngọc với sóng biển nhấp nhô, bóng cây dừa ven bờ và sứa phát quang lơ lửng."
     },
     {
       "id": "AUTUMN-MAPLE",
@@ -310,7 +312,8 @@
       "accentRgb": "249, 115, 22",
       "secondaryColor": "#facc15",
       "description": "Rừng thu chiều tà ấm áp với lá phong đỏ cam vàng rơi chậm và ánh nắng xiên xuyên kẽ cây.",
-      "file": "themes/AUTUMN-MAPLE.json"
+      "file": "themes/AUTUMN-MAPLE.json",
+      "desc": "Rừng thu ấm áp với lá phong đỏ cam 5 thùy xoay rơi theo gió cùng tia nắng chiều xuyên nhẹ."
     },
     {
       "id": "WINTER-SNOW",
@@ -320,8 +323,9 @@
       "accentColor": "#7dd3fc",
       "accentRgb": "125, 211, 252",
       "secondaryColor": "#e0f2fe",
-      "description": "Đêm đông băng giá với trăng sáng, mây lạnh và màn tuyết trắng xanh rơi êm dịu chuẩn OLED.",
-      "file": "themes/WINTER-SNOW.json"
+      "description": "Đêm đông trăng sáng với bông tuyết 6 cánh rơi dày mịn và lớp tuyết băng bám dọc mép trên khung nhập chat.",
+      "file": "themes/WINTER-SNOW.json",
+      "desc": "Bầu trời Bắc Cực có cực quang xanh ngọc, dãy núi phủ tuyết, bông tuyết 6 cánh rơi nhiều tầng và tuyết bám mép khung nhập."
     },
     {
       "id": "NOEL-NIGHT",
@@ -331,8 +335,9 @@
       "accentColor": "#ef4444",
       "accentRgb": "239, 68, 68",
       "secondaryColor": "#22c55e",
-      "description": "Đêm Noel ấm áp giữa rừng thông xanh thẫm, tuyết rơi trắng mịn và ánh đèn lễ hội đỏ vàng lung linh.",
-      "file": "themes/NOEL-NIGHT.json"
+      "description": "Cây thông Noel phát sáng góc phải kèm sao vàng, đèn nháy, hộp quà, bông tuyết 6 cánh rơi và tuyết bám trên mép khung chat.",
+      "file": "themes/NOEL-NIGHT.json",
+      "desc": "Đêm Giáng Sinh với dây đèn nháy trên cao, cây thông 4 tầng, người tuyết nhỏ, bông tuyết 6 cánh rơi và tuyết phủ mép khung chat."
     },
     {
       "id": "TET-HOA-MAI",
@@ -342,8 +347,9 @@
       "accentColor": "#facc15",
       "accentRgb": "250, 204, 21",
       "secondaryColor": "#ef4444",
-      "description": "Sắc đỏ son hoàng gia và vàng kim ngày Tết với cành hoa, cánh mai vàng rơi cùng họa tiết mandala cát tường.",
-      "file": "themes/TET-HOA-MAI.json"
+      "description": "Cặp đèn lồng đỏ treo góc phải đung đưa cùng cành mai, cánh hoa mai vàng rơi và kim tuyến cát tường ngày Tết.",
+      "file": "themes/TET-HOA-MAI.json",
+      "desc": "Sắc đỏ son ngày Tết với đèn lồng đỏ đung đưa, hoa mai vàng 5 cánh rơi, bao lì xì may mắn và pháo hoa vàng rực rỡ."
     },
     {
       "id": "MID-AUTUMN",
@@ -353,8 +359,9 @@
       "accentColor": "#fbbf24",
       "accentRgb": "251, 191, 36",
       "secondaryColor": "#f97316",
-      "description": "Trăng rằm vàng rực giữa mây thu êm đềm, đèn trời bay lơ lửng và đàn cá chép trông trăng an yên.",
-      "file": "themes/MID-AUTUMN.json"
+      "description": "Đêm rằm trăng sáng với đèn ông sao phát sáng góc phải, hàng chục đèn trời vàng cam bay lên và mây thu.",
+      "file": "themes/MID-AUTUMN.json",
+      "desc": "Trăng rằm vàng rực cùng đèn ông sao 5 cánh truyền thống và hàng chục đèn trời bay lên giữa trời đêm Trung Thu."
     },
     {
       "id": "HALLOWEEN-NIGHT",
@@ -364,8 +371,9 @@
       "accentColor": "#f97316",
       "accentRgb": "249, 115, 22",
       "secondaryColor": "#a855f7",
-      "description": "Đêm lễ hội hóa trang huyền bí với trăng sáng, mạng nhện ma mị, sương mù, đom đóm ma trơi và tia sét tím.",
-      "file": "themes/HALLOWEEN-NIGHT.json"
+      "description": "Đêm Halloween với bí ngô Jack-o'-lantern phát sáng góc phải, đàn dơi bay qua mặt trăng và tia sét tím ma mị.",
+      "file": "themes/HALLOWEEN-NIGHT.json",
+      "desc": "Đêm Halloween với trăng cam ma mị, bí ngô Jack-o'-lantern phát sáng, bóng ma dễ thương và đàn dơi vỗ cánh bay."
     },
     {
       "id": "BOBA-MILKTEA",
@@ -375,8 +383,14 @@
       "accentColor": "#d97706",
       "accentRgb": "217, 119, 6",
       "secondaryColor": "#fde68a",
-      "description": "Tông nâu caramel và kem sữa ấm áp với các hạt trân châu tròn trôi lơ lửng cùng bọt khí nhẹ dịu mắt.",
-      "file": "themes/BOBA-MILKTEA.json"
+      "description": "Ly trà sữa trân châu phát sáng góc phải cùng hạt trân châu đen bóng lơ lửng và ánh caramel ấm áp dịu mắt.",
+      "file": "themes/BOBA-MILKTEA.json",
+      "desc": "Nền màu trà sữa be kem ấm áp, hạt trân châu đen bóng xếp đầy cạnh dưới cùng ly trà sữa kawaii và icon tim nhỏ dễ thương.",
+      "accent": {
+        "hex": "#f5d0a9",
+        "rgb": "245, 208, 169",
+        "secondary": "#f472b6"
+      }
     },
     {
       "id": "RUBIK-CUBE",
@@ -386,8 +400,9 @@
       "accentColor": "#38bdf8",
       "accentRgb": "56, 189, 248",
       "secondaryColor": "#facc15",
-      "description": "Lưới lập phương Rubik 6 màu neon nổi bật trên nền tối OLED cùng mạch hình học và tia sáng tốc độ.",
-      "file": "themes/RUBIK-CUBE.json"
+      "description": "Khối Rubik 3x3 đẳng trục 6 màu neon nổi bật góc phải trên nền lưới hình học sắc nét.",
+      "file": "themes/RUBIK-CUBE.json",
+      "desc": "Khối Rubik 3x3 nổi 3D đủ 6 màu sắc nét cùng các công thức giải khối lập phương bay lơ lửng."
     },
     {
       "id": "LOFI-STUDY",
@@ -397,8 +412,9 @@
       "accentColor": "#c084fc",
       "accentRgb": "192, 132, 252",
       "secondaryColor": "#fbbf24",
-      "description": "Không gian cày bài đêm khuya cực êm mắt với mưa rơi nhẹ, ánh đèn bàn vàng ấm và lớp nhiễu phim cổ điển.",
-      "file": "themes/LOFI-STUDY.json"
+      "description": "Góc học đêm cực chill với ly cà phê bốc khói, nốt nhạc lofi trôi nhẹ, mưa ngoài cửa sổ và hạt phim êm mắt.",
+      "file": "themes/LOFI-STUDY.json",
+      "desc": "Góc học tập Lofi ấm áp với đèn treo Edison, chồng sách, ly cà phê bốc khói, nốt nhạc và mưa nhẹ ngoài cửa sổ."
     },
     {
       "id": "GAMING-RGB",
@@ -409,7 +425,8 @@
       "accentRgb": "168, 85, 247",
       "secondaryColor": "#06b6d4",
       "description": "Phong cách PC Gaming với mạch bo mạch phát sáng, lưới năng lượng RGB tím cyan và đường tốc độ sắc nét.",
-      "file": "themes/GAMING-RGB.json"
+      "file": "themes/GAMING-RGB.json",
+      "desc": "Góc Gaming với biểu tượng tay cầm phát sáng và dải đèn LED RGB đổi màu mượt dọc cạnh dưới màn hình."
     },
     {
       "id": "ESPORTS-GRID",
@@ -420,7 +437,8 @@
       "accentRgb": "239, 68, 68",
       "secondaryColor": "#38bdf8",
       "description": "Đấu trường Esports tốc độ cao với lưới Synthwave 3D, tâm ngắm HUD chiến thuật và sóng xung kích đỏ điện.",
-      "file": "themes/ESPORTS-GRID.json"
+      "file": "themes/ESPORTS-GRID.json",
+      "desc": "Đấu trường Esports với cúp vô địch vàng, song kiếm năng lượng đỏ và lưới sàn Synthwave."
     },
     {
       "id": "RAINY-CAFE",
@@ -430,8 +448,9 @@
       "accentColor": "#f59e0b",
       "accentRgb": "245, 158, 11",
       "secondaryColor": "#d97706",
-      "description": "Hạt mưa rơi chéo bên khung cửa quán cà phê tối cùng ánh đèn hổ phách mờ dịu, đọc tài liệu cực thư giãn.",
-      "file": "themes/RAINY-CAFE.json"
+      "description": "Quán cà phê đêm mưa với tách espresso bốc khói góc phải, mưa rơi chéo và ánh đèn vàng hổ phách thư giãn.",
+      "file": "themes/RAINY-CAFE.json",
+      "desc": "Quán cà phê mưa đêm với ánh đèn vàng hổ phách, ly cà phê nóng bốc khói và hạt mưa trượt trên kính."
     },
     {
       "id": "BLACK-HOLE",
@@ -441,8 +460,9 @@
       "accentColor": "#fb923c",
       "accentRgb": "251, 146, 60",
       "secondaryColor": "#facc15",
-      "description": "Đĩa bồi tụ cam lửa xoay quanh hố đen sâu thẳm trên nền đen tuyệt đối chuẩn OLED cùng sao nền và vòng cung.",
-      "file": "themes/BLACK-HOLE.json"
+      "description": "Hố đen Gargantua với chân trời sự kiện đen sâu và đĩa bồi tụ cam vàng uốn cong ánh sáng chuẩn OLED.",
+      "file": "themes/BLACK-HOLE.json",
+      "desc": "Hố đen vũ trụ Gargantua chuẩn OLED đen tuyệt đối với vòng đĩa bồi tụ cam rực uốn cong ánh sáng."
     },
     {
       "id": "QUANTUM-LAB",
@@ -453,7 +473,8 @@
       "accentRgb": "45, 212, 191",
       "secondaryColor": "#38bdf8",
       "description": "Phòng thí nghiệm lượng tử với lưới lục giác phân tử, radar quét dữ liệu và bản vẽ kỹ thuật tinh gọn.",
-      "file": "themes/QUANTUM-LAB.json"
+      "file": "themes/QUANTUM-LAB.json",
+      "desc": "Phòng thí nghiệm STEM với mô hình nguyên tử Bohr có electron quay quanh hạt nhân và ký hiệu Toán Lý bay nhẹ."
     },
     {
       "id": "LOFI-WAVES",
@@ -464,7 +485,8 @@
       "accentRgb": "236, 72, 153",
       "secondaryColor": "#38bdf8",
       "description": "Thành phố đêm chill với vòng sóng âm đồng tâm nhịp chậm, sao trời và ánh đèn neon hồng xanh dịu.",
-      "file": "themes/LOFI-WAVES.json"
+      "file": "themes/LOFI-WAVES.json",
+      "desc": "Phòng nhạc đêm với cột sóng Equalizer 24 thanh nhún nhảy theo nhịp và đĩa than Vinyl neon xoay mượt."
     },
     {
       "id": "DOCTOR-DOOM",
@@ -474,8 +496,9 @@
       "accentColor": "#10b981",
       "accentRgb": "16, 185, 129",
       "secondaryColor": "#94a3b8",
-      "description": "Quyền năng tối thượng của Victor Von Doom: vòng ma thuật lục bảo Latveria, giáp thép và tia sét xanh lục.",
-      "file": "themes/DOCTOR-DOOM.json"
+      "description": "Mặt nạ thép trùm mũ lục bảo với đôi mắt xanh rực của Doctor Doom kèm tia sét ma thuật Latveria.",
+      "file": "themes/DOCTOR-DOOM.json",
+      "desc": "Mặt nạ thép Doctor Doom trùm mũ xanh lục Latveria với đôi mắt phát sáng và tia sét ma pháp (không vòng tròn)."
     },
     {
       "id": "IRON-MAN",
@@ -485,8 +508,9 @@
       "accentColor": "#f59e0b",
       "accentRgb": "245, 158, 11",
       "secondaryColor": "#ef4444",
-      "description": "Bộ giáp Stark đỏ vàng kim huyền thoại với sườn giáp Nano, tâm ngắm HUD, mạch Arc Reactor và tia năng lượng.",
-      "file": "themes/IRON-MAN.json"
+      "description": "Lò phản ứng Arc Reactor phát sáng xoay chậm góc phải trên nền giáp Stark đỏ vàng kim và mạch năng lượng.",
+      "file": "themes/IRON-MAN.json",
+      "desc": "Giáp đỏ vàng Stark với lõi lò phản ứng hồ quang Arc Reactor MK-85 xoay phát sáng xanh rực ở góc phải."
     },
     {
       "id": "THOR-STORM",
@@ -496,8 +520,9 @@
       "accentColor": "#38bdf8",
       "accentRgb": "56, 189, 248",
       "secondaryColor": "#e0f2fe",
-      "description": "Thần Sấm Asgard gọi bão tố với mây giông dày, tia sét xanh chớp liên hoàn và sóng chấn động Stormbreaker.",
-      "file": "themes/THOR-STORM.json"
+      "description": "Búa thần Mjolnir khắc rune Asgard lơ lửng góc phải giữa mây giông và những tia sét xanh chớp liên hoàn.",
+      "file": "themes/THOR-STORM.json",
+      "desc": "Búa thần Mjolnir khắc cổ ngữ Asgard kèm sấm sét xanh trắng chẻ ngang bầu trời giông bão."
     },
     {
       "id": "HULK-GAMMA",
@@ -507,8 +532,9 @@
       "accentColor": "#22c55e",
       "accentRgb": "34, 197, 94",
       "secondaryColor": "#a855f7",
-      "description": "Năng lượng bức xạ Gamma xanh lục bùng nổ với sóng chấn động mạnh mẽ và hồ quang phóng xạ trên nền tím tối.",
-      "file": "themes/HULK-GAMMA.json"
+      "description": "Biểu tượng phóng xạ Gamma xanh lục xoay chậm góc phải kèm sóng chấn động và hồ quang năng lượng.",
+      "file": "themes/HULK-GAMMA.json",
+      "desc": "Biểu tượng phóng xạ Gamma xoay mạnh kèm vết nứt năng lượng xanh lá phát sáng."
     },
     {
       "id": "THANOS-TITAN",
@@ -518,8 +544,9 @@
       "accentColor": "#a855f7",
       "accentRgb": "168, 85, 247",
       "secondaryColor": "#facc15",
-      "description": "Sức mạnh Găng Tay Vô Cực tím vàng với cổng không gian Space Stone, ánh sao vũ trụ và hạt năng lượng 6 viên đá.",
-      "file": "themes/THANOS-TITAN.json"
+      "description": "Vòng 6 viên Đá Vô Cực đủ màu xoay quanh Đá Tâm Trí vàng rực trên nền vũ trụ Titan sâu thẳm.",
+      "file": "themes/THANOS-TITAN.json",
+      "desc": "Vòng năng lượng Titan hội tụ đủ 6 viên Đá Vô Cực phát sáng đủ màu giữa bầu trời sao sâu thẳm."
     },
     {
       "id": "WANDA-CHAOS",
@@ -529,8 +556,9 @@
       "accentColor": "#e11d48",
       "accentRgb": "225, 29, 72",
       "secondaryColor": "#fb7185",
-      "description": "Ma thuật hỗn mang đỏ thẫm của Wanda Maximoff với dải năng lượng uốn lượn, vòng rune cổ và tàn lửa đỏ rực.",
-      "file": "themes/WANDA-CHAOS.json"
+      "description": "Vương miện đỏ thẫm Scarlet Witch lơ lửng trong vòng ma thuật lục giác cùng dải năng lượng hỗn mang.",
+      "file": "themes/WANDA-CHAOS.json",
+      "desc": "Vương miện Scarlet Witch đỏ rực cùng vòng lục giác phép thuật Hỗn Mang xoay quanh."
     },
     {
       "id": "VISION-MIND",
@@ -540,8 +568,9 @@
       "accentColor": "#2dd4bf",
       "accentRgb": "45, 212, 191",
       "secondaryColor": "#facc15",
-      "description": "Cơ thể tổng hợp Vibranium xanh ngọc và ánh vàng Đá Tâm Trí với lưới lục giác, mạch lượng tử và hào quang tinh khiết.",
-      "file": "themes/VISION-MIND.json"
+      "description": "Viên Đá Tâm Trí vàng rực đặt trong khung kim cương Vibranium xanh ngọc cùng mạch lượng tử tinh khiết.",
+      "file": "themes/VISION-MIND.json",
+      "desc": "Viên Đá Tâm Trí vàng kim phát sáng rực rỡ cùng đường viền Vibranium đặc trưng của Vision."
     },
     {
       "id": "MOON-KNIGHT",
@@ -551,8 +580,9 @@
       "accentColor": "#e2e8f0",
       "accentRgb": "226, 232, 240",
       "secondaryColor": "#38bdf8",
-      "description": "Hiệp sĩ Ánh Trăng trắng bạc của Khonshu với vầng trăng sáng lạnh, mây đêm Ai Cập, dải băng áo choàng và bụi bạc.",
-      "file": "themes/MOON-KNIGHT.json"
+      "description": "Phi tiêu trăng lưỡi liềm trắng bạc của Moon Knight tỏa sáng lạnh giữa bầu trời đêm Ai Cập đầy sao.",
+      "file": "themes/MOON-KNIGHT.json",
+      "desc": "Lưỡi dao Trăng Lưỡi Liềm bạc sáng rực giữa trời đêm Ai Cập tĩnh lặng."
     },
     {
       "id": "BATMAN-GOTHAM",
@@ -562,8 +592,9 @@
       "accentColor": "#facc15",
       "accentRgb": "250, 204, 21",
       "secondaryColor": "#64748b",
-      "description": "Đêm mưa u ám thành phố Gotham với đường chân trời đen thép, luồng đèn chiếu và hạt mưa rơi lạnh lùng.",
-      "file": "themes/BATMAN-GOTHAM.json"
+      "description": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mây mưa thành phố Gotham đen thép đầy uy lực.",
+      "file": "themes/BATMAN-GOTHAM.json",
+      "desc": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mưa đêm Gotham phía trên dãy nhà chọc trời."
     },
     {
       "id": "SUPERMAN-SOLAR",
@@ -573,8 +604,9 @@
       "accentColor": "#3b82f6",
       "accentRgb": "59, 130, 246",
       "secondaryColor": "#ef4444",
-      "description": "Ánh sáng mặt trời vàng Krypton rực rỡ trên nền trời sao xanh thẳm kèm đường tốc độ bay siêu thanh.",
-      "file": "themes/SUPERMAN-SOLAR.json"
+      "description": "Khiên kim cương biểu tượng Superman đỏ vàng rực rỡ giữa tia nắng mặt trời Krypton và bầu trời sao.",
+      "file": "themes/SUPERMAN-SOLAR.json",
+      "desc": "Khiên chữ S Krypton đỏ vàng nổi bật giữa bầu trời xanh hoàng gia cùng tia nắng mặt trời."
     },
     {
       "id": "THE-FLASH",
@@ -584,8 +616,9 @@
       "accentColor": "#ef4444",
       "accentRgb": "239, 68, 68",
       "secondaryColor": "#facc15",
-      "description": "Tốc độ ánh sáng Speed Force với tia sét vàng cam dày đặc, vệt tốc độ đỏ rực và mưa tia lửa siêu tốc.",
-      "file": "themes/THE-FLASH.json"
+      "description": "Biểu tượng tia sét vàng Speed Force trong vòng đỏ rực kèm chớp điện vàng cam và vệt tốc độ ánh sáng.",
+      "file": "themes/THE-FLASH.json",
+      "desc": "Biểu tượng tia sét Speed Force vàng trắng rực lửa cùng các vệt tốc độ xé gió đỏ chói."
     },
     {
       "id": "AQUAMAN-ATLANTIS",
@@ -595,8 +628,9 @@
       "accentColor": "#14b8a6",
       "accentRgb": "20, 184, 166",
       "secondaryColor": "#f59e0b",
-      "description": "Vương quốc biển sâu Atlantis huyền ảo với sinh vật phát quang, tia sáng xuyên mặt nước và bụi vàng đinh ba.",
-      "file": "themes/AQUAMAN-ATLANTIS.json"
+      "description": "Đinh ba vàng quyền năng của vua biển Aquaman tỏa sáng dưới làn nước Atlantis cùng sứa phát quang.",
+      "file": "themes/AQUAMAN-ATLANTIS.json",
+      "desc": "Đinh ba vàng của vua Atlan phát sáng giữa lòng đại dương Atlantis xanh ngọc và sứa biển."
     }
   ],
   "project": "N.E.X.U.S. // Universal"

@@ -6,11 +6,11 @@
   "accentColor": "#e11d48",
   "accentRgb": "225, 29, 72",
   "secondaryColor": "#fb7185",
-  "description": "Ma thuật hỗn mang đỏ thẫm của Wanda Maximoff với dải năng lượng uốn lượn, vòng rune cổ và tàn lửa đỏ rực.",
+  "description": "Vương miện đỏ thẫm Scarlet Witch lơ lửng trong vòng ma thuật lục giác cùng dải năng lượng hỗn mang.",
   "bg": [
-    "#120308",
-    "#2b0712",
-    "#17040a"
+    "#1f0409",
+    "#380812",
+    "#120205"
   ],
   "vignetteRgb": "225, 29, 72",
   "blooms": [
@@ -31,28 +31,16 @@
   ],
   "layers": [
     {
-      "type": "mandala",
-      "color": "rgba(225, 29, 72, 0.36)"
-    },
-    {
-      "type": "tendrils",
-      "count": 9,
-      "outerColor": "rgba(225, 29, 72, 0.28)",
-      "coreColor": "rgba(251, 113, 133, 0.52)",
-      "veinColor": "rgba(30, 5, 12, 0.78)"
+      "type": "heroEmblem",
+      "variant": "scarletCrown",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "sparks",
-      "count": 34,
-      "rgb": "251, 113, 133",
-      "speedMult": 0.8
-    },
-    {
-      "type": "fireflies",
       "count": 24,
-      "minR": 1.3,
-      "maxR": 2.2,
-      "rgb": "244, 63, 94"
+      "color": "#f87171"
     }
-  ]
+  ],
+  "desc": "Vương miện Scarlet Witch đỏ rực cùng vòng lục giác phép thuật Hỗn Mang xoay quanh."
 }

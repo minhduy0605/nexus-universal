@@ -6,11 +6,11 @@
   "accentColor": "#22c55e",
   "accentRgb": "34, 197, 94",
   "secondaryColor": "#a855f7",
-  "description": "Năng lượng bức xạ Gamma xanh lục bùng nổ với sóng chấn động mạnh mẽ và hồ quang phóng xạ trên nền tím tối.",
+  "description": "Biểu tượng phóng xạ Gamma xanh lục xoay chậm góc phải kèm sóng chấn động và hồ quang năng lượng.",
   "bg": [
-    "#040d06",
-    "#0b2411",
-    "#12081c"
+    "#041408",
+    "#0a2912",
+    "#020b04"
   ],
   "vignetteRgb": "34, 197, 94",
   "blooms": [
@@ -31,23 +31,16 @@
   ],
   "layers": [
     {
-      "type": "shockwaves"
-    },
-    {
-      "type": "coronaArcs"
-    },
-    {
-      "type": "hex",
-      "rgb": "34, 197, 94",
-      "speed": 1.35,
-      "edgeFrac": 0.28,
-      "alpha": 0.15
+      "type": "heroEmblem",
+      "variant": "gammaTrefoil",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "sparks",
-      "count": 36,
-      "rgb": "74, 222, 128",
-      "speedMult": 0.95
+      "count": 24,
+      "color": "#4ade80"
     }
-  ]
+  ],
+  "desc": "Biểu tượng phóng xạ Gamma xoay mạnh kèm vết nứt năng lượng xanh lá phát sáng."
 }

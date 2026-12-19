@@ -6,11 +6,11 @@
   "accentColor": "#f59e0b",
   "accentRgb": "245, 158, 11",
   "secondaryColor": "#d97706",
-  "description": "Hạt mưa rơi chéo bên khung cửa quán cà phê tối cùng ánh đèn hổ phách mờ dịu, đọc tài liệu cực thư giãn.",
+  "description": "Quán cà phê đêm mưa với tách espresso bốc khói góc phải, mưa rơi chéo và ánh đèn vàng hổ phách thư giãn.",
   "bg": [
-    "#0c0805",
-    "#1c120a",
-    "#100b07"
+    "#170f0a",
+    "#291b10",
+    "#0f0a06"
   ],
   "vignetteRgb": "245, 158, 11",
   "blooms": [
@@ -31,27 +31,14 @@
   ],
   "layers": [
     {
-      "type": "noirLights"
-    },
-    {
       "type": "rain",
-      "count": 76,
-      "slant": 0.18,
-      "colors": [
-        "rgba(251, 191, 36, 0.34)",
-        "rgba(254, 243, 199, 0.24)"
-      ]
+      "count": 56,
+      "color": "rgba(253, 224, 71, 0.32)"
     },
     {
-      "type": "fireflies",
-      "count": 24,
-      "minR": 1.6,
-      "maxR": 3.0,
-      "rgb": "251, 191, 36"
-    },
-    {
-      "type": "grain",
-      "count": 55
+      "type": "lofiWindow"
     }
-  ]
+  ],
+  "desc": "Quán cà phê mưa đêm với ánh đèn vàng hổ phách, ly cà phê nóng bốc khói và hạt mưa trượt trên kính.",
+  "dockEffect": "rain"
 }

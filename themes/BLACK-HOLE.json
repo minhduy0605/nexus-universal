@@ -6,11 +6,11 @@
   "accentColor": "#fb923c",
   "accentRgb": "251, 146, 60",
   "secondaryColor": "#facc15",
-  "description": "Đĩa bồi tụ cam lửa xoay quanh hố đen sâu thẳm trên nền đen tuyệt đối chuẩn OLED cùng sao nền và vòng cung.",
+  "description": "Hố đen Gargantua với chân trời sự kiện đen sâu và đĩa bồi tụ cam vàng uốn cong ánh sáng chuẩn OLED.",
   "bg": [
-    "#020205",
-    "#09060d",
-    "#030206"
+    "#000000",
+    "#07040a",
+    "#000000"
   ],
   "vignetteRgb": "251, 146, 60",
   "blooms": [
@@ -32,34 +32,13 @@
   "layers": [
     {
       "type": "stars",
-      "count": 78,
-      "maxY": 0.85,
-      "colors": [
-        "#ffffff",
-        "#fed7aa",
-        "#bae6fd"
-      ]
+      "count": 72
     },
     {
-      "type": "portal",
-      "x": 0.82,
-      "y": 0.46,
-      "rFrac": 0.11,
-      "c1": "rgba(251, 146, 60, 0.56)",
-      "c2": "rgba(250, 204, 21, 0.36)"
-    },
-    {
-      "type": "coronaArcs"
-    },
-    {
-      "type": "shoots",
-      "count": 2
-    },
-    {
-      "type": "sparks",
-      "count": 26,
-      "rgb": "251, 146, 60",
-      "speedMult": 0.65
+      "type": "blackHole",
+      "x": 0.66,
+      "y": 0.48
     }
-  ]
+  ],
+  "desc": "Hố đen vũ trụ Gargantua chuẩn OLED đen tuyệt đối với vòng đĩa bồi tụ cam rực uốn cong ánh sáng."
 }

@@ -6,11 +6,11 @@
   "accentColor": "#38bdf8",
   "accentRgb": "56, 189, 248",
   "secondaryColor": "#facc15",
-  "description": "Lưới lập phương Rubik 6 màu neon nổi bật trên nền tối OLED cùng mạch hình học và tia sáng tốc độ.",
+  "description": "Khối Rubik 3x3 đẳng trục 6 màu neon nổi bật góc phải trên nền lưới hình học sắc nét.",
   "bg": [
-    "#040710",
-    "#0c1326",
-    "#070b18"
+    "#090e1c",
+    "#11192e",
+    "#070b15"
   ],
   "vignetteRgb": "56, 189, 248",
   "blooms": [
@@ -31,32 +31,15 @@
   ],
   "layers": [
     {
-      "type": "blueprint",
-      "color": "rgba(148, 163, 184, 0.11)"
-    },
-    {
-      "type": "hex",
-      "rgb": "56, 189, 248",
-      "speed": 1.2,
-      "edgeFrac": 0.34,
-      "alpha": 0.18
-    },
-    {
-      "type": "corners",
-      "color": "rgba(250, 204, 21, 0.34)"
+      "type": "rubik3d",
+      "x": 0.8,
+      "y": 0.5
     },
     {
       "type": "sparks",
-      "count": 32,
-      "rgb": "248, 113, 113",
-      "speedMult": 0.75
-    },
-    {
-      "type": "fireflies",
-      "count": 28,
-      "minR": 1.6,
-      "maxR": 2.6,
-      "rgb": "74, 222, 128"
+      "count": 18,
+      "color": "#38bdf8"
     }
-  ]
+  ],
+  "desc": "Khối Rubik 3x3 nổi 3D đủ 6 màu sắc nét cùng các công thức giải khối lập phương bay lơ lửng."
 }

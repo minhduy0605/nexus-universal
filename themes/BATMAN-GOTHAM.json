@@ -6,11 +6,11 @@
   "accentColor": "#facc15",
   "accentRgb": "250, 204, 21",
   "secondaryColor": "#64748b",
-  "description": "Đêm mưa u ám thành phố Gotham với đường chân trời đen thép, luồng đèn chiếu và hạt mưa rơi lạnh lùng.",
+  "description": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mây mưa thành phố Gotham đen thép đầy uy lực.",
   "bg": [
-    "#030408",
-    "#0c101a",
-    "#05070d"
+    "#06080f",
+    "#101522",
+    "#04050a"
   ],
   "vignetteRgb": "250, 204, 21",
   "blooms": [
@@ -31,28 +31,20 @@
   ],
   "layers": [
     {
-      "type": "clouds",
-      "count": 9,
-      "color": "rgba(148, 163, 184, 0.13)"
-    },
-    {
       "type": "skyline"
     },
     {
-      "type": "noirLights"
+      "type": "heroEmblem",
+      "variant": "batSignal",
+      "x": 0.74,
+      "y": 0.34
     },
     {
       "type": "rain",
-      "count": 84,
-      "slant": 0.16,
-      "colors": [
-        "rgba(203, 213, 225, 0.34)",
-        "rgba(250, 204, 21, 0.20)"
-      ]
-    },
-    {
-      "type": "grain",
-      "count": 50
+      "count": 62,
+      "color": "rgba(203, 213, 225, 0.34)"
     }
-  ]
+  ],
+  "desc": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mưa đêm Gotham phía trên dãy nhà chọc trời.",
+  "dockEffect": "rain"
 }

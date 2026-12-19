@@ -6,11 +6,11 @@
   "accentColor": "#e2e8f0",
   "accentRgb": "226, 232, 240",
   "secondaryColor": "#38bdf8",
-  "description": "Hiệp sĩ Ánh Trăng trắng bạc của Khonshu với vầng trăng sáng lạnh, mây đêm Ai Cập, dải băng áo choàng và bụi bạc.",
+  "description": "Phi tiêu trăng lưỡi liềm trắng bạc của Moon Knight tỏa sáng lạnh giữa bầu trời đêm Ai Cập đầy sao.",
   "bg": [
-    "#04060c",
-    "#0e1526",
-    "#060912"
+    "#060810",
+    "#111524",
+    "#04050a"
   ],
   "vignetteRgb": "226, 232, 240",
   "blooms": [
@@ -32,31 +32,19 @@
   "layers": [
     {
       "type": "stars",
-      "count": 56,
-      "maxY": 0.56,
-      "colors": [
-        "#ffffff",
-        "#cbd5e1"
-      ]
-    },
-    {
-      "type": "moon",
-      "x": 0.84,
-      "y": 0.18
+      "count": 56
     },
     {
       "type": "clouds",
-      "count": 8,
-      "color": "rgba(226, 232, 240, 0.14)"
+      "count": 4,
+      "color": "rgba(226, 232, 240, 0.12)"
     },
     {
-      "type": "cloakBands"
-    },
-    {
-      "type": "sparks",
-      "count": 28,
-      "rgb": "248, 250, 252",
-      "speedMult": 0.6
+      "type": "heroEmblem",
+      "variant": "moonCrescent",
+      "x": 0.78,
+      "y": 0.48
     }
-  ]
+  ],
+  "desc": "Lưỡi dao Trăng Lưỡi Liềm bạc sáng rực giữa trời đêm Ai Cập tĩnh lặng."
 }

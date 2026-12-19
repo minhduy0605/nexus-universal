@@ -6,11 +6,11 @@
   "accentColor": "#c084fc",
   "accentRgb": "192, 132, 252",
   "secondaryColor": "#fbbf24",
-  "description": "Không gian cày bài đêm khuya cực êm mắt với mưa rơi nhẹ, ánh đèn bàn vàng ấm và lớp nhiễu phim cổ điển.",
+  "description": "Góc học đêm cực chill với ly cà phê bốc khói, nốt nhạc lofi trôi nhẹ, mưa ngoài cửa sổ và hạt phim êm mắt.",
   "bg": [
-    "#080612",
-    "#161029",
-    "#0d0a1a"
+    "#120e1f",
+    "#1e1633",
+    "#0c0916"
   ],
   "vignetteRgb": "192, 132, 252",
   "blooms": [
@@ -32,32 +32,17 @@
   "layers": [
     {
       "type": "stars",
-      "count": 36,
-      "maxY": 0.48,
-      "colors": [
-        "#f5d0fe",
-        "#fef3c7"
-      ]
+      "count": 32
     },
     {
       "type": "rain",
-      "count": 52,
-      "slant": 0.12,
-      "colors": [
-        "rgba(192, 132, 252, 0.32)",
-        "rgba(251, 191, 36, 0.24)"
-      ]
+      "count": 42,
+      "color": "rgba(196, 181, 253, 0.35)"
     },
     {
-      "type": "fireflies",
-      "count": 26,
-      "minR": 1.4,
-      "maxR": 2.3,
-      "rgb": "251, 191, 36"
-    },
-    {
-      "type": "grain",
-      "count": 60
+      "type": "lofiWindow"
     }
-  ]
+  ],
+  "desc": "Góc học tập Lofi ấm áp với đèn treo Edison, chồng sách, ly cà phê bốc khói, nốt nhạc và mưa nhẹ ngoài cửa sổ.",
+  "dockEffect": "rain"
 }

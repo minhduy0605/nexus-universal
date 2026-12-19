@@ -8,9 +8,9 @@
   "secondaryColor": "#fde047",
   "description": "Cành đào xuân nở rộ trong nắng sớm nhẹ nhàng, cánh hoa hồng phớt bay cùng đom đóm đầu mùa.",
   "bg": [
-    "#0c060c",
-    "#1f0e1c",
-    "#120914"
+    "#1a0b18",
+    "#30132a",
+    "#140814"
   ],
   "vignetteRgb": "251, 113, 133",
   "blooms": [
@@ -31,26 +31,17 @@
   ],
   "layers": [
     {
-      "type": "sunbeams"
-    },
-    {
       "type": "sakuraBranch"
     },
     {
       "type": "petals",
-      "count": 46,
-      "colors": [
-        "rgba(251, 113, 133, 0.80)",
-        "rgba(253, 164, 175, 0.68)",
-        "rgba(255, 228, 230, 0.56)"
-      ]
+      "count": 26,
+      "color": "#f9a8d4"
     },
     {
-      "type": "fireflies",
-      "count": 22,
-      "minR": 1.2,
-      "maxR": 2.0,
-      "rgb": "253, 224, 71"
+      "type": "butterflies"
     }
-  ]
+  ],
+  "desc": "Sắc xuân dịu nhẹ với cành anh đào, cánh hoa hồng bay trong gió và đàn bướm nhỏ vỗ cánh phát sáng.",
+  "dockEffect": "petals"
 }

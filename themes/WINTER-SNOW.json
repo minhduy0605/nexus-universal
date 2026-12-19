@@ -6,11 +6,11 @@
   "accentColor": "#7dd3fc",
   "accentRgb": "125, 211, 252",
   "secondaryColor": "#e0f2fe",
-  "description": "Đêm đông băng giá với trăng sáng, mây lạnh và màn tuyết trắng xanh rơi êm dịu chuẩn OLED.",
+  "description": "Đêm đông trăng sáng với bông tuyết 6 cánh rơi dày mịn và lớp tuyết băng bám dọc mép trên khung nhập chat.",
   "bg": [
-    "#030712",
-    "#0c1b33",
-    "#050d1e"
+    "#030b18",
+    "#0a1c34",
+    "#061020"
   ],
   "vignetteRgb": "125, 211, 252",
   "blooms": [
@@ -32,38 +32,17 @@
   "layers": [
     {
       "type": "stars",
-      "count": 56,
-      "maxY": 0.58,
-      "colors": [
-        "#f0f9ff",
-        "#bae6fd"
-      ]
+      "count": 56
     },
     {
-      "type": "moon",
-      "x": 0.84,
-      "y": 0.2
+      "type": "winterScene"
     },
     {
-      "type": "clouds",
-      "count": 8,
-      "color": "rgba(224, 242, 254, 0.14)"
-    },
-    {
-      "type": "petals",
-      "count": 56,
-      "colors": [
-        "rgba(240, 249, 255, 0.82)",
-        "rgba(186, 230, 253, 0.68)",
-        "rgba(224, 242, 254, 0.55)"
-      ]
-    },
-    {
-      "type": "fireflies",
-      "count": 20,
-      "minR": 1.0,
-      "maxR": 1.8,
-      "rgb": "186, 230, 253"
+      "type": "snowflakes",
+      "count": 72,
+      "color": "rgba(224, 242, 254, 0.95)"
     }
-  ]
+  ],
+  "dockEffect": "snow",
+  "desc": "Bầu trời Bắc Cực có cực quang xanh ngọc, dãy núi phủ tuyết, bông tuyết 6 cánh rơi nhiều tầng và tuyết bám mép khung nhập."
 }

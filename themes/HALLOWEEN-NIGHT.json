@@ -6,11 +6,11 @@
   "accentColor": "#f97316",
   "accentRgb": "249, 115, 22",
   "secondaryColor": "#a855f7",
-  "description": "Đêm lễ hội hóa trang huyền bí với trăng sáng, mạng nhện ma mị, sương mù, đom đóm ma trơi và tia sét tím.",
+  "description": "Đêm Halloween với bí ngô Jack-o'-lantern phát sáng góc phải, đàn dơi bay qua mặt trăng và tia sét tím ma mị.",
   "bg": [
-    "#090412",
-    "#1b0a29",
-    "#120618"
+    "#12061e",
+    "#220c32",
+    "#09040f"
   ],
   "vignetteRgb": "249, 115, 22",
   "blooms": [
@@ -31,39 +31,18 @@
   ],
   "layers": [
     {
-      "type": "moon",
-      "x": 0.84,
-      "y": 0.18
-    },
-    {
       "type": "clouds",
-      "count": 9,
-      "color": "rgba(192, 132, 252, 0.14)"
+      "count": 4,
+      "color": "rgba(168, 85, 247, 0.14)"
     },
     {
-      "type": "web",
-      "x": 0.9,
-      "y": 0.12,
-      "radius": 0.58,
-      "spokes": 12,
-      "rings": 6,
-      "rotSpeed": 0.018,
-      "pulseSpeed": 0.1,
-      "stroke": "rgba(255, 255, 255, 0.18)",
-      "pulseColor": "rgba(249, 115, 22, 0.54)"
+      "type": "halloweenDecor"
     },
     {
       "type": "lightning",
-      "chance": 0.22,
-      "outerColor": "rgba(168, 85, 247, 0.48)",
-      "coreColor": "rgba(233, 213, 255, 0.90)"
-    },
-    {
-      "type": "fireflies",
-      "count": 32,
-      "minR": 1.5,
-      "maxR": 2.5,
-      "rgb": "249, 115, 22"
+      "color": "#f97316",
+      "freq": 0.14
     }
-  ]
+  ],
+  "desc": "Đêm Halloween với trăng cam ma mị, bí ngô Jack-o'-lantern phát sáng, bóng ma dễ thương và đàn dơi vỗ cánh bay."
 }

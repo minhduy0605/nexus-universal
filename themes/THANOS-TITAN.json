@@ -6,11 +6,11 @@
   "accentColor": "#a855f7",
   "accentRgb": "168, 85, 247",
   "secondaryColor": "#facc15",
-  "description": "Sức mạnh Găng Tay Vô Cực tím vàng với cổng không gian Space Stone, ánh sao vũ trụ và hạt năng lượng 6 viên đá.",
+  "description": "Vòng 6 viên Đá Vô Cực đủ màu xoay quanh Đá Tâm Trí vàng rực trên nền vũ trụ Titan sâu thẳm.",
   "bg": [
-    "#090414",
-    "#1e0c36",
-    "#12081c"
+    "#120624",
+    "#240c42",
+    "#0a0314"
   ],
   "vignetteRgb": "168, 85, 247",
   "blooms": [
@@ -32,38 +32,19 @@
   "layers": [
     {
       "type": "stars",
-      "count": 68,
-      "maxY": 0.8,
-      "colors": [
-        "#e9d5ff",
-        "#fef08a",
-        "#bae6fd"
-      ]
+      "count": 64
     },
     {
-      "type": "portal",
-      "x": 0.84,
-      "y": 0.42,
-      "rFrac": 0.095,
-      "c1": "rgba(168, 85, 247, 0.52)",
-      "c2": "rgba(250, 204, 21, 0.44)"
-    },
-    {
-      "type": "mandala",
-      "color": "rgba(250, 204, 21, 0.24)"
-    },
-    {
-      "type": "fireflies",
-      "count": 34,
-      "minR": 1.5,
-      "maxR": 2.6,
-      "rgb": "250, 204, 21"
+      "type": "heroEmblem",
+      "variant": "infinityGauntlet",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "sparks",
-      "count": 24,
-      "rgb": "192, 132, 252",
-      "speedMult": 0.7
+      "count": 18,
+      "color": "#facc15"
     }
-  ]
+  ],
+  "desc": "Vòng năng lượng Titan hội tụ đủ 6 viên Đá Vô Cực phát sáng đủ màu giữa bầu trời sao sâu thẳm."
 }

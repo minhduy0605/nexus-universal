@@ -6,11 +6,11 @@
   "accentColor": "#ef4444",
   "accentRgb": "239, 68, 68",
   "secondaryColor": "#facc15",
-  "description": "Tốc độ ánh sáng Speed Force với tia sét vàng cam dày đặc, vệt tốc độ đỏ rực và mưa tia lửa siêu tốc.",
+  "description": "Biểu tượng tia sét vàng Speed Force trong vòng đỏ rực kèm chớp điện vàng cam và vệt tốc độ ánh sáng.",
   "bg": [
-    "#120305",
-    "#29080c",
-    "#160507"
+    "#240507",
+    "#42090d",
+    "#140304"
   ],
   "vignetteRgb": "239, 68, 68",
   "blooms": [
@@ -32,20 +32,21 @@
   "layers": [
     {
       "type": "speedLines",
-      "count": 52,
-      "rgb": "250, 204, 21"
+      "count": 24,
+      "color": "rgba(250, 204, 21, 0.45)"
+    },
+    {
+      "type": "heroEmblem",
+      "variant": "flashBolt",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "lightning",
-      "chance": 0.52,
-      "outerColor": "rgba(249, 115, 22, 0.60)",
-      "coreColor": "rgba(254, 240, 138, 0.96)"
-    },
-    {
-      "type": "sparks",
-      "count": 44,
-      "rgb": "253, 224, 71",
-      "speedMult": 1.35
+      "color": "#fde047",
+      "freq": 0.32
     }
-  ]
+  ],
+  "desc": "Biểu tượng tia sét Speed Force vàng trắng rực lửa cùng các vệt tốc độ xé gió đỏ chói.",
+  "dockEffect": "lightning"
 }

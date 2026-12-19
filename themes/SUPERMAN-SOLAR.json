@@ -6,11 +6,11 @@
   "accentColor": "#3b82f6",
   "accentRgb": "59, 130, 246",
   "secondaryColor": "#ef4444",
-  "description": "Ánh sáng mặt trời vàng Krypton rực rỡ trên nền trời sao xanh thẳm kèm đường tốc độ bay siêu thanh.",
+  "description": "Khiên kim cương biểu tượng Superman đỏ vàng rực rỡ giữa tia nắng mặt trời Krypton và bầu trời sao.",
   "bg": [
-    "#03091a",
-    "#0a1d42",
-    "#14070c"
+    "#061430",
+    "#0e2658",
+    "#040c1f"
   ],
   "vignetteRgb": "59, 130, 246",
   "blooms": [
@@ -31,27 +31,20 @@
   ],
   "layers": [
     {
-      "type": "stars",
-      "count": 54,
-      "maxY": 0.62,
-      "colors": [
-        "#e0f2fe",
-        "#fef08a"
-      ]
+      "type": "sunbeams",
+      "color": "rgba(250, 204, 21, 0.18)"
     },
     {
-      "type": "sunbeams"
+      "type": "heroEmblem",
+      "variant": "kryptonCrest",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "speedLines",
-      "count": 36,
-      "rgb": "96, 165, 250"
-    },
-    {
-      "type": "sparks",
-      "count": 28,
-      "rgb": "248, 113, 113",
-      "speedMult": 0.9
+      "count": 14,
+      "color": "rgba(250, 204, 21, 0.32)"
     }
-  ]
+  ],
+  "desc": "Khiên chữ S Krypton đỏ vàng nổi bật giữa bầu trời xanh hoàng gia cùng tia nắng mặt trời."
 }

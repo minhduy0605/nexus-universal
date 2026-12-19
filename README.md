@@ -4,10 +4,10 @@
 
 **Liquid Glass AI HUD & 60FPS Live Canvas Extension cho Gemini, ChatGPT & Claude**
 
-[![Tải Extension v1.0.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.0.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
+[![Tải Extension v1.3.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.3.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
 [![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(54_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
 
-![Version](https://img.shields.io/badge/version-1.0.0-3b82f6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.3.0-3b82f6?style=flat-square)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square)
 ![Platforms](https://img.shields.io/badge/AI-Gemini%20%7C%20ChatGPT%20%7C%20Claude-ec4899?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25_Local-CSP_Safe-10b981?style=flat-square)
@@ -65,7 +65,7 @@
 ## Hướng dẫn cài đặt chi tiết (có hình minh họa)
 
 ### Bước 1: Tải & giải nén Extension
-Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.0.0**:
+Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.3.0**:
 
 > **[⬇ Tải ngay `nexus-universal-extension-v1.zip`](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)**
 
@@ -91,10 +91,10 @@ Giải nén file vừa tải ra một thư mục cố định trên máy (ví d�
   <img src="docs/screenshots/install-select-folder.png" alt="Chọn thư mục nexus-universal-extension" width="600" />
 </p>
 
-5. Thấy thẻ **N.E.X.U.S. // Universal 1.0.0** hiện lên và bật sẵn như hình dưới là cài thành công (nhớ ghim icon lên thanh công cụ cho tiện bấm):
+5. Thấy thẻ **N.E.X.U.S. // Universal 1.3.0** hiện lên và bật sẵn như hình dưới là cài thành công (nhớ ghim icon lên thanh công cụ cho tiện bấm):
 
 <p align="center">
-  <img src="docs/screenshots/install-extensions-page.png" alt="N.E.X.U.S. // Universal 1.0.0 đã cài thành công" width="100%" />
+  <img src="docs/screenshots/install-extensions-page.png" alt="N.E.X.U.S. // Universal 1.3.0 đã cài thành công" width="100%" />
 </p>
 
 ---
@@ -107,6 +107,53 @@ Giải nén file vừa tải ra một thư mục cố định trên máy (ví d�
 <p align="center">
   <img src="docs/screenshots/media-vault.png" alt="Kho Media, Intro & Hồ Sơ" width="760" />
 </p>
+
+---
+
+## Hướng dẫn toàn bộ Cài đặt (Settings)
+
+Mở bảng **Cài đặt** bằng cách bấm nút **⚙ Cài đặt** ở góc trên bên phải khi mở Stark Fabricator (`Alt + E`), hoặc bấm trực tiếp biểu tượng **N.E.X.U.S.** trên thanh công cụ trình duyệt.
+
+### 1. Chế độ giao diện
+| Chế độ | Mô tả |
+| :--- | :--- |
+| **Clean** | Gọn nhẹ, vào thẳng khung chat. Có hiệu ứng **Loading + Chào mừng kính đen động học** riêng (có thể bật/tắt). |
+| **E.V.** | Chuỗi trải nghiệm đầy đủ: Video Intro, Freeze-Frame Outro, Boot, FaceID + Vân tay và Hiệu chuẩn mặt nạ. |
+| **J.A.R.V.I.S.** | Toàn bộ chuỗi Intro và HUD với bộ nhãn cùng tông xanh dương và vàng Stark. |
+
+### 2. Thao tác nhanh
+| Nút bấm | Tác dụng |
+| :--- | :--- |
+| **▶ Phát lại Intro** | Chạy lại ngay hiệu ứng Intro của chế độ hiện tại (kính đen động học ở chế độ Clean, hoặc Video Intro ở chế độ E.V. / J.A.R.V.I.S.). |
+| **🎬 Video Intro & Nền** | Mở **Kho Media cục bộ (IndexedDB)** để tải thêm Video Intro, Video nền cá nhân (`.mp4` / `.webm`) hoặc sửa hồ sơ. |
+| **↻ Chạy xác minh** | Chạy lại màn hình quét FaceID & Vân tay sinh trắc học. |
+| **👤 Đổi tên & Thiết lập** | Mở lại bảng thiết lập lần đầu để đổi biệt danh chào mừng (mặc định là `USER`) và chọn chế độ mặc định. |
+| **⚡ Tốc độ nền** | Đổi tốc độ chuyển động của nền động Canvas (`0.5×`, `1×`, `2×`). |
+| **⏹ Tắt nền hiện tại** | Gỡ nền đang chạy, trả giao diện AI về mặc định và xả sạch RAM/GPU. |
+| **🌐 Mở kho 54+ nền (Web Hub)** | Mở trang Web Hub để xem trước và gửi trực tiếp 54 nền động về HUD. |
+
+### 3. Bật / Tắt hiệu ứng
+| Công tắc | Tác dụng |
+| :--- | :--- |
+| **Kính trong suốt UI** | Bật/tắt hiệu ứng kính lỏng mờ trên các nút, menu, thẻ đính kèm và khung nhập chat. |
+| **Viền sáng theo nền** | Bật/tắt viền phát sáng đổi màu tự động theo tông màu của nền đang chọn. |
+| **Vạch sáng thanh bên** | Bật/tắt đường tia sáng dọc ngăn cách thanh sidebar bên trái với khung chat. |
+| **Kính mờ khung Code** | Bật/tắt kính trong suốt cho vỏ ngoài khung hiển thị mã nguồn (giữ chữ code luôn rõ). |
+| **Làm trong nút tối** | Tự động quét và làm trong suốt các nút/thẻ nền đục của trang AI để không bị mảng đen che nền. |
+| **Hiệu ứng bám khung chat** | Bật/tắt hiệu ứng bám trực tiếp trên mép khung nhập chat theo chủ đề: **tuyết phủ** (Noel/Đông), **giọt nước mưa** (Mưa đêm/Lofi/Batman), **lá phong** (Thu), **cánh hoa mai/anh đào** (Tết/Xuân), **trân châu đen** (Trà sữa), **dải LED RGB** (Gaming/Esports/Sóng nhạc), **tia sét** (Thor/Flash/Doom). |
+| **Ẩn dòng nhắc AI** | Ẩn dòng chữ miễn trừ trách nhiệm nhỏ phía dưới khung nhập chat cho gọn mắt. |
+| **Âm thanh hiệu ứng** | Bật/tắt tiếng phản hồi nhẹ khi bấm nút hoặc chạy hiệu ứng chào mừng. |
+| **Tự phát Video Intro** | Tự động chạy chuỗi Video Intro khi tải lại trang (`F5`) ở chế độ E.V. / J.A.R.V.I.S. |
+| **Chào mừng kính đen** | Bật/tắt hiệu ứng Loading + Chào mừng kính đen động học khi tải lại trang ở chế độ Clean (cũng có nút bật/tắt ngay trong Popup). |
+
+### 4. Thanh trượt tinh chỉnh
+| Thanh trượt | Phạm vi | Tác dụng |
+| :--- | :---: | :--- |
+| **Làm tối nền** | `0% – 80%` | Phủ lớp tối dịu lên nền động để chữ chat dễ đọc hơn trên màn hình sáng hoặc OLED. |
+| **Làm mờ nền (Blur)** | `0px – 18px` | Làm mờ hậu cảnh nền động/video phía sau (giữ khung chat, thanh bên và chữ sắc nét tuyệt đối). |
+| **Độ đục kính UI** | `0% – 100%` | Chỉnh độ đậm của lớp kính trên khung chat và thanh bên (`0%` trong suốt tối đa). |
+| **Độ mờ kính UI** | `0px – 24px` | Chỉnh cường độ làm mờ xuyên kính (`backdrop-filter`) của các khối giao diện. |
+| **Âm lượng Intro** | `0% – 100%` | Chỉnh âm lượng mặc định khi phát Video Intro. |
 
 ---
 
@@ -137,10 +184,10 @@ nexus-universal/
 ├── catalog.json                # Danh mục 54 nền động
 ├── themes/                     # 54 file JSON định nghĩa từng nền
 ├── downloads/
-│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.0.0
+│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.3.0
 ├── docs/
 │   └── screenshots/            # Ảnh trưng bày trên README
-└── extension/                  # Mã nguồn Extension Manifest V3 (v1.0.0)
+└── extension/                  # Mã nguồn Extension Manifest V3 (v1.3.0)
     ├── manifest.json
     ├── background.js
     ├── content/ev-hud.js

@@ -6,11 +6,11 @@
   "accentColor": "#2dd4bf",
   "accentRgb": "45, 212, 191",
   "secondaryColor": "#facc15",
-  "description": "Cơ thể tổng hợp Vibranium xanh ngọc và ánh vàng Đá Tâm Trí với lưới lục giác, mạch lượng tử và hào quang tinh khiết.",
+  "description": "Viên Đá Tâm Trí vàng rực đặt trong khung kim cương Vibranium xanh ngọc cùng mạch lượng tử tinh khiết.",
   "bg": [
-    "#040c0d",
-    "#0b2224",
-    "#140812"
+    "#170b14",
+    "#241921",
+    "#0c070c"
   ],
   "vignetteRgb": "45, 212, 191",
   "blooms": [
@@ -31,26 +31,16 @@
   ],
   "layers": [
     {
-      "type": "hex",
-      "rgb": "45, 212, 191",
-      "speed": 1.3,
-      "edgeFrac": 0.34,
-      "alpha": 0.18
-    },
-    {
-      "type": "circuit",
-      "color": "rgba(45, 212, 191, 0.28)",
-      "pulseColor": "rgba(250, 204, 21, 0.64)"
-    },
-    {
-      "type": "coronaArcs"
+      "type": "heroEmblem",
+      "variant": "mindStone",
+      "x": 0.78,
+      "y": 0.48
     },
     {
       "type": "fireflies",
-      "count": 26,
-      "minR": 1.3,
-      "maxR": 2.2,
-      "rgb": "253, 224, 71"
+      "count": 18,
+      "color": "#fde047"
     }
-  ]
+  ],
+  "desc": "Viên Đá Tâm Trí vàng kim phát sáng rực rỡ cùng đường viền Vibranium đặc trưng của Vision."
 }
