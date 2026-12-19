@@ -2,11 +2,20 @@
   "use strict";
   const statusEl = document.getElementById("status");
   const modeBtns = Array.from(document.querySelectorAll("button[data-mode]"));
+  const btnCleanIntro = document.getElementById("btn-clean-intro");
   let currentSite = "";
   let currentTheme = "";
+  let cleanIntroOn = true;
 
   function highlightMode(mode) {
     modeBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+  }
+
+  function renderCleanIntro(val) {
+    cleanIntroOn = Boolean(val);
+    if (!btnCleanIntro) return;
+    btnCleanIntro.classList.toggle("on", cleanIntroOn);
+    btnCleanIntro.textContent = cleanIntroOn ? "Đang bật" : "Đang tắt";
   }
 
   function renderStatus(mode) {
@@ -28,6 +37,7 @@
       currentTheme = res.mode && res.mode.name ? res.mode.name : (res.active ? "Đang bật" : "Chưa bật nền");
       const hm = res.hudMode || "ev";
       highlightMode(hm);
+      renderCleanIntro(res.cleanIntro !== undefined ? res.cleanIntro : true);
       renderStatus(hm);
     });
 
@@ -40,6 +50,16 @@
         });
       });
     });
+
+    if (btnCleanIntro) {
+      btnCleanIntro.addEventListener("click", () => {
+        const nextVal = !cleanIntroOn;
+        renderCleanIntro(nextVal);
+        chrome.tabs.sendMessage(tab.id, { type: "EV_POPUP_ACTION", action: "set_clean_intro", cleanIntro: nextVal }, (res) => {
+          if (res && res.ok && res.cleanIntro !== undefined) renderCleanIntro(res.cleanIntro);
+        });
+      });
+    }
 
     document.querySelectorAll("button[data-act]").forEach((btn) => {
       btn.addEventListener("click", () => {
