@@ -1,0 +1,39 @@
+{
+  "id": "CLOUD-DRIFT",
+  "name": "Cloud Drift",
+  "origin": "Skyline",
+  "category": "art",
+  "accentColor": "#38bdf8",
+  "accentRgb": "56, 189, 248",
+  "secondaryColor": "#e0f2fe",
+  "description": "Tầng mây sáng viền mềm mại trôi qua bầu trời đêm xanh thẳm đầy sao.",
+  "bg": [
+    "#061d34",
+    "#0c466b",
+    "#093150"
+  ],
+  "vignetteRgb": "56, 189, 248",
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.16,
+      "r": 0.44,
+      "color": "rgba(186, 230, 253, 0.23)"
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 48,
+      "maxY": 0.56,
+      "colors": [
+        "#e0f2fe"
+      ]
+    },
+    {
+      "type": "clouds",
+      "count": 9,
+      "color": "rgba(224, 242, 254, 0.16)"
+    }
+  ]
+}

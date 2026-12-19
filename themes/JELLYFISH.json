@@ -1,0 +1,40 @@
+{
+  "id": "JELLYFISH",
+  "name": "Jellyfish",
+  "origin": "Deep Ocean",
+  "category": "art",
+  "accentColor": "#f472b6",
+  "accentRgb": "244, 114, 182",
+  "secondaryColor": "#38bdf8",
+  "description": "Sứa phát quang sinh học trong suốt bồng bềnh dưới tia sáng đại dương sâu.",
+  "bg": [
+    "#030a1a",
+    "#091e3e",
+    "#06132b"
+  ],
+  "vignetteRgb": "244, 114, 182",
+  "blooms": [
+    {
+      "x": 0.5,
+      "y": 0.06,
+      "r": 0.56,
+      "color": "rgba(56, 189, 248, 0.17)"
+    }
+  ],
+  "layers": [
+    {
+      "type": "sunbeams"
+    },
+    {
+      "type": "jellyfish",
+      "count": 5
+    },
+    {
+      "type": "sparks",
+      "count": 32,
+      "rgb": "125, 211, 252",
+      "speedMult": 0.6,
+      "edgeOnly": false
+    }
+  ]
+}

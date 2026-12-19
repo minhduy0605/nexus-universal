@@ -1,0 +1,50 @@
+{
+  "id": "SPIDER-NOIR",
+  "name": "Spider-Noir",
+  "origin": "Earth-90214",
+  "category": "suit",
+  "accentColor": "#d4d4d8",
+  "accentRgb": "212, 212, 216",
+  "secondaryColor": "#71717a",
+  "description": "Mưa đêm 1930s đơn sắc, luồng đèn đường rọi qua rèm cửa, sương mù & hạt film grain.",
+  "bg": [
+    "#070709",
+    "#141418",
+    "#0c0c0f"
+  ],
+  "vignetteRgb": "212, 212, 216",
+  "blooms": [
+    {
+      "x": 0.85,
+      "y": 0.16,
+      "r": 0.42,
+      "color": "rgba(244, 244, 245, 0.14)"
+    },
+    {
+      "x": 0.15,
+      "y": 0.82,
+      "r": 0.36,
+      "color": "rgba(212, 212, 216, 0.08)",
+      "px": -0.6,
+      "py": -0.6
+    }
+  ],
+  "layers": [
+    {
+      "type": "noirLights"
+    },
+    {
+      "type": "rain",
+      "count": 84,
+      "slant": 0.24,
+      "colors": [
+        "rgba(228, 228, 231, 0.32)",
+        "rgba(161, 161, 170, 0.22)"
+      ]
+    },
+    {
+      "type": "grain",
+      "count": 70
+    }
+  ]
+}

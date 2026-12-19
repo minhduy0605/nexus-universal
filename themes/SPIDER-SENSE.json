@@ -1,0 +1,43 @@
+{
+  "id": "SPIDER-SENSE",
+  "name": "Spider-Sense",
+  "origin": "Threat Radar",
+  "category": "skill",
+  "accentColor": "#ff5722",
+  "accentRgb": "255, 87, 34",
+  "secondaryColor": "#facc15",
+  "description": "Sóng cảnh báo Ditko gợn viền đỏ cam kèm tia phản xạ 'ting' khi rê chuột nhanh.",
+  "bg": [
+    "#0c0403",
+    "#1c0904",
+    "#120603"
+  ],
+  "vignetteRgb": "255, 87, 34",
+  "blooms": [
+    {
+      "x": 0.88,
+      "y": 0.14,
+      "r": 0.36,
+      "color": "rgba(255, 87, 34, 0.22)"
+    },
+    {
+      "x": 0.12,
+      "y": 0.86,
+      "r": 0.36,
+      "color": "rgba(250, 204, 21, 0.16)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "sense"
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "255, 87, 34",
+      "speedMult": 1.35
+    }
+  ]
+}

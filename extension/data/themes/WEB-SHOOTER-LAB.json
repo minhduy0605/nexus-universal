@@ -1,0 +1,55 @@
+{
+  "id": "WEB-SHOOTER-LAB",
+  "name": "Web-Shooter Lab",
+  "origin": "Stark Blueprint",
+  "category": "skill",
+  "accentColor": "#94a3b8",
+  "accentRgb": "148, 163, 184",
+  "secondaryColor": "#38bdf8",
+  "description": "Bản vẽ kỹ thuật thước chia mm, buồng áp suất PSI & mô phỏng kết cấu tơ nhện.",
+  "bg": [
+    "#050a14",
+    "#0b162a",
+    "#08101e"
+  ],
+  "vignetteRgb": "148, 163, 184",
+  "vignetteAlpha": 0.08,
+  "blooms": [
+    {
+      "x": 0.85,
+      "y": 0.25,
+      "r": 0.42,
+      "color": "rgba(148, 163, 184, 0.16)"
+    },
+    {
+      "x": 0.15,
+      "y": 0.75,
+      "r": 0.36,
+      "color": "rgba(56, 189, 248, 0.13)",
+      "px": -0.6,
+      "py": -0.6
+    }
+  ],
+  "layers": [
+    {
+      "type": "blueprint",
+      "color": "rgba(148, 163, 184, 0.08)"
+    },
+    {
+      "type": "web",
+      "x": 0.12,
+      "y": 0.84,
+      "radius": 0.34,
+      "spokes": 10,
+      "rings": 4,
+      "rotSpeed": 0.015,
+      "stroke": "rgba(148, 163, 184, 0.18)"
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "rgb": "148, 163, 184",
+      "speedMult": 0.75
+    }
+  ]
+}

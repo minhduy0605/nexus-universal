@@ -1,0 +1,50 @@
+{
+  "id": "ANTI-VENOM",
+  "name": "Anti-Venom",
+  "origin": "Negative Surge",
+  "category": "suit",
+  "accentColor": "#f8fafc",
+  "accentRgb": "248, 250, 252",
+  "secondaryColor": "#7dd3fc",
+  "description": "Xúc tu trắng âm bản gân đen sắc nét và vòng sóng thanh lọc ánh xanh băng.",
+  "bg": [
+    "#060a12",
+    "#0f172a",
+    "#0a101d"
+  ],
+  "vignetteRgb": "125, 211, 252",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.22,
+      "r": 0.42,
+      "color": "rgba(248, 250, 252, 0.21)"
+    },
+    {
+      "x": 0.16,
+      "y": 0.78,
+      "r": 0.38,
+      "color": "rgba(125, 211, 252, 0.19)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "tendrils",
+      "count": 10,
+      "outerColor": "rgba(125, 211, 252, 0.22)",
+      "coreColor": "rgba(248, 250, 252, 0.42)",
+      "veinColor": "rgba(10, 16, 29, 0.78)"
+    },
+    {
+      "type": "shockwaves"
+    },
+    {
+      "type": "sparks",
+      "count": 34,
+      "rgb": "248, 250, 252",
+      "speedMult": 0.9
+    }
+  ]
+}

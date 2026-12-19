@@ -1,0 +1,44 @@
+{
+  "id": "BLACK-GOLD",
+  "name": "Black & Gold",
+  "origin": "No Way Home",
+  "category": "suit",
+  "accentColor": "#eab308",
+  "accentRgb": "234, 179, 8",
+  "secondaryColor": "#fef08a",
+  "description": "Vòng ấn chú Eldritch xoay tròn kết hợp mạch đồng lộ thiên trên nền đen sâu.",
+  "bg": [
+    "#030305",
+    "#0e0a04",
+    "#060504"
+  ],
+  "vignetteRgb": "234, 179, 8",
+  "blooms": [
+    {
+      "x": 0.85,
+      "y": 0.24,
+      "r": 0.4,
+      "color": "rgba(234, 179, 8, 0.19)"
+    },
+    {
+      "x": 0.15,
+      "y": 0.8,
+      "r": 0.36,
+      "color": "rgba(254, 240, 138, 0.13)",
+      "px": -0.6,
+      "py": -0.6
+    }
+  ],
+  "layers": [
+    {
+      "type": "mandala",
+      "color": "rgba(234, 179, 8, 0.32)"
+    },
+    {
+      "type": "sparks",
+      "count": 28,
+      "rgb": "234, 179, 8",
+      "speedMult": 0.85
+    }
+  ]
+}

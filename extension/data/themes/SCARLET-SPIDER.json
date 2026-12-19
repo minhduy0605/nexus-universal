@@ -1,0 +1,49 @@
+{
+  "id": "SCARLET-SPIDER",
+  "name": "Scarlet Spider",
+  "origin": "Ben Reilly",
+  "category": "suit",
+  "accentColor": "#2563eb",
+  "accentRgb": "37, 99, 235",
+  "secondaryColor": "#f43f5e",
+  "description": "Xanh hoàng gia hoodie đường khâu đỏ, băng đạn cổ tay và tia quét chiến thuật chéo.",
+  "bg": [
+    "#04091b",
+    "#0b173a",
+    "#070f28"
+  ],
+  "vignetteRgb": "37, 99, 235",
+  "blooms": [
+    {
+      "x": 0.18,
+      "y": 0.28,
+      "r": 0.45,
+      "color": "rgba(37, 99, 235, 0.28)"
+    },
+    {
+      "x": 0.84,
+      "y": 0.74,
+      "r": 0.4,
+      "color": "rgba(244, 63, 94, 0.18)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "hoodie"
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "59, 130, 246",
+      "speedMult": 1.1
+    },
+    {
+      "type": "sparks",
+      "count": 14,
+      "rgb": "244, 63, 94",
+      "speedMult": 0.9
+    }
+  ]
+}

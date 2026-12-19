@@ -1,0 +1,63 @@
+{
+  "id": "IRON-SPIDER",
+  "name": "Iron Spider",
+  "origin": "Instant Kill MCU",
+  "category": "skill",
+  "accentColor": "#f59e0b",
+  "accentRgb": "245, 158, 11",
+  "secondaryColor": "#dc2626",
+  "description": "Lưới tổ ong nanotech vàng kim, 4 càng giáp Stark ở 4 góc & vòng ngắm đỏ.",
+  "bg": [
+    "#0a0504",
+    "#180709",
+    "#100606"
+  ],
+  "vignetteRgb": "245, 158, 11",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.22,
+      "r": 0.4,
+      "color": "rgba(245, 158, 11, 0.24)"
+    },
+    {
+      "x": 0.16,
+      "y": 0.8,
+      "r": 0.4,
+      "color": "rgba(220, 38, 38, 0.22)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "hex",
+      "rgb": "245, 158, 11",
+      "speed": 1.15,
+      "edgeFrac": 0.28,
+      "alpha": 0.18
+    },
+    {
+      "type": "waldos",
+      "outerColor": "rgba(245, 158, 11, 0.28)",
+      "coreColor": "rgba(254, 240, 138, 0.52)",
+      "jointColor": "rgba(220, 38, 38, 0.72)"
+    },
+    {
+      "type": "reticle",
+      "color": "rgba(220, 38, 38, 0.34)"
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "245, 158, 11",
+      "speedMult": 1.1
+    },
+    {
+      "type": "sparks",
+      "count": 16,
+      "rgb": "220, 38, 38",
+      "speedMult": 1
+    }
+  ]
+}

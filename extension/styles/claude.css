@@ -1,0 +1,47 @@
+/* N.E.X.U.S. // Universal - Claude (claude.ai) */
+html.nexus-on,
+html.nexus-on body {
+  --bg-000: transparent !important;
+  --bg-100: transparent !important;
+  --bg-200: rgba(var(--nx-base-rgb), 0.38) !important;
+  --bg-300: rgba(var(--nx-base-rgb), 0.56) !important;
+  --bg-400: rgba(var(--nx-base-rgb), 0.68) !important;
+  --bg-500: rgba(var(--nx-base-rgb), 0.78) !important;
+}
+
+html.nexus-on body,
+html.nexus-on main,
+html.nexus-on nav,
+html.nexus-on aside,
+html.nexus-on [class*="bg-bg-100"],
+html.nexus-on [class*="bg-bg-200"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Claude prompt composer */
+html.nexus-on fieldset,
+html.nexus-on [data-testid="chat-input-grid-container"],
+html.nexus-on div:has(> div > [contenteditable="true"].ProseMirror) {
+  background: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  border-color: rgba(var(--nx-accent-rgb), var(--nx-border-a)) !important;
+}
+
+/* Claude Artifacts & Code Blocks */
+html.nexus-on [data-testid*="artifact" i],
+html.nexus-on .artifact-container,
+html.nexus-on pre {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.76)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.34) !important;
+  border-radius: 16px !important;
+}
+
+/* Popups & menus */
+html.nexus-on [role="menu"],
+html.nexus-on [role="dialog"] {
+  background: rgba(var(--nx-base-rgb), 0.88) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.40) !important;
+}

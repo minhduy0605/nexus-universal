@@ -1,0 +1,44 @@
+/* N.E.X.U.S. // Universal - DeepSeek (chat.deepseek.com) */
+html.nexus-on,
+html.nexus-on body {
+  --dsr-bg: transparent !important;
+  --dsr-side-bg: transparent !important;
+  --dsr-main: transparent !important;
+  --dsr-input-bg: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  --dsr-button-main-bg: rgba(var(--nx-accent-rgb), 0.22) !important;
+}
+
+html.nexus-on body,
+html.nexus-on #root,
+html.nexus-on #root > div,
+html.nexus-on main,
+html.nexus-on aside,
+html.nexus-on nav {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* DeepSeek prompt input */
+html.nexus-on div:has(> textarea#chat-input),
+html.nexus-on div:has(> div > textarea#chat-input) {
+  background: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), var(--nx-border-a)) !important;
+}
+
+/* DeepThink reasoning container & Code blocks */
+html.nexus-on .ds-think-content,
+html.nexus-on [class*="think" i][class*="content" i],
+html.nexus-on pre {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.76)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.30) !important;
+  border-radius: 14px !important;
+}
+
+html.nexus-on [role="menu"],
+html.nexus-on [role="dialog"] {
+  background: rgba(var(--nx-base-rgb), 0.88) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.40) !important;
+}

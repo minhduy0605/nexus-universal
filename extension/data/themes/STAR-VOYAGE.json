@@ -1,0 +1,55 @@
+{
+  "id": "STAR-VOYAGE",
+  "name": "Star Voyage",
+  "origin": "Gemini Cosmos",
+  "category": "art",
+  "accentColor": "#c084fc",
+  "accentRgb": "192, 132, 252",
+  "secondaryColor": "#38bdf8",
+  "description": "Tinh vân nhiều tầng tím–xanh–hồng, hàng trăm vì sao lấp lánh và vệt sao băng.",
+  "bg": [
+    "#050314",
+    "#170b36",
+    "#0d0626"
+  ],
+  "vignetteRgb": "192, 132, 252",
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.26,
+      "r": 0.46,
+      "color": "rgba(192, 132, 252, 0.24)"
+    },
+    {
+      "x": 0.2,
+      "y": 0.76,
+      "r": 0.44,
+      "color": "rgba(56, 189, 248, 0.20)",
+      "px": -0.8,
+      "py": -0.8
+    },
+    {
+      "x": 0.52,
+      "y": 0.88,
+      "r": 0.38,
+      "color": "rgba(244, 114, 182, 0.14)",
+      "px": 0.4,
+      "py": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 120,
+      "colors": [
+        "#e9d5ff",
+        "#bae6fd",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "shoots",
+      "count": 3
+    }
+  ]
+}

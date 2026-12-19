@@ -1,0 +1,46 @@
+{
+  "id": "CYBER-TOKYO",
+  "name": "Cyber Tokyo",
+  "origin": "Neon Rain",
+  "category": "art",
+  "accentColor": "#ec4899",
+  "accentRgb": "236, 72, 153",
+  "secondaryColor": "#06b6d4",
+  "description": "Mưa neon hồng–cyan 2 tầng chiều sâu, đường chân trời mờ ảo & ánh đèn bokeh.",
+  "bg": [
+    "#060412",
+    "#15092b",
+    "#0b061d"
+  ],
+  "vignetteRgb": "236, 72, 153",
+  "blooms": [
+    {
+      "x": 0.18,
+      "y": 0.76,
+      "r": 0.42,
+      "color": "rgba(236, 72, 153, 0.23)"
+    },
+    {
+      "x": 0.84,
+      "y": 0.24,
+      "r": 0.44,
+      "color": "rgba(6, 182, 212, 0.21)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "skyline"
+    },
+    {
+      "type": "rain",
+      "count": 88,
+      "slant": 0.15,
+      "colors": [
+        "rgba(236, 72, 153, 0.44)",
+        "rgba(6, 182, 212, 0.42)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "RECON-SCAN",
+  "name": "Recon Scan",
+  "origin": "Tactical Optics",
+  "category": "skill",
+  "accentColor": "#22c55e",
+  "accentRgb": "34, 197, 94",
+  "secondaryColor": "#86efac",
+  "description": "Radar trinh sát quét 360°, chấm mục tiêu nhấp nháy & dải telemetry hai mép.",
+  "bg": [
+    "#020c06",
+    "#051b0e",
+    "#031209"
+  ],
+  "vignetteRgb": "34, 197, 94",
+  "blooms": [
+    {
+      "x": 0.85,
+      "y": 0.28,
+      "r": 0.38,
+      "color": "rgba(34, 197, 94, 0.18)"
+    }
+  ],
+  "layers": [
+    {
+      "type": "radar",
+      "x": 0.84,
+      "y": 0.32,
+      "rFrac": 0.18,
+      "rgb": "34, 197, 94",
+      "beamColor": "rgba(134, 239, 172, 0.74)"
+    },
+    {
+      "type": "sparks",
+      "count": 24,
+      "rgb": "34, 197, 94",
+      "speedMult": 0.9
+    }
+  ]
+}

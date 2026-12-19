@@ -1,0 +1,85 @@
+{
+  "id": "SPIDER-GWEN",
+  "name": "Spider-Gwen",
+  "origin": "Earth-65",
+  "category": "suit",
+  "accentColor": "#ff2e93",
+  "accentRgb": "255, 46, 147",
+  "secondaryColor": "#22d3ee",
+  "description": "Màu nước hồng–cyan–trắng, chấm halftone truyện tranh và dải lụa mũ trùm Spider-Verse.",
+  "bg": [
+    "#080416",
+    "#140728",
+    "#0d061e"
+  ],
+  "vignetteRgb": "255, 46, 147",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.18,
+      "r": 0.42,
+      "color": "rgba(255, 46, 147, 0.22)"
+    },
+    {
+      "x": 0.14,
+      "y": 0.82,
+      "r": 0.4,
+      "color": "rgba(34, 211, 238, 0.18)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "gwenDecor"
+    },
+    {
+      "type": "halftone",
+      "x": 0.93,
+      "y": 0.11,
+      "rgb": "255, 46, 147",
+      "rFrac": 0.25
+    },
+    {
+      "type": "halftone",
+      "x": 0.07,
+      "y": 0.89,
+      "rgb": "34, 211, 238",
+      "rFrac": 0.23,
+      "phase": 1.5
+    },
+    {
+      "type": "web",
+      "x": 0.9,
+      "y": 0.12,
+      "radius": 0.64,
+      "spokes": 12,
+      "rings": 6,
+      "rotSpeed": 0.028,
+      "pulseSpeed": 0.14,
+      "stroke": "rgba(255, 255, 255, 0.19)",
+      "pulseColor": "rgba(255, 46, 147, 0.56)"
+    },
+    {
+      "type": "web",
+      "x": 0.08,
+      "y": 0.88,
+      "radius": 0.46,
+      "spokes": 10,
+      "rings": 5,
+      "rotSpeed": -0.024,
+      "stroke": "rgba(255, 46, 147, 0.16)"
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "rgb": "255, 46, 147"
+    },
+    {
+      "type": "sparks",
+      "count": 18,
+      "rgb": "34, 211, 238",
+      "speedMult": 1.1
+    }
+  ]
+}

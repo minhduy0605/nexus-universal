@@ -1,0 +1,54 @@
+{
+  "id": "PROWLER-NEON",
+  "name": "Prowler Neon",
+  "origin": "Earth-42",
+  "category": "suit",
+  "accentColor": "#a855f7",
+  "accentRgb": "168, 85, 247",
+  "secondaryColor": "#ec4899",
+  "description": "Dải sóng synthwave tím–hồng, vết cào năng lượng 3 vạch & glitch quang sai.",
+  "bg": [
+    "#090415",
+    "#19072d",
+    "#110522"
+  ],
+  "vignetteRgb": "168, 85, 247",
+  "blooms": [
+    {
+      "x": 0.82,
+      "y": 0.24,
+      "r": 0.44,
+      "color": "rgba(168, 85, 247, 0.25)"
+    },
+    {
+      "x": 0.18,
+      "y": 0.78,
+      "r": 0.42,
+      "color": "rgba(236, 72, 153, 0.20)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "synthwave"
+    },
+    {
+      "type": "claws",
+      "rgb1": "236, 72, 153",
+      "rgb2": "168, 85, 247"
+    },
+    {
+      "type": "sparks",
+      "count": 22,
+      "rgb": "168, 85, 247",
+      "speedMult": 1.3
+    },
+    {
+      "type": "sparks",
+      "count": 16,
+      "rgb": "236, 72, 153",
+      "speedMult": 1.2
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+/* N.E.X.U.S. // Universal - Shared Base Styles (document_start, zero blur bloat) */
+:root {
+  --nx-accent: #00e5ff;
+  --nx-accent-rgb: 0, 229, 255;
+  --nx-secondary: #ff2a45;
+  --nx-base-rgb: 8, 12, 20;
+  --nx-glass-a: 0.42;
+  --nx-glass-a2: 0.56;
+  --nx-canvas-a: 0.76;
+  --nx-border-a: 0.44;
+  --nx-blur: 4px;
+  --nx-dim: 0.40;
+}
+
+/* Fixed live background mount behind the AI app */
+#nexus-bg-root {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  contain: strict !important;
+}
+
+#nexus-bg-canvas,
+#nexus-bg-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+#nexus-bg-dim {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(2, 4, 10, var(--nx-dim, 0.40)) !important;
+  pointer-events: none !important;
+}
+
+/* Subtle OLED Sidebar Energy Seam (pure GPU CSS animation) */
+#nexus-energy-seam {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 1.5px !important;
+  z-index: 30 !important;
+  pointer-events: none !important;
+  opacity: 0;
+  transition: opacity 0.22s ease !important;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--nx-accent-rgb), 0.16) 15%,
+    rgba(var(--nx-accent-rgb), 0.55) 50%,
+    rgba(var(--nx-accent-rgb), 0.16) 85%,
+    transparent 100%
+  ) !important;
+  box-shadow: 0 0 10px rgba(var(--nx-accent-rgb), 0.35) !important;
+}
+
+#nexus-energy-seam.visible {
+  opacity: 1 !important;
+}
+
+/* Ensure AI app sits cleanly above the background layer */
+html.nexus-on body {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Never draw borders on individual code editor lines */
+html.nexus-on .cm-line,
+html.nexus-on .CodeMirror-line,
+html.nexus-on .monaco-editor .view-line {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}

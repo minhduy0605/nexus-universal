@@ -1,0 +1,44 @@
+{
+  "id": "FIREFLIES",
+  "name": "Fireflies",
+  "origin": "Night Forest",
+  "category": "art",
+  "accentColor": "#a3e635",
+  "accentRgb": "163, 230, 53",
+  "secondaryColor": "#fde047",
+  "description": "Rừng đêm tĩnh lặng nhiều lớp bóng cây và bầy đom đóm tỏa hào quang vàng ấm.",
+  "bg": [
+    "#040c07",
+    "#0b2011",
+    "#07150b"
+  ],
+  "vignetteRgb": "163, 230, 53",
+  "blooms": [
+    {
+      "x": 0.74,
+      "y": 0.8,
+      "r": 0.48,
+      "color": "rgba(163, 230, 53, 0.14)"
+    },
+    {
+      "x": 0.22,
+      "y": 0.72,
+      "r": 0.36,
+      "color": "rgba(253, 224, 71, 0.09)",
+      "px": -0.6,
+      "py": -0.6
+    }
+  ],
+  "layers": [
+    {
+      "type": "forestTrunks"
+    },
+    {
+      "type": "fireflies",
+      "count": 44,
+      "minR": 1.5,
+      "maxR": 2.4,
+      "rgb": "190, 242, 100"
+    }
+  ]
+}

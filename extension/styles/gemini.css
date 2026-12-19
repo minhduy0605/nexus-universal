@@ -1,0 +1,182 @@
+/* N.E.X.U.S. // Universal - Gemini (gemini.google.com)
+ * Pure CSS Design Token overrides + Frosted separation for Canvas & Right Side Panels
+ */
+html.nexus-on,
+html.nexus-on body,
+html.nexus-on body.dark-theme,
+html.nexus-on chat-app,
+html.nexus-on chat-window,
+html.nexus-on bard-sidenav,
+html.nexus-on side-navigation-v2,
+html.nexus-on side-navigation-content,
+html.nexus-on mat-sidenav,
+html.nexus-on mat-sidenav-container,
+html.nexus-on mat-sidenav-content,
+html.nexus-on input-area-v2,
+html.nexus-on input-container,
+html.nexus-on user-query,
+html.nexus-on .cdk-overlay-container {
+  --bard-color-sidenav-background: transparent !important;
+  --bard-color-sidenav-background-desktop: transparent !important;
+  --bard-color-nav-rail-background: transparent !important;
+  --bard-color-main-bg: transparent !important;
+  --bard-color-top-bar-background: transparent !important;
+  --bard-color-footer-background: transparent !important;
+  --bard-color-input-area-background: transparent !important;
+  --bard-color-code-block-background: transparent !important;
+  --bard-color-surface-container: transparent !important;
+  --bard-color-surface-container-high: transparent !important;
+  --bard-color-surface-container-highest: transparent !important;
+  --gem-sys-color--surface: transparent !important;
+  --gem-sys-color--surface-dim: transparent !important;
+  --gem-sys-color--surface-variant: transparent !important;
+  --gem-sys-color--surface-container-lowest: transparent !important;
+  --gem-sys-color--surface-container-low: transparent !important;
+  --gem-sys-color--surface-container: transparent !important;
+  --gem-sys-color--surface-container-high: transparent !important;
+  --gem-sys-color--surface-container-highest: transparent !important;
+  --gm3-sys-color-surface: transparent !important;
+  --gm3-sys-color-surface-dim: transparent !important;
+  --gm3-sys-color-surface-variant: transparent !important;
+  --gm3-sys-color-surface-container-lowest: transparent !important;
+  --gm3-sys-color-surface-container-low: transparent !important;
+  --gm3-sys-color-surface-container: transparent !important;
+  --gm3-sys-color-surface-container-high: transparent !important;
+  --gm3-sys-color-surface-container-highest: transparent !important;
+  --mat-sidenav-container-background-color: transparent !important;
+  --mat-sidenav-content-background-color: transparent !important;
+  --mat-drawer-container-background-color: transparent !important;
+  --mat-sys-surface-container: transparent !important;
+  --mat-sys-surface-container-low: transparent !important;
+  --mat-sys-surface-container-high: transparent !important;
+  --mat-sys-surface-container-highest: transparent !important;
+}
+
+/* Keep main layout wrappers transparent so live theme shows cleanly */
+html.nexus-on chat-app,
+html.nexus-on mat-sidenav-container,
+html.nexus-on mat-sidenav-content,
+html.nexus-on bard-sidenav,
+html.nexus-on mat-sidenav,
+html.nexus-on side-navigation-v2,
+html.nexus-on side-navigation-content,
+html.nexus-on chat-window,
+html.nexus-on .chat-history,
+html.nexus-on .conversation-container,
+html.nexus-on .bottom-container,
+html.nexus-on input-container,
+html.nexus-on input-container::before,
+html.nexus-on input-container::after,
+html.nexus-on .input-gradient,
+html.nexus-on .input-gradient::before,
+html.nexus-on .input-gradient::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Single unified glass prompt dock */
+html.nexus-on input-area-v2 .text-input-field,
+html.nexus-on input-area-v2 .input-area-container:not(:has(.text-input-field)) {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a)) 0%,
+    rgba(var(--nx-accent-rgb), 0.08) 55%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2)) 100%
+  ) !important;
+  backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), var(--nx-border-a)) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* User message bubble - clean fake glass (0 blur cost) */
+html.nexus-on user-query .query-content,
+html.nexus-on user-query .user-query-bubble-with-background {
+  background: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.36) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Frosted Glass + Crisp Divider for ALL Gemini Right Panels (Canvas, Remote Computer, Artifacts) */
+html.nexus-on code-immersive-panel,
+html.nexus-on immersive-panel,
+html.nexus-on document-immersive-panel,
+html.nexus-on extended-response-panel,
+html.nexus-on artifact-panel,
+html.nexus-on computer-use-panel,
+html.nexus-on side-panel,
+html.nexus-on [role="complementary"],
+html.nexus-on .immersive-panel,
+html.nexus-on .extended-response-container,
+html.nexus-on .code-editor-container {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.72)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--nx-blur, 4px)) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.34) !important;
+  border-left: 1.5px solid rgba(var(--nx-accent-rgb), 0.48) !important;
+  border-radius: 18px !important;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42), inset 1px 0 0 rgba(var(--nx-accent-rgb), 0.16) !important;
+  overflow: hidden !important;
+}
+
+/* Clear opaque inner wrappers & sticky fade masks inside Gemini Canvas / Side Panels */
+html.nexus-on code-immersive-panel > div,
+html.nexus-on immersive-panel > div,
+html.nexus-on document-immersive-panel > div,
+html.nexus-on extended-response-panel > div,
+html.nexus-on immersive-editor,
+html.nexus-on rich-text-editor,
+html.nexus-on .immersive-panel .ProseMirror,
+html.nexus-on .immersive-panel .cm-editor,
+html.nexus-on .immersive-panel .cm-scroller,
+html.nexus-on .immersive-panel .cm-gutters,
+html.nexus-on .immersive-panel .cm-content,
+html.nexus-on code-immersive-panel .cm-editor,
+html.nexus-on code-immersive-panel .cm-scroller,
+html.nexus-on code-immersive-panel .cm-gutters,
+html.nexus-on code-immersive-panel .cm-content,
+html.nexus-on [class*="immersive" i] header,
+html.nexus-on [class*="immersive" i] [class*="toolbar" i],
+html.nexus-on [class*="immersive" i] [class*="header" i],
+html.nexus-on [class*="immersive" i] [class*="gradient" i],
+html.nexus-on [class*="immersive" i] [class*="scrim" i] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Inline code blocks in chat */
+html.nexus-on code-block,
+html.nexus-on .code-block {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.72)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.32) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+html.nexus-on code-block pre,
+html.nexus-on code-block code,
+html.nexus-on .code-block pre,
+html.nexus-on .code-block code {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Floating menus & dialogs */
+html.nexus-on .cdk-overlay-container .mat-mdc-menu-panel,
+html.nexus-on .cdk-overlay-container .mat-mdc-dialog-surface,
+html.nexus-on .cdk-overlay-container [role="menu"],
+html.nexus-on .cdk-overlay-container [role="dialog"] {
+  background: rgba(var(--nx-base-rgb), 0.86) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
+  -webkit-backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.42) !important;
+  border-radius: 16px !important;
+}

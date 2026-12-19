@@ -1,0 +1,46 @@
+/* N.E.X.U.S. // Universal - ChatGPT (chatgpt.com) */
+html.nexus-on,
+html.nexus-on body {
+  --main-surface-primary: transparent !important;
+  --main-surface-secondary: rgba(var(--nx-base-rgb), 0.44) !important;
+  --main-surface-tertiary: rgba(var(--nx-base-rgb), 0.56) !important;
+  --sidebar-surface-primary: transparent !important;
+  --sidebar-surface-secondary: rgba(var(--nx-base-rgb), 0.36) !important;
+  --sidebar-surface-tertiary: rgba(var(--nx-base-rgb), 0.48) !important;
+  --composer-surface: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  --message-surface: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+}
+
+html.nexus-on body,
+html.nexus-on main,
+html.nexus-on nav,
+html.nexus-on #stage-slideover-sidebar,
+html.nexus-on [class*="bg-token-main-surface-primary"],
+html.nexus-on [class*="bg-token-sidebar-surface-primary"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ChatGPT Composer */
+html.nexus-on form[data-type="unified-composer"] > div,
+html.nexus-on #composer-background {
+  background: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
+  backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), var(--nx-border-a)) !important;
+}
+
+/* ChatGPT Canvas & Code Blocks */
+html.nexus-on [data-testid*="canvas" i],
+html.nexus-on pre {
+  background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.76)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.34) !important;
+  border-radius: 16px !important;
+}
+
+html.nexus-on [role="menu"],
+html.nexus-on [role="dialog"] {
+  background: rgba(var(--nx-base-rgb), 0.88) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.40) !important;
+}

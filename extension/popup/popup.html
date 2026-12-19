@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N.E.X.U.S. // Universal</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="nx-head">
+    <div class="nx-brand">
+      <img src="../icons/icon48.png" alt="N.E.X.U.S." class="nx-logo">
+      <div>
+        <div class="nx-title">N.E.X.U.S.</div>
+        <div class="nx-sub">Universal AI Styling · v1.0</div>
+      </div>
+    </div>
+    <label class="nx-switch" title="Bật / Tắt N.E.X.U.S.">
+      <input type="checkbox" id="toggleEnabled">
+      <span class="nx-slider"></span>
+    </label>
+  </header>
+
+  <section class="nx-sec">
+    <div class="nx-sec-label">Chế độ giao diện</div>
+    <div class="nx-modes" id="modeGroup">
+      <button type="button" class="nx-mode-btn" data-mode="clean">Clean</button>
+      <button type="button" class="nx-mode-btn" data-mode="ev">E.V.</button>
+      <button type="button" class="nx-mode-btn" data-mode="jarvis">J.A.R.V.I.S.</button>
+    </div>
+    <div class="nx-row-actions">
+      <button type="button" id="btnReplayWelcome" class="nx-mini-btn">Chạy thử chào mừng / quét</button>
+      <button type="button" id="btnStopBg" class="nx-mini-btn ghost">Tắt nền</button>
+    </div>
+  </section>
+
+  <section class="nx-sec">
+    <div class="nx-sec-head">
+      <span class="nx-sec-label">Kho nền (<span id="themeCount">25</span>)</span>
+      <input type="search" id="themeSearch" class="nx-search" placeholder="Tìm nền...">
+    </div>
+    <div class="nx-cats" id="catGroup">
+      <button type="button" class="nx-cat active" data-cat="all">Tất cả</button>
+      <button type="button" class="nx-cat" data-cat="suit">Suit</button>
+      <button type="button" class="nx-cat" data-cat="skill">Skill</button>
+      <button type="button" class="nx-cat" data-cat="art">Nghệ thuật</button>
+    </div>
+    <div class="nx-theme-list" id="themeList"></div>
+  </section>
+
+  <section class="nx-sec">
+    <div class="nx-sec-label">Tinh chỉnh hiệu năng & kính</div>
+    <div class="nx-sliders">
+      <label class="nx-range-row">
+        <span>Kính khung chat</span>
+        <input type="range" id="rngGlass" min="10" max="90" step="2">
+        <strong id="valGlass">42%</strong>
+      </label>
+      <label class="nx-range-row">
+        <span>Nền Canvas / Code</span>
+        <input type="range" id="rngCanvas" min="35" max="95" step="2">
+        <strong id="valCanvas">76%</strong>
+      </label>
+      <label class="nx-range-row">
+        <span>Độ tối OLED</span>
+        <input type="range" id="rngDim" min="0" max="85" step="5">
+        <strong id="valDim">40%</strong>
+      </label>
+      <label class="nx-range-row">
+        <span>Độ mờ Blur (GPU)</span>
+        <input type="range" id="rngBlur" min="0" max="16" step="1">
+        <strong id="valBlur">4px</strong>
+      </label>
+      <label class="nx-range-row">
+        <span>Tốc độ nền</span>
+        <input type="range" id="rngSpeed" min="0.2" max="2.2" step="0.1">
+        <strong id="valSpeed">1.0x</strong>
+      </label>
+    </div>
+
+    <div class="nx-toggles">
+      <label class="nx-chk"><input type="checkbox" id="chkWelcome"><span>Chào mừng / Quét khi mở tab</span></label>
+      <label class="nx-chk"><input type="checkbox" id="chkSeam"><span>Đường năng lượng sidebar</span></label>
+      <label class="nx-chk"><input type="checkbox" id="chkCorner"><span>Hiện nút nhỏ góc dưới</span></label>
+    </div>
+
+    <div class="nx-inputs">
+      <input type="text" id="inpOperator" class="nx-input" placeholder="Tên của bạn (VD: OPERATOR)">
+      <input type="text" id="inpAssistant" class="nx-input" placeholder="Tên trợ lý J.A.R.V.I.S.">
+    </div>
+  </section>
+
+  <footer class="nx-foot">
+    <button type="button" id="btnSyncHub" class="nx-foot-btn">Đồng bộ GitHub</button>
+    <button type="button" id="btnOpenHub" class="nx-foot-btn primary">Mở Web Hub</button>
+  </footer>
+  <div id="statusBar" class="nx-status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

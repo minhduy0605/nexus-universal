@@ -1,0 +1,49 @@
+{
+  "id": "VENOM-ELECTRIC",
+  "name": "Venom Electric",
+  "origin": "Miles Morales",
+  "category": "skill",
+  "accentColor": "#fb923c",
+  "accentRgb": "251, 146, 60",
+  "secondaryColor": "#fde047",
+  "description": "Tia điện sinh học cam–vàng phân nhánh phóng dọc viền và hạt tĩnh điện rực rỡ.",
+  "bg": [
+    "#080504",
+    "#170b05",
+    "#0e0704"
+  ],
+  "vignetteRgb": "251, 146, 60",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.28,
+      "r": 0.42,
+      "color": "rgba(251, 146, 60, 0.24)"
+    },
+    {
+      "x": 0.16,
+      "y": 0.76,
+      "r": 0.38,
+      "color": "rgba(253, 224, 71, 0.18)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "coronaArcs"
+    },
+    {
+      "type": "lightning",
+      "chance": 0.35,
+      "outerColor": "rgba(251, 146, 60, 0.52)",
+      "coreColor": "rgba(253, 224, 71, 0.92)"
+    },
+    {
+      "type": "sparks",
+      "count": 36,
+      "rgb": "253, 224, 71",
+      "speedMult": 1.45
+    }
+  ]
+}

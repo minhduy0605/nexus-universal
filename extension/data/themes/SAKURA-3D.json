@@ -1,0 +1,45 @@
+{
+  "id": "SAKURA-3D",
+  "name": "Sakura Dusk",
+  "origin": "Spring Dusk",
+  "category": "art",
+  "accentColor": "#fb7185",
+  "accentRgb": "251, 113, 133",
+  "secondaryColor": "#fda4af",
+  "description": "Hoàng hôn tím hồng lãng mạn với cành đào ven góc và cánh hoa xoay 3D mượt mà.",
+  "bg": [
+    "#18071d",
+    "#3c1334",
+    "#270d28"
+  ],
+  "vignetteRgb": "251, 113, 133",
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.24,
+      "r": 0.44,
+      "color": "rgba(251, 113, 133, 0.24)"
+    },
+    {
+      "x": 0.18,
+      "y": 0.78,
+      "r": 0.4,
+      "color": "rgba(192, 132, 252, 0.16)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "sakuraBranch"
+    },
+    {
+      "type": "petals",
+      "count": 44,
+      "colors": [
+        "rgba(251, 113, 133, 0.76)",
+        "rgba(253, 164, 175, 0.62)"
+      ]
+    }
+  ]
+}

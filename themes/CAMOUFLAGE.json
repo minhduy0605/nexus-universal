@@ -1,0 +1,49 @@
+{
+  "id": "CAMOUFLAGE",
+  "name": "Camouflage",
+  "origin": "Optical Cloak",
+  "category": "skill",
+  "accentColor": "#2dd4bf",
+  "accentRgb": "45, 212, 191",
+  "secondaryColor": "#0ea5e9",
+  "description": "Lưới lục giác tàng hình và dải sóng khúc xạ ánh ngọc lục bảo–teal quang học.",
+  "bg": [
+    "#030c0e",
+    "#071f24",
+    "#051419"
+  ],
+  "vignetteRgb": "45, 212, 191",
+  "blooms": [
+    {
+      "x": 0.82,
+      "y": 0.26,
+      "r": 0.44,
+      "color": "rgba(45, 212, 191, 0.20)"
+    },
+    {
+      "x": 0.18,
+      "y": 0.74,
+      "r": 0.42,
+      "color": "rgba(14, 165, 233, 0.17)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "hex",
+      "rgb": "45, 212, 191",
+      "speed": 1.45,
+      "edgeFrac": 0.32,
+      "alpha": 0.17
+    },
+    {
+      "type": "cloakBands"
+    },
+    {
+      "type": "sparks",
+      "count": 28,
+      "rgb": "45, 212, 191"
+    }
+  ]
+}

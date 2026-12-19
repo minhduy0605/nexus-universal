@@ -1,0 +1,48 @@
+{
+  "id": "SYMBIOTE",
+  "name": "Symbiote Surge",
+  "origin": "Spider-Man 2",
+  "category": "suit",
+  "accentColor": "#a1a1aa",
+  "accentRgb": "161, 161, 170",
+  "secondaryColor": "#18181b",
+  "description": "Nền đen tuyền bóng lỏng có xúc tu Venom uốn lượn ôm viền phản quang sắc.",
+  "bg": [
+    "#010102",
+    "#08080b",
+    "#040406"
+  ],
+  "vignetteRgb": "161, 161, 170",
+  "vignetteAlpha": 0.1,
+  "blooms": [
+    {
+      "x": 0.12,
+      "y": 0.5,
+      "r": 0.36,
+      "color": "rgba(113, 113, 122, 0.16)"
+    },
+    {
+      "x": 0.88,
+      "y": 0.5,
+      "r": 0.36,
+      "color": "rgba(113, 113, 122, 0.16)",
+      "px": -0.5,
+      "py": -0.5
+    }
+  ],
+  "layers": [
+    {
+      "type": "tendrils",
+      "count": 14,
+      "outerColor": "rgba(82, 82, 91, 0.28)",
+      "coreColor": "#030305",
+      "veinColor": "rgba(228, 228, 231, 0.38)"
+    },
+    {
+      "type": "sparks",
+      "count": 26,
+      "rgb": "161, 161, 170",
+      "speedMult": 0.75
+    }
+  ]
+}

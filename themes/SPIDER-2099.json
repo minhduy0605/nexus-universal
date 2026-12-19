@@ -1,0 +1,57 @@
+{
+  "id": "SPIDER-2099",
+  "name": "Spider-Man 2099",
+  "origin": "Nueva York",
+  "category": "suit",
+  "accentColor": "#ff1e42",
+  "accentRgb": "255, 30, 66",
+  "secondaryColor": "#3b82f6",
+  "description": "Áo choàng tơ laser đỏ–xanh cobalt, gai cẳng tay và vòng cổng đa vũ trụ Nueva York.",
+  "bg": [
+    "#030616",
+    "#0a0824",
+    "#05071c"
+  ],
+  "vignetteRgb": "255, 30, 66",
+  "blooms": [
+    {
+      "x": 0.84,
+      "y": 0.26,
+      "r": 0.45,
+      "color": "rgba(255, 30, 66, 0.23)"
+    },
+    {
+      "x": 0.16,
+      "y": 0.74,
+      "r": 0.42,
+      "color": "rgba(37, 99, 235, 0.23)",
+      "px": -0.8,
+      "py": -0.8
+    }
+  ],
+  "layers": [
+    {
+      "type": "cape2099"
+    },
+    {
+      "type": "portal",
+      "x": 0.87,
+      "y": 0.48,
+      "rFrac": 0.075,
+      "c1": "rgba(255, 30, 66, 0.44)",
+      "c2": "rgba(59, 130, 246, 0.38)"
+    },
+    {
+      "type": "sparks",
+      "count": 24,
+      "rgb": "255, 30, 66",
+      "speedMult": 1.5
+    },
+    {
+      "type": "sparks",
+      "count": 18,
+      "rgb": "59, 130, 246",
+      "speedMult": 1.3
+    }
+  ]
+}

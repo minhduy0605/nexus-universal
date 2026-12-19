@@ -1,0 +1,38 @@
+{
+  "id": "MOONLIT",
+  "name": "Moonlit",
+  "origin": "Lunar Drift",
+  "category": "art",
+  "accentColor": "#fcd34d",
+  "accentRgb": "252, 211, 77",
+  "secondaryColor": "#60a5fa",
+  "description": "Trăng khuyết vàng ấm, mây đêm trôi chậm & hàng sao bạc rải nhẹ chân trời.",
+  "bg": [
+    "#040919",
+    "#101f3e",
+    "#09132b"
+  ],
+  "vignetteRgb": "252, 211, 77",
+  "blooms": [],
+  "layers": [
+    {
+      "type": "moon",
+      "x": 0.84,
+      "y": 0.2
+    },
+    {
+      "type": "stars",
+      "count": 95,
+      "maxY": 0.82,
+      "colors": [
+        "#fef3c7",
+        "#fde68a"
+      ]
+    },
+    {
+      "type": "clouds",
+      "count": 6,
+      "color": "rgba(148, 163, 184, 0.09)"
+    }
+  ]
+}
