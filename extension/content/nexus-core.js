@@ -21,10 +21,10 @@
     mode: "clean",
     themeId: "FIREFLIES",
     bgKind: "theme",
-    glassOpacity: 42,
-    canvasOpacity: 76,
-    oledDim: 40,
-    blurPx: 4,
+    glassOpacity: 16,
+    canvasOpacity: 72,
+    oledDim: 14,
+    blurPx: 6,
     speed: 1.0,
     showWelcome: true,
     showSeam: true,
@@ -76,7 +76,7 @@
 
   function detectSite() {
     const h = location.hostname.toLowerCase();
-    if (h.includes("gemini.google.com")) return { id: "gemini", name: "GEMINI-NODE", sidebarSel: "bard-sidenav, mat-sidenav" };
+    if (h.includes("gemini.google.com")) return { id: "gemini", name: "GEMINI-NODE", sidebarSel: "bard-sidenav, side-navigation-v2, mat-sidenav, .mat-drawer" };
     if (h.includes("claude.ai")) return { id: "claude", name: "CLAUDE-NODE", sidebarSel: "nav, aside" };
     if (h.includes("chatgpt.com") || h.includes("chat.openai.com")) return { id: "chatgpt", name: "GPT-NODE", sidebarSel: "#stage-slideover-sidebar, nav" };
     if (h.includes("deepseek.com")) return { id: "deepseek", name: "DEEPSEEK-NODE", sidebarSel: "aside, nav" };
@@ -314,9 +314,12 @@
     const ctx = bgCanvasEl.getContext("2d", { alpha: false });
     canvasHandle = window.NexusThemeEngine.mount(bgCanvasEl, ctx, spec, {
       speed: config.speed,
-      dim: config.oledDim
+      dim: 0
     });
     updateSeamPosition();
+    setTimeout(updateSeamPosition, 600);
+    setTimeout(updateSeamPosition, 1600);
+    setTimeout(updateSeamPosition, 3200);
   }
 
   // Lightweight sidebar seam update (no continuous MutationObserver!)
@@ -665,6 +668,13 @@
   async function boot() {
     const stored = await chrome.storage.local.get(STORAGE_KEYS.config);
     config = Object.assign({}, DEFAULT_CONFIG, stored[STORAGE_KEYS.config] || {});
+    if (!config.v101Migrated && config.glassOpacity === 42 && config.oledDim === 40) {
+      config.glassOpacity = 16;
+      config.oledDim = 14;
+      config.blurPx = 6;
+      config.v101Migrated = true;
+      chrome.storage.local.set({ [STORAGE_KEYS.config]: config }).catch(() => {});
+    }
     syncCssVars();
 
     const onReady = async () => {

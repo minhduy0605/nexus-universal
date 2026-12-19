@@ -1,5 +1,6 @@
 /* N.E.X.U.S. // Universal - Gemini (gemini.google.com)
- * Pure CSS Design Token overrides + Frosted separation for Canvas & Right Side Panels
+ * Full Liquid Glass parity (transparent sidebar, glowing prompt dock, user bubbles, active chat pill)
+ * + Frosted Glass & crisp left divider for Canvas & Remote Computer side panels.
  */
 html.nexus-on,
 html.nexus-on body,
@@ -7,6 +8,7 @@ html.nexus-on body.dark-theme,
 html.nexus-on chat-app,
 html.nexus-on chat-window,
 html.nexus-on bard-sidenav,
+html.nexus-on bard-sidenav-container,
 html.nexus-on side-navigation-v2,
 html.nexus-on side-navigation-content,
 html.nexus-on mat-sidenav,
@@ -50,19 +52,42 @@ html.nexus-on .cdk-overlay-container {
   --mat-sys-surface-container-low: transparent !important;
   --mat-sys-surface-container-high: transparent !important;
   --mat-sys-surface-container-highest: transparent !important;
+  --mat-menu-container-color: transparent !important;
+  --mat-dialog-container-color: transparent !important;
+  --mdc-filled-button-container-color: transparent !important;
 }
 
-/* Keep main layout wrappers transparent so live theme shows cleanly */
+/* 100% Transparent Main Shell & Left Sidebar */
 html.nexus-on chat-app,
+html.nexus-on .bard-app,
+html.nexus-on bard-sidenav-container,
+html.nexus-on .bard-sidenav-container,
+html.nexus-on .mat-drawer-container,
 html.nexus-on mat-sidenav-container,
+html.nexus-on main,
+html.nexus-on [role="main"],
+html.nexus-on chat-window,
+html.nexus-on .chat-window,
+html.nexus-on .chat-history,
+html.nexus-on .chat-history-scroll-container,
+html.nexus-on .conversation-container,
+html.nexus-on bard-sidenav-content,
 html.nexus-on mat-sidenav-content,
+html.nexus-on .mat-drawer-content,
+html.nexus-on infinite-scroller,
 html.nexus-on bard-sidenav,
-html.nexus-on mat-sidenav,
 html.nexus-on side-navigation-v2,
 html.nexus-on side-navigation-content,
-html.nexus-on chat-window,
-html.nexus-on .chat-history,
-html.nexus-on .conversation-container,
+html.nexus-on .side-navigation-content,
+html.nexus-on mat-sidenav,
+html.nexus-on .mat-drawer,
+html.nexus-on .mat-drawer-inner-container,
+html.nexus-on .sidenav-with-history-container,
+html.nexus-on .side-nav-container,
+html.nexus-on [data-test-id="bard-sidenav"],
+html.nexus-on bard-sidenav > *:not([aria-current="page"]):not(.selected),
+html.nexus-on side-navigation-v2 > *:not([aria-current="page"]):not(.selected),
+html.nexus-on side-navigation-content > *:not([aria-current="page"]):not(.selected),
 html.nexus-on .bottom-container,
 html.nexus-on input-container,
 html.nexus-on input-container::before,
@@ -73,31 +98,97 @@ html.nexus-on .input-gradient::after {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
 }
 
-/* Single unified glass prompt dock */
-html.nexus-on input-area-v2 .text-input-field,
-html.nexus-on input-area-v2 .input-area-container:not(:has(.text-input-field)) {
+/* Active Chat Pill in Sidebar (Liquid Glass Accent Border) */
+html.nexus-on bard-sidenav .selected,
+html.nexus-on bard-sidenav [aria-current="page"],
+html.nexus-on side-navigation-v2 .selected,
+html.nexus-on side-navigation-v2 [aria-current="page"],
+html.nexus-on side-navigation-content .selected,
+html.nexus-on side-navigation-content [aria-current="page"],
+html.nexus-on .conversation.selected {
   background: linear-gradient(
     135deg,
     rgba(var(--nx-base-rgb), var(--nx-glass-a)) 0%,
-    rgba(var(--nx-accent-rgb), 0.08) 55%,
+    rgba(var(--nx-accent-rgb), 0.14) 55%,
     rgba(var(--nx-base-rgb), var(--nx-glass-a2)) 100%
   ) !important;
-  backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
-  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) saturate(125%) !important;
-  border: 1px solid rgba(var(--nx-accent-rgb), var(--nx-border-a)) !important;
-  border-radius: 28px !important;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  border: 1.15px solid rgba(var(--nx-accent-rgb), var(--nx-border-a, 0.62)) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 12px rgba(var(--nx-accent-rgb), 0.16) !important;
 }
 
-/* User message bubble - clean fake glass (0 blur cost) */
+/* Signature Liquid Glass Prompt Dock (high specificity + clean inner wrappers) */
+html.nexus-on input-area-v2 .text-input-field.text-input-field,
+html.nexus-on input-area-v2 .input-area-container.input-area-container {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a)) 0%,
+    rgba(var(--nx-accent-rgb), 0.10) 52%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2)) 100%
+  ) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--nx-blur, 6px)) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 6px)) saturate(135%) !important;
+  border: 1.25px solid rgba(var(--nx-accent-rgb), var(--nx-border-a, 0.62)) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--nx-accent-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+html.nexus-on input-area-v2 .input-area-container:has(.text-input-field) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.nexus-on input-area-v2 .text-input-field *:not(button):not([role="button"]):not(img):not(svg) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* User message bubble - glowing Liquid Glass */
 html.nexus-on user-query .query-content,
-html.nexus-on user-query .user-query-bubble-with-background {
-  background: rgba(var(--nx-base-rgb), var(--nx-glass-a2)) !important;
-  border: 1px solid rgba(var(--nx-accent-rgb), 0.36) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24) !important;
+html.nexus-on user-query .user-query-bubble-with-background,
+html.nexus-on .user-query-bubble-with-background {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a)) 0%,
+    rgba(var(--nx-accent-rgb), 0.11) 55%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2)) 100%
+  ) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(var(--nx-blur, 6px)) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(var(--nx-blur, 6px)) saturate(130%) !important;
+  border: 1.15px solid rgba(var(--nx-accent-rgb), var(--nx-border-a, 0.62)) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 14px rgba(var(--nx-accent-rgb), 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Header Action Pills & Scroll-to-bottom button */
+html.nexus-on header button[mat-flat-button],
+html.nexus-on header button[mat-stroked-button],
+html.nexus-on header button.mdc-button,
+html.nexus-on top-bar-actions button.mat-mdc-button-base:not(.mat-mdc-icon-button),
+html.nexus-on .top-bar button.mat-mdc-button-base:not(.mat-mdc-icon-button),
+html.nexus-on button.scroll-to-bottom-button,
+html.nexus-on [data-test-id*="scroll-to-bottom" i] {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a)) 0%,
+    rgba(var(--nx-accent-rgb), 0.09) 55%,
+    rgba(var(--nx-base-rgb), var(--nx-glass-a2)) 100%
+  ) !important;
+  background-color: transparent !important;
+  border: 1.15px solid rgba(var(--nx-accent-rgb), 0.48) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 10px rgba(var(--nx-accent-rgb), 0.12) !important;
 }
 
 /* Frosted Glass + Crisp Divider for ALL Gemini Right Panels (Canvas, Remote Computer, Artifacts) */
@@ -114,12 +205,12 @@ html.nexus-on .extended-response-container,
 html.nexus-on .code-editor-container {
   background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.72)) !important;
   background-image: none !important;
-  backdrop-filter: blur(var(--nx-blur, 4px)) !important;
-  -webkit-backdrop-filter: blur(var(--nx-blur, 4px)) !important;
-  border: 1px solid rgba(var(--nx-accent-rgb), 0.34) !important;
-  border-left: 1.5px solid rgba(var(--nx-accent-rgb), 0.48) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 6px), 8px)) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(max(var(--nx-blur, 6px), 8px)) saturate(125%) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.36) !important;
+  border-left: 1.5px solid rgba(var(--nx-accent-rgb), 0.56) !important;
   border-radius: 18px !important;
-  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42), inset 1px 0 0 rgba(var(--nx-accent-rgb), 0.16) !important;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.42), inset 1px 0 0 rgba(var(--nx-accent-rgb), 0.18) !important;
   overflow: hidden !important;
 }
 
@@ -154,9 +245,10 @@ html.nexus-on [class*="immersive" i] [class*="scrim" i] {
 
 /* Inline code blocks in chat */
 html.nexus-on code-block,
-html.nexus-on .code-block {
+html.nexus-on .code-block,
+html.nexus-on .md-code-block {
   background: rgba(var(--nx-base-rgb), var(--nx-canvas-a, 0.72)) !important;
-  border: 1px solid rgba(var(--nx-accent-rgb), 0.32) !important;
+  border: 1px solid rgba(var(--nx-accent-rgb), 0.36) !important;
   border-radius: 16px !important;
   overflow: hidden !important;
 }
@@ -171,12 +263,14 @@ html.nexus-on .code-block code {
 
 /* Floating menus & dialogs */
 html.nexus-on .cdk-overlay-container .mat-mdc-menu-panel,
+html.nexus-on .cdk-overlay-container .mat-mdc-select-panel,
 html.nexus-on .cdk-overlay-container .mat-mdc-dialog-surface,
 html.nexus-on .cdk-overlay-container [role="menu"],
+html.nexus-on .cdk-overlay-container [role="listbox"],
 html.nexus-on .cdk-overlay-container [role="dialog"] {
-  background: rgba(var(--nx-base-rgb), 0.86) !important;
-  backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
-  -webkit-backdrop-filter: blur(max(var(--nx-blur, 4px), 8px)) !important;
-  border: 1px solid rgba(var(--nx-accent-rgb), 0.42) !important;
-  border-radius: 16px !important;
+  background: rgba(var(--nx-base-rgb), 0.84) !important;
+  backdrop-filter: blur(max(var(--nx-blur, 6px), 10px)) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(max(var(--nx-blur, 6px), 10px)) saturate(140%) !important;
+  border: 1.15px solid rgba(var(--nx-accent-rgb), 0.48) !important;
+  border-radius: 18px !important;
 }

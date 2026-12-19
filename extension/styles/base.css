@@ -1,15 +1,15 @@
 /* N.E.X.U.S. // Universal - Shared Base Styles (document_start, zero blur bloat) */
 :root {
-  --nx-accent: #00e5ff;
-  --nx-accent-rgb: 0, 229, 255;
-  --nx-secondary: #ff2a45;
-  --nx-base-rgb: 8, 12, 20;
-  --nx-glass-a: 0.42;
-  --nx-glass-a2: 0.56;
-  --nx-canvas-a: 0.76;
-  --nx-border-a: 0.44;
-  --nx-blur: 4px;
-  --nx-dim: 0.40;
+  --nx-accent: #a3e635;
+  --nx-accent-rgb: 163, 230, 53;
+  --nx-secondary: #fde047;
+  --nx-base-rgb: 8, 12, 22;
+  --nx-glass-a: 0.16;
+  --nx-glass-a2: 0.28;
+  --nx-canvas-a: 0.72;
+  --nx-border-a: 0.62;
+  --nx-blur: 6px;
+  --nx-dim: 0.14;
 }
 
 /* Fixed live background mount behind the AI app */
@@ -22,6 +22,7 @@
   pointer-events: none !important;
   overflow: hidden !important;
   contain: strict !important;
+  background: #04060e !important;
 }
 
 #nexus-bg-canvas,
@@ -38,29 +39,29 @@
 #nexus-bg-dim {
   position: absolute !important;
   inset: 0 !important;
-  background: rgba(2, 4, 10, var(--nx-dim, 0.40)) !important;
+  background: rgba(2, 4, 10, var(--nx-dim, 0.14)) !important;
   pointer-events: none !important;
 }
 
-/* Subtle OLED Sidebar Energy Seam (pure GPU CSS animation) */
+/* Signature OLED Sidebar Energy Seam */
 #nexus-energy-seam {
   position: fixed !important;
   top: 0 !important;
   bottom: 0 !important;
-  width: 1.5px !important;
+  width: 2px !important;
   z-index: 30 !important;
   pointer-events: none !important;
   opacity: 0;
-  transition: opacity 0.22s ease !important;
+  transition: opacity 0.24s ease, left 0.18s ease !important;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(var(--nx-accent-rgb), 0.16) 15%,
-    rgba(var(--nx-accent-rgb), 0.55) 50%,
-    rgba(var(--nx-accent-rgb), 0.16) 85%,
+    rgba(var(--nx-accent-rgb), 0.78) 18%,
+    rgba(var(--nx-accent-rgb), 0.36) 50%,
+    rgba(var(--nx-accent-rgb), 0.78) 82%,
     transparent 100%
   ) !important;
-  box-shadow: 0 0 10px rgba(var(--nx-accent-rgb), 0.35) !important;
+  box-shadow: 0 0 12px rgba(var(--nx-accent-rgb), 0.55) !important;
 }
 
 #nexus-energy-seam.visible {
@@ -68,6 +69,7 @@
 }
 
 /* Ensure AI app sits cleanly above the background layer */
+html.nexus-on,
 html.nexus-on body {
   background: transparent !important;
   background-color: transparent !important;
