@@ -20,29 +20,28 @@
   <header class="hub-hero">
     <div class="hero-inner">
       <div class="hero-top">
-        <span class="version-badge">E.V. UNIVERSAL AI HUD · v11.3</span>
+        <span class="version-badge">N.E.X.U.S. // UNIVERSAL · v1.0.0</span>
         <div class="stat-pills">
           <span class="pill">54 Nền 60fps</span>
-          <span class="pill">12 Web AI</span>
+          <span class="pill">3 Web AI</span>
           <span class="pill">0% Bloat · CSP Safe</span>
         </div>
       </div>
 
       <h1 class="hero-title">Kho Nền Động Liquid Glass &amp; Stark HUD</h1>
       <p class="hero-desc">
-        Kiến trúc tải tách rời siêu nhẹ: userscript Tampermonkey chỉ làm Core Loader không nhúng sẵn nền.
-        Xem thử trực tiếp các mẫu nền OLED bên dưới, sao chép <strong>Mã ID</strong> rồi dán vào bảng HUD trên Gemini, ChatGPT, Claude, Grok... để tải và áp dụng.
+        Extension Manifest V3 siêu nhẹ cho <strong>Gemini, ChatGPT và Claude</strong>, đồng bộ nền động trực tiếp không nhúng nặng vào máy.
+        Xem thử các mẫu nền OLED bên dưới, bấm <strong>⚡ Gửi HUD</strong> hoặc sao chép <strong>Mã ID</strong> để kích hoạt ngay.
       </p>
 
       <div class="hero-actions">
         <a
           id="btn-install-script"
           class="btn-primary"
-          href="https://raw.githubusercontent.com/minhduy0605/nexus-universal/main/ev_universal_ai_hud.user.js"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="./downloads/nexus-universal-extension-v1.zip"
+          download
         >
-          ⚡ Cài Userscript v11.3
+          ⬇ Tải Extension v1.0.0 (.zip)
         </a>
         <button id="btn-open-importer" class="btn-secondary" type="button">
           + Nạp / Tạo nền mới
@@ -55,13 +54,13 @@
         >
           Xem mã nguồn GitHub
         </a>
-        <span id="hud-bridge-badge" class="bridge-badge" hidden>● HUD v11.3 đã kết nối</span>
+        <span id="hud-bridge-badge" class="bridge-badge" hidden>● HUD v1.0.0 đã kết nối</span>
       </div>
 
       <div class="steps-strip">
-        <div class="step-chip"><span class="step-num">1</span> Cài <strong>ev_universal_ai_hud.user.js</strong> vào Tampermonkey</div>
+        <div class="step-chip"><span class="step-num">1</span> Tải &amp; giải nén <strong>Extension v1.0.0</strong> rồi <strong>Load unpacked</strong> vào Brave / Chrome</div>
         <div class="step-chip"><span class="step-num">2</span> Chọn hoặc <strong>Nạp / Tạo nền</strong> tại Web Hub, bấm <strong>📋 Copy ID / Mã</strong> hoặc <strong>⚡ Gửi HUD</strong></div>
-        <div class="step-chip"><span class="step-num">3</span> Vào Gemini / AI Web bấm <strong>▶ Kích hoạt nền</strong> hoặc <strong>⏹ Gỡ nền</strong> xả sạch 100% RAM</div>
+        <div class="step-chip"><span class="step-num">3</span> Vào <strong>Gemini / ChatGPT / Claude</strong> bấm <strong>▶ Kích hoạt nền</strong> hoặc <strong>⏹ Gỡ nền</strong> xả sạch 100% RAM</div>
       </div>
     </div>
   </header>
@@ -200,7 +199,7 @@
           <div id="imp-pane-json" class="imp-pane">
             <div id="imp-dropzone" class="imp-dropzone" tabindex="0" role="button">
               <strong>⬇ Kéo thả file .json vào đây hoặc bấm để chọn file</strong>
-              <span>Hỗ trợ chuẩn JSON v11.3 (có mảng <code>layers</code>) — Tự động đồng bộ Preview</span>
+              <span>Hỗ trợ chuẩn JSON v1.0 (có mảng <code>layers</code>) — Tự động đồng bộ Preview</span>
               <input id="imp-file-input" type="file" accept=".json,application/json" hidden />
             </div>
             <div class="imp-json-bar">

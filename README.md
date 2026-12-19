@@ -62,29 +62,51 @@
 
 ---
 
-## Hướng dẫn cài đặt (30 giây)
+## Hướng dẫn cài đặt chi tiết (có hình minh họa)
 
-### Bước 1: Tải Extension
+### Bước 1: Tải & giải nén Extension
 Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.0.0**:
 
 > **[⬇ Tải ngay `nexus-universal-extension-v1.zip`](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)**
 
-*(Hoặc clone toàn bộ repo này và dùng trực tiếp thư mục `extension/` bên trong.)*
+Giải nén file vừa tải ra một thư mục cố định trên máy (ví dụ `D:\AI Hub\nexus-universal-extension`, **không xóa thư mục này** sau khi cài).
 
-### Bước 2: Cài lên Brave / Chrome / Edge
-1. Giải nén file `nexus-universal-extension-v1.zip` ra một thư mục cố định trên máy (không xóa thư mục này sau khi cài).
-2. Mở trình duyệt và gõ vào thanh địa chỉ:
+---
+
+### Bước 2: Bật Chế độ nhà phát triển & nạp Extension
+1. Mở trình duyệt và gõ vào thanh địa chỉ:
    - **Brave:** `brave://extensions`
    - **Chrome:** `chrome://extensions`
    - **Edge:** `edge://extensions`
-3. Bật công tắc **Developer mode** (Chế độ cho nhà phát triển) ở góc trên bên phải.
-4. Bấm nút **Load unpacked** (Tải tiện ích đã giải nén) và chọn thư mục `nexus-universal-extension`.
-5. Ghim biểu tượng **N.E.X.U.S.** lên thanh công cụ trình duyệt cho tiện bấm.
+2. Bật công tắc **Chế độ dành cho nhà phát triển (Developer mode)** ở góc trên bên phải.
+3. Bấm nút **Tải tiện ích đã giải nén (Load unpacked)** ở góc trên bên trái:
 
-### Bước 3: Kích hoạt & Chọn nền
+<p align="center">
+  <img src="docs/screenshots/install-load-unpacked.png" alt="Bấm Tải tiện ích đã giải nén" width="460" />
+</p>
+
+4. Chọn đúng thư mục **`nexus-universal-extension`** vừa giải nén rồi bấm **Select Folder**:
+
+<p align="center">
+  <img src="docs/screenshots/install-select-folder.png" alt="Chọn thư mục nexus-universal-extension" width="600" />
+</p>
+
+5. Thấy thẻ **N.E.X.U.S. // Universal 1.0.0** hiện lên và bật sẵn như hình dưới là cài thành công (nhớ ghim icon lên thanh công cụ cho tiện bấm):
+
+<p align="center">
+  <img src="docs/screenshots/install-extensions-page.png" alt="N.E.X.U.S. // Universal 1.0.0 đã cài thành công" width="100%" />
+</p>
+
+---
+
+### Bước 3: Chọn nền 60fps & nạp Video Intro / Video nền
 1. Mở [Gemini](https://gemini.google.com/), [ChatGPT](https://chatgpt.com/) hoặc [Claude](https://claude.ai/) rồi bấm `F5`.
-2. Mở [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) để xem trước 54 nền động, bấm **Gửi HUD** hoặc **Copy ID** rồi dán vào **Stark Fabricator 3D** (`Alt + E`).
-3. Muốn thêm Video Intro hoặc Video nền cá nhân: bấm biểu tượng bánh răng góc dưới (hoặc nút **Kho Media** trong Popup) để chọn file `.mp4` / `.webm` từ máy.
+2. Mở [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) để xem trước **54 nền động**, bấm **⚡ Gửi HUD** (tự đồng bộ thẳng vào máy) hoặc **Copy ID** rồi dán vào **Stark Fabricator 3D** (`Alt + E`).
+3. Để thêm Video Intro hoặc Video nền cá nhân (`.mp4` / `.webm`), bấm nút bánh răng góc dưới (hoặc nút **Kho Media** trong Popup) rồi kéo thả file vào:
+
+<p align="center">
+  <img src="docs/screenshots/media-vault.png" alt="Kho Media, Intro & Hồ Sơ" width="760" />
+</p>
 
 ---
 
