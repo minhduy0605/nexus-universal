@@ -4,10 +4,10 @@
 
 **Liquid Glass AI HUD & 60FPS Live Canvas Extension cho Gemini, ChatGPT & Claude**
 
-[![Tải Extension v1.8.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.8.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
+[![Tải Extension v1.8.1](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.8.1_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
 [![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(54_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
 
-![Version](https://img.shields.io/badge/version-1.8.0-3b82f6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.8.1-3b82f6?style=flat-square)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square)
 ![Platforms](https://img.shields.io/badge/AI-Gemini%20%7C%20ChatGPT%20%7C%20Claude-ec4899?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25_Local-CSP_Safe-10b981?style=flat-square)
@@ -65,7 +65,7 @@
 ## Hướng dẫn cài đặt chi tiết (có hình minh họa)
 
 ### Bước 1: Tải & giải nén Extension
-Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.8.0**:
+Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.8.1**:
 
 > **[⬇ Tải ngay `nexus-universal-extension-v1.zip`](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)**
 
@@ -184,10 +184,10 @@ nexus-universal/
 ├── catalog.json                # Danh mục 30+ nền động
 ├── themes/                     # 54 file JSON định nghĩa từng nền
 ├── downloads/
-│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.8.0
+│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.8.1
 ├── docs/
 │   └── screenshots/            # Ảnh trưng bày trên README
-└── extension/                  # Mã nguồn Extension Manifest V3 (v1.8.0)
+└── extension/                  # Mã nguồn Extension Manifest V3 (v1.8.1)
     ├── manifest.json
     ├── background.js
     ├── content/ev-hud.js
