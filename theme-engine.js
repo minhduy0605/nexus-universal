@@ -2523,162 +2523,529 @@ export function mountDeclarativeTheme(canvas, ctx, themeSpec, opts = {}) {
           break;
         }
         case "sceneSummerBeach": {
-          // Tropical Summer Beach (Matching User Ref): Blue Sky + Clouds, Golden Sand, Lush Bushes & 2 Swaying Palm Trees Left, Animated Ocean Waves Right
+          // Painterly Tropical Summer Beach: Azure Sky, Sunlit Cumulus Clouds, Distant Island, Shimmering Ocean Surf, Golden Sand & Realistic Swaying Coconut Palms
           const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
           const horY = H * 0.56;
           ctx.save();
-          // Soft drifting tropical clouds above horizon
-          ctx.fillStyle = "rgba(224, 242, 254, 0.22)";
+          // 1. Rich Tropical Sky Gradient
+          const sky = ctx.createLinearGradient(0, 0, 0, horY);
+          sky.addColorStop(0, "#0b3b75"); sky.addColorStop(0.45, "#1971b8"); sky.addColorStop(0.82, "#5cb4e6"); sky.addColorStop(1, "#bae6fd");
+          ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horY + 2);
+          // Warm Tropical Sun + Atmospheric Halo
+          const sunX = W * 0.64, sunY = H * 0.20;
+          radialBloom(ctx, sunX, sunY, 175 * sc, "rgba(254, 249, 195, 0.36)");
+          radialBloom(ctx, sunX, sunY, 64 * sc, "rgba(255, 255, 255, 0.72)");
+          ctx.fillStyle = "#fffbeb"; ctx.beginPath(); ctx.arc(sunX, sunY, 20 * sc, 0, Math.PI * 2); ctx.fill();
+          // Layered Sunlit Cumulus Clouds drifting gently
           for (let c = 0; c < 4; c++) {
-            const cx = ((c * 0.28 + t * 0.008) % 1.2 - 0.1) * W, cy = H * (0.38 + (c % 2) * 0.06);
-            ctx.beginPath(); ctx.ellipse(cx, cy, 95 * sc, 18 * sc, 0, 0, Math.PI * 2); ctx.fill();
-          }
-          // Turquoise Ocean on Right Half
-          const og = ctx.createLinearGradient(0, horY, 0, H);
-          og.addColorStop(0, "#0284c7"); og.addColorStop(0.55, "#0e7490"); og.addColorStop(1, "#083344");
-          ctx.fillStyle = og; ctx.fillRect(0, horY, W, H - horY);
-          // Animated Rolling White Ocean Foam Waves Pushing Toward Shore!
-          for (let w = 0; w < 4; w++) {
-            const p = (t * 0.22 + w * 0.25) % 1;
-            const wy = horY + (0.14 + p * 0.78) * (H - horY);
-            const wx0 = W * (0.44 + (1 - p) * 0.24);
-            ctx.strokeStyle = `rgba(224, 242, 254, ${(Math.sin(p * Math.PI) * 0.55).toFixed(3)})`; ctx.lineWidth = (2.2 + p * 2) * sc;
+            const cx = ((c * 0.29 + t * 0.008) % 1.25 - 0.12) * W;
+            const cy = H * (0.17 + (c % 2) * 0.14);
+            const cw = (68 + (c % 3) * 24) * sc;
+            ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
             ctx.beginPath();
-            for (let x = wx0; x <= W + 20; x += 24) {
-              const yy = wy + Math.sin(x * 0.02 + t * 2.2 + w) * 4 * sc;
-              x === wx0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+            ctx.arc(cx, cy, cw * 0.34, 0, Math.PI * 2);
+            ctx.arc(cx + cw * 0.32, cy - cw * 0.10, cw * 0.42, 0, Math.PI * 2);
+            ctx.arc(cx + cw * 0.70, cy - cw * 0.02, cw * 0.32, 0, Math.PI * 2);
+            ctx.arc(cx + cw * 0.34, cy + cw * 0.10, cw * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(186, 230, 253, 0.45)";
+            ctx.beginPath(); ctx.ellipse(cx + cw * 0.34, cy + cw * 0.16, cw * 0.56, cw * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          // Distant Hazy Horizon Island
+          ctx.fillStyle = "rgba(30, 96, 138, 0.46)";
+          ctx.beginPath(); ctx.moveTo(W * 0.44, horY); ctx.quadraticCurveTo(W * 0.56, horY - 18 * sc, W * 0.68, horY); ctx.closePath(); ctx.fill();
+          // 2. Deep-to-Shallow Turquoise Ocean
+          const sea = ctx.createLinearGradient(0, horY, 0, H);
+          sea.addColorStop(0, "#0369a1"); sea.addColorStop(0.32, "#0891b2"); sea.addColorStop(0.68, "#22d3ee"); sea.addColorStop(1, "#67e8f9");
+          ctx.fillStyle = sea; ctx.fillRect(0, horY, W, H - horY);
+          // Sun Shimmer Sparkles on Ocean
+          for (let s = 0; s < 24; s++) {
+            const sy = horY + ((s + 0.5) / 24) * (H - horY) * 0.68;
+            const spread = 16 * sc + (sy - horY) * 0.45;
+            const sx = sunX + Math.sin(t * 2.4 + s * 1.9) * spread;
+            const sw = (10 + (s % 4) * 8) * sc;
+            ctx.fillStyle = `rgba(254, 249, 195, ${(0.22 + 0.35 * Math.abs(Math.sin(t * 3 + s))).toFixed(2)})`;
+            ctx.fillRect(sx - sw * 0.5, sy, sw, 2.2 * sc);
+          }
+          // 3. Diagonal Golden Sandy Beach Shoreline (Left-Bottom curving to Right-Bottom)
+          const surge = Math.sin(t * 1.35) * 14 * sc;
+          // Wet dark sand sheen
+          ctx.fillStyle = "#b58652";
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.66);
+          ctx.quadraticCurveTo(W * 0.36, H * 0.72, W * 0.72 + surge, H);
+          ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+          // Rolling White Ocean Surf Foam along shoreline
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.82)"; ctx.lineWidth = 4.5 * sc; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(W * 0.14, H * 0.67);
+          ctx.quadraticCurveTo(W * 0.40 + surge * 0.5, H * 0.74, W * 0.75 + surge, H + 4);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(224, 242, 254, 0.45)"; ctx.lineWidth = 2.2 * sc;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.24, H * 0.65);
+          ctx.quadraticCurveTo(W * 0.50 + Math.sin(t * 1.35 + 1.2) * 10 * sc, H * 0.72, W * 0.86 + surge * 0.7, H);
+          ctx.stroke();
+          // Dry Warm Golden Sand Foreground
+          const sandGrad = ctx.createLinearGradient(0, H * 0.70, W * 0.58, H);
+          sandGrad.addColorStop(0, "#e5be82"); sandGrad.addColorStop(1, "#c89658");
+          ctx.fillStyle = sandGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.70);
+          ctx.quadraticCurveTo(W * 0.30, H * 0.76, W * 0.60, H);
+          ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+          // Dark Coastal Volcanic Rocks along sand edge
+          const rocks = [[0.28,0.74,18,9],[0.35,0.76,14,7],[0.42,0.80,11,6],[0.18,0.72,22,10]];
+          for (const [rx, ry, rw, rh] of rocks) {
+            ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.ellipse(W * rx, H * ry, rw * sc, rh * sc, -0.1, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.beginPath(); ctx.ellipse(W * rx - rw * 0.2 * sc, H * ry - rh * 0.25 * sc, rw * 0.5 * sc, rh * 0.35 * sc, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          // 4. Realistic Curved Coconut Palm Trees on Left with Layered Drooping Fronds
+          function drawRealisticPalm(bx, by, height, lean, swayPhase) {
+            const sway = Math.sin(t * 1.2 + swayPhase) * 9 * sc;
+            const topX = bx + lean * height + sway, topY = by - height;
+            const ctrlX = bx + lean * height * 0.35, ctrlY = by - height * 0.52;
+            // Tapered segmented trunk
+            const segs = 12;
+            for (let i = 0; i < segs; i++) {
+              const u0 = i / segs, u1 = (i + 1) / segs;
+              const p0x = (1 - u0) * (1 - u0) * bx + 2 * (1 - u0) * u0 * ctrlX + u0 * u0 * topX;
+              const p0y = (1 - u0) * (1 - u0) * by + 2 * (1 - u0) * u0 * ctrlY + u0 * u0 * topY;
+              const p1x = (1 - u1) * (1 - u1) * bx + 2 * (1 - u1) * u1 * ctrlX + u1 * u1 * topX;
+              const p1y = (1 - u1) * (1 - u1) * by + 2 * (1 - u1) * u1 * ctrlY + u1 * u1 * topY;
+              ctx.strokeStyle = i % 2 === 0 ? "#5c3a21" : "#6f472b";
+              ctx.lineWidth = (13 - u0 * 7.5) * sc; ctx.lineCap = "butt";
+              ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(p1x, p1y); ctx.stroke();
             }
-            ctx.stroke();
-          }
-          // Golden Sandy Beach Shoreline Curving on Left
-          const sg = ctx.createLinearGradient(0, H * 0.72, W * 0.65, H);
-          sg.addColorStop(0, "#b4834b"); sg.addColorStop(1, "#785028");
-          ctx.fillStyle = sg;
-          ctx.beginPath(); ctx.moveTo(0, H * 0.68); ctx.quadraticCurveTo(W * 0.42, H * 0.72, W * 0.62, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-          // Coastal Rocks along water edge
-          ctx.fillStyle = "#1e293b";
-          for (const [rx, ry, rr] of [[0.38,0.74,18],[0.45,0.77,22],[0.52,0.82,16],[0.59,0.88,19]]) {
-            ctx.beginPath(); ctx.ellipse(W * rx, H * ry, rr * sc, rr * 0.55 * sc, 0, 0, Math.PI * 2); ctx.fill();
-          }
-          // 2 Tall Curved Coconut Palm Trees with Swaying Fronds on Left!
-          const palms = [[W * 0.22, H * 0.72, W * 0.26, H * 0.24, 1.0], [W * 0.30, H * 0.72, W * 0.36, H * 0.40, 0.75]];
-          for (let p = 0; p < palms.length; p++) {
-            const [x0, y0, tx0, ty0, k] = palms[p];
-            const sway = Math.sin(t * 1.4 + p * 1.3) * 10 * sc * k;
-            const tx = tx0 + sway, ty = ty0;
-            ctx.strokeStyle = "#452c1e"; ctx.lineWidth = 9 * sc * k; ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + tx) * 0.48, (y0 + ty) * 0.52, tx, ty); ctx.stroke();
-            // 7 Lush Palm Fronds Swaying
-            ctx.strokeStyle = "#15803d"; ctx.lineWidth = 4.2 * sc * k;
-            for (let f = 0; f < 7; f++) {
-              const a = -Math.PI + (f / 6) * Math.PI * 1.65 + Math.sin(t * 1.8 + f) * 0.08;
-              const fl = 64 * sc * k;
-              ctx.beginPath(); ctx.moveTo(tx, ty);
-              ctx.quadraticCurveTo(tx + Math.cos(a) * fl * 0.55, ty + Math.sin(a) * fl * 0.55 - 12 * sc, tx + Math.cos(a) * fl, ty + Math.sin(a) * fl + 16 * sc);
-              ctx.stroke();
+            // Coconuts cluster
+            ctx.fillStyle = "#3f2716";
+            ctx.beginPath(); ctx.arc(topX - 4 * sc, topY + 5 * sc, 5 * sc, 0, Math.PI * 2); ctx.arc(topX + 4 * sc, topY + 6 * sc, 5 * sc, 0, Math.PI * 2); ctx.fill();
+            // 7 Arching Feathered Fronds
+            const frondAngles = [-2.65, -2.15, -1.65, -1.05, -0.45, 0.12, 0.65];
+            for (let f = 0; f < frondAngles.length; f++) {
+              const ang = frondAngles[f] + Math.sin(t * 1.45 + swayPhase + f * 0.5) * 0.06;
+              const flen = (62 + (f % 3) * 14) * sc;
+              const ex = topX + Math.cos(ang) * flen, ey = topY + Math.sin(ang) * flen + flen * 0.28;
+              const mx = (topX + ex) * 0.5, my = (topY + ey) * 0.5 - 16 * sc;
+              ctx.strokeStyle = f % 2 === 0 ? "#166534" : "#15803d"; ctx.lineWidth = 2.4 * sc;
+              ctx.beginPath(); ctx.moveTo(topX, topY); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+              // Leaflets along frond spine
+              for (let k = 2; k <= 9; k++) {
+                const u = k / 10;
+                const lx = (1 - u) * (1 - u) * topX + 2 * (1 - u) * u * mx + u * u * ex;
+                const ly = (1 - u) * (1 - u) * topY + 2 * (1 - u) * u * my + u * u * ey;
+                const ll = (16 - Math.abs(k - 5) * 2.2) * sc;
+                ctx.strokeStyle = k % 2 === 0 ? "#22c55e" : "#15803d"; ctx.lineWidth = 1.6 * sc;
+                ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + Math.cos(ang + 1.25) * ll, ly + Math.abs(Math.sin(ang + 1.25)) * ll + 4 * sc); ctx.stroke();
+              }
             }
           }
-          // Lush Tropical Green Bushes along bottom-left bank
-          ctx.fillStyle = "#14532d";
-          for (const [bx, by, br] of [[0.06,0.68,52],[0.15,0.65,64],[0.26,0.68,58],[0.35,0.72,44]]) {
-            ctx.beginPath(); ctx.arc(W * bx, H * by, br * sc, 0, Math.PI * 2); ctx.fill();
+          drawRealisticPalm(W * 0.14, H * 0.72, 165 * sc, 0.22, 0.2);
+          drawRealisticPalm(W * 0.23, H * 0.74, 128 * sc, 0.34, 1.8);
+          // Lush Shaded Coastal Tropical Bush on Far Left (layered irregular foliage, not plain circles)
+          const bushCols = ["#0d3b22", "#14532d", "#166534", "#15803d"];
+          for (let b = 0; b < 16; b++) {
+            const bx = W * (0.01 + (b % 6) * 0.048), by = H * (0.64 + Math.floor(b / 6) * 0.042) + Math.sin(b * 2.1) * 8 * sc;
+            ctx.fillStyle = bushCols[b % bushCols.length];
+            ctx.beginPath(); ctx.ellipse(bx, by, (24 + (b % 3) * 10) * sc, (16 + (b % 2) * 8) * sc, (b % 3 - 1) * 0.2, 0, Math.PI * 2); ctx.fill();
+          }
+          // Soaring Seagulls in sky
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.78)"; ctx.lineWidth = 1.6 * sc;
+          for (let g = 0; g < 3; g++) {
+            const gx = ((W * (0.42 + g * 0.12) + t * (16 + g * 4)) % (W * 0.85)) + W * 0.1;
+            const gy = H * (0.24 + g * 0.06) + Math.sin(t * 2.2 + g) * 5 * sc;
+            const flap = Math.sin(t * 6 + g * 2) * 4 * sc;
+            ctx.beginPath(); ctx.moveTo(gx - 9 * sc, gy - flap); ctx.quadraticCurveTo(gx - 4 * sc, gy - 5 * sc, gx, gy); ctx.quadraticCurveTo(gx + 4 * sc, gy - 5 * sc, gx + 9 * sc, gy - flap); ctx.stroke();
           }
           ctx.restore();
           break;
         }
         case "sceneLighthouse": {
-          // NEW Theme: Đèn Biển Đêm (Lighthouse on Coastal Rocks + Rotating Searchlight Cone + Ocean Waves + Distant Ship!)
+          // Upgraded Đèn Biển Đêm: Moonlit Ocean, Jagged Coastal Cliffs, Detailed Red-White Lighthouse with Sky-Only Sweeping Beam & Sailing Ship
           const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
-          const horY = H * 0.66;
+          const horY = H * 0.65;
           ctx.save();
-          // Dark Night Ocean + Shimmering Light Reflection Waves
+          // Glowing Crescent/Full Moon on Left Sky
+          const moonX = W * 0.22, moonY = H * 0.22;
+          radialBloom(ctx, moonX, moonY, 95 * sc, "rgba(186, 230, 253, 0.24)");
+          ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(moonX, moonY, 22 * sc, 0, Math.PI * 2); ctx.fill();
+          // Night Ocean + Moonlit Reflection Path
           const og = ctx.createLinearGradient(0, horY, 0, H);
-          og.addColorStop(0, "#081428"); og.addColorStop(1, "#020612");
+          og.addColorStop(0, "#0b1930"); og.addColorStop(0.5, "#061022"); og.addColorStop(1, "#020612");
           ctx.fillStyle = og; ctx.fillRect(0, horY, W, H - horY);
-          for (let w = 0; w < 14; w++) {
-            const wy = horY + ((w + 0.5) / 14) * (H - horY);
-            const wx = ((w * 0.23 + t * 0.025) % 1.1 - 0.05) * W;
-            ctx.strokeStyle = "rgba(186, 230, 253, 0.18)"; ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + (40 + (w % 3) * 28) * sc, wy); ctx.stroke();
+          for (let w = 0; w < 18; w++) {
+            const wy = horY + ((w + 0.4) / 18) * (H - horY);
+            const mw = (16 + w * 2.6) * sc;
+            ctx.fillStyle = `rgba(186, 230, 253, ${(0.24 - w * 0.008).toFixed(2)})`;
+            ctx.fillRect(moonX - mw * 0.5 + Math.sin(t * 2.2 + w) * 8 * sc, wy, mw, 2 * sc);
           }
-          // Distant Ship Silhouette Sailing Slowly Across Horizon with Blinking Mast Light!
-          const shipX = ((t * 14) % (W * 0.72)) + W * 0.04, shipY = horY - 2 * sc;
-          ctx.fillStyle = "#090f1d";
-          ctx.beginPath(); ctx.moveTo(shipX - 36 * sc, shipY); ctx.lineTo(shipX + 36 * sc, shipY); ctx.lineTo(shipX + 26 * sc, shipY + 10 * sc); ctx.lineTo(shipX - 28 * sc, shipY + 10 * sc); ctx.closePath(); ctx.fill();
-          ctx.fillRect(shipX - 14 * sc, shipY - 12 * sc, 24 * sc, 12 * sc);
-          ctx.fillRect(shipX - 6 * sc, shipY - 22 * sc, 6 * sc, 10 * sc);
-          if (Math.sin(t * 3.5) > 0) {
-            ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(shipX - 3 * sc, shipY - 24 * sc, 2.5 * sc, 0, Math.PI * 2); ctx.fill();
+          // Distant Ship Silhouette with Mast & Cabin Lights Sailing Smoothly
+          const shipX = ((t * 12) % (W * 0.52)) + W * 0.08, shipY = horY - 1 * sc;
+          ctx.fillStyle = "#080d1a";
+          ctx.beginPath(); ctx.moveTo(shipX - 38 * sc, shipY); ctx.lineTo(shipX + 38 * sc, shipY); ctx.lineTo(shipX + 28 * sc, shipY + 10 * sc); ctx.lineTo(shipX - 30 * sc, shipY + 10 * sc); ctx.closePath(); ctx.fill();
+          ctx.fillRect(shipX - 15 * sc, shipY - 13 * sc, 26 * sc, 13 * sc);
+          ctx.fillRect(shipX - 4 * sc, shipY - 25 * sc, 4 * sc, 12 * sc);
+          if (Math.sin(t * 3.5) > -0.2) {
+            radialBloom(ctx, shipX - 2 * sc, shipY - 27 * sc, 10 * sc, "rgba(248, 113, 113, 0.7)");
+            ctx.fillStyle = "#fca5a5"; ctx.beginPath(); ctx.arc(shipX - 2 * sc, shipY - 27 * sc, 2.2 * sc, 0, Math.PI * 2); ctx.fill();
           }
           ctx.fillStyle = "#fef08a";
-          for (let k = -8; k <= 6; k += 7) ctx.fillRect(shipX + k * sc, shipY - 7 * sc, 3 * sc, 3 * sc);
-          // Jagged Dark Coastal Rocks Under Lighthouse (Right)
-          const lx = W * 0.80, baseY = H * 0.74;
-          ctx.fillStyle = "#0b1120"; ctx.strokeStyle = "rgba(71, 85, 105, 0.45)"; ctx.lineWidth = 1.6;
+          for (let k = -9; k <= 7; k += 8) ctx.fillRect(shipX + k * sc, shipY - 8 * sc, 3.2 * sc, 3.2 * sc);
+          // Jagged Multi-Layered Coastal Cliffs (Right) + White Crashing Wave Foam
+          const lx = W * 0.80, baseY = H * 0.72;
+          ctx.fillStyle = "#0f172a";
           ctx.beginPath();
-          ctx.moveTo(W * 0.62, H); ctx.lineTo(W * 0.68, baseY + 18 * sc); ctx.lineTo(lx - 44 * sc, baseY - 4 * sc);
-          ctx.lineTo(lx + 42 * sc, baseY - 2 * sc); ctx.lineTo(W * 0.94, baseY + 22 * sc); ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.stroke();
-          // Tall Red-and-White Striped Lighthouse Tower
-          const topY = baseY - 148 * sc;
-          const beamAngle = Math.sin(t * 0.72) * 0.36 - Math.PI * 0.96; // Sweeps smoothly across left night sky!
-          const beamLen = W * 0.78;
+          ctx.moveTo(W * 0.58, H); ctx.lineTo(W * 0.64, baseY + 18 * sc); ctx.lineTo(lx - 52 * sc, baseY - 6 * sc);
+          ctx.lineTo(lx + 46 * sc, baseY - 4 * sc); ctx.lineTo(W * 0.96, baseY + 16 * sc); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.moveTo(W * 0.65, H); ctx.lineTo(lx - 44 * sc, baseY - 2 * sc); ctx.lineTo(lx - 10 * sc, baseY + 14 * sc); ctx.lineTo(lx - 26 * sc, H); ctx.closePath(); ctx.fill();
+          // Crashing Sea Foam at Rock Base
+          const foamS = Math.sin(t * 2.1) * 5 * sc;
+          ctx.strokeStyle = "rgba(224, 242, 254, 0.55)"; ctx.lineWidth = 3 * sc; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(W * 0.56, H - 10 * sc + foamS); ctx.quadraticCurveTo(W * 0.63, H - 18 * sc, W * 0.72, H - 8 * sc - foamS * 0.5); ctx.stroke();
+          // Lighthouse Lantern Volumetric Beam (Sweeps ONLY in upper-left night sky, never dips into rocks!)
+          const topY = baseY - 146 * sc;
+          const beamAngle = -Math.PI * 0.84 + Math.sin(t * 0.68) * 0.16;
+          const beamLen = W * 0.82;
           const bgBeam = ctx.createLinearGradient(lx, topY, lx + Math.cos(beamAngle) * beamLen, topY + Math.sin(beamAngle) * beamLen);
-          bgBeam.addColorStop(0, "rgba(254, 240, 138, 0.48)"); bgBeam.addColorStop(0.5, "rgba(250, 204, 21, 0.14)"); bgBeam.addColorStop(1, "rgba(250, 204, 21, 0)");
+          bgBeam.addColorStop(0, "rgba(254, 240, 138, 0.56)"); bgBeam.addColorStop(0.45, "rgba(250, 204, 21, 0.16)"); bgBeam.addColorStop(1, "rgba(250, 204, 21, 0)");
           ctx.fillStyle = bgBeam;
           ctx.beginPath(); ctx.moveTo(lx, topY);
-          ctx.lineTo(lx + Math.cos(beamAngle - 0.13) * beamLen, topY + Math.sin(beamAngle - 0.13) * beamLen);
-          ctx.lineTo(lx + Math.cos(beamAngle + 0.13) * beamLen, topY + Math.sin(beamAngle + 0.13) * beamLen);
+          ctx.lineTo(lx + Math.cos(beamAngle - 0.12) * beamLen, topY + Math.sin(beamAngle - 0.12) * beamLen);
+          ctx.lineTo(lx + Math.cos(beamAngle + 0.12) * beamLen, topY + Math.sin(beamAngle + 0.12) * beamLen);
           ctx.closePath(); ctx.fill();
-          // Tower Stripes
+          // Detailed Red-and-White Striped Lighthouse Tower with 3D Cylindrical Shading
           for (let s = 0; s < 5; s++) {
-            const y0 = baseY - (s / 5) * 130 * sc, y1 = baseY - ((s + 1) / 5) * 130 * sc;
-            const w0 = (26 - s * 2.4) * sc, w1 = (26 - (s + 1) * 2.4) * sc;
-            ctx.fillStyle = s % 2 === 0 ? "#e2e8f0" : "#dc2626";
+            const y0 = baseY - (s / 5) * 132 * sc, y1 = baseY - ((s + 1) / 5) * 132 * sc;
+            const w0 = (26 - s * 2.2) * sc, w1 = (26 - (s + 1) * 2.2) * sc;
+            const tg = ctx.createLinearGradient(lx - w0, 0, lx + w0, 0);
+            if (s % 2 === 0) { tg.addColorStop(0, "#f8fafc"); tg.addColorStop(0.65, "#cbd5e1"); tg.addColorStop(1, "#64748b"); }
+            else { tg.addColorStop(0, "#ef4444"); tg.addColorStop(0.65, "#b91c1c"); tg.addColorStop(1, "#7f1d1d"); }
+            ctx.fillStyle = tg;
             ctx.beginPath(); ctx.moveTo(lx - w0, y0); ctx.lineTo(lx + w0, y0); ctx.lineTo(lx + w1, y1); ctx.lineTo(lx - w1, y1); ctx.closePath(); ctx.fill();
           }
-          // Glowing Lantern Room + Dome Roof
-          radialBloom(ctx, lx, topY, 55 * sc, "rgba(254, 240, 138, 0.55)");
-          ctx.fillStyle = "#fef08a"; ctx.fillRect(lx - 11 * sc, topY - 12 * sc, 22 * sc, 20 * sc);
-          ctx.fillStyle = "#991b1b"; ctx.beginPath(); ctx.moveTo(lx - 15 * sc, topY - 12 * sc); ctx.lineTo(lx, topY - 28 * sc); ctx.lineTo(lx + 15 * sc, topY - 12 * sc); ctx.closePath(); ctx.fill();
+          // Warm Lit Lighthouse Windows + Balcony Gallery
+          ctx.fillStyle = "#fde047"; ctx.fillRect(lx - 3.5 * sc, baseY - 46 * sc, 7 * sc, 11 * sc); ctx.fillRect(lx - 3 * sc, baseY - 94 * sc, 6 * sc, 10 * sc);
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(lx - 19 * sc, topY + 6 * sc, 38 * sc, 6 * sc);
+          // Lantern Room + Glowing Fresnel Lens + Red Dome Roof
+          radialBloom(ctx, lx, topY - 2 * sc, 62 * sc, "rgba(254, 240, 138, 0.65)");
+          ctx.fillStyle = "#fef9c3"; ctx.fillRect(lx - 11 * sc, topY - 14 * sc, 22 * sc, 20 * sc);
+          ctx.fillStyle = "#991b1b"; ctx.beginPath(); ctx.moveTo(lx - 16 * sc, topY - 14 * sc); ctx.lineTo(lx, topY - 30 * sc); ctx.lineTo(lx + 16 * sc, topY - 14 * sc); ctx.closePath(); ctx.fill();
           ctx.restore();
           break;
         }
         case "sceneAutumnPark": {
-          // Autumn Park (Matching User Ref): Stone Wall Backdrop + Wooden Park Bench + 1 Large Maple Tree Beside Bench + Fallen Leaf Carpet
+          // Painterly Autumn Park: Golden Sunset Sky, Stone Park Wall, Warm Lamp Glow, Slatted Wooden Bench & Realistic Branching Maple Tree
           const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
           const groundY = H * 0.78;
           ctx.save();
-          // Soft stone garden wall silhouette in background
-          ctx.fillStyle = "rgba(40, 30, 24, 0.55)"; ctx.fillRect(0, H * 0.52, W, groundY - H * 0.52);
-          // Warm Fallen Autumn Leaf Carpet Ground
+          // Warm Autumn Golden-Hour Atmospheric Glow behind tree
+          radialBloom(ctx, W * 0.62, H * 0.42, 260 * sc, "rgba(251, 146, 60, 0.22)");
+          // Low Stone Park Wall & Balustrade
+          ctx.fillStyle = "#261712"; ctx.fillRect(0, groundY - 46 * sc, W, 46 * sc);
+          ctx.fillStyle = "#3b2319"; ctx.fillRect(0, groundY - 50 * sc, W, 6 * sc);
+          ctx.strokeStyle = "rgba(180, 120, 80, 0.14)"; ctx.lineWidth = 1;
+          for (let sx = 0; sx < W; sx += 44 * sc) { ctx.beginPath(); ctx.moveTo(sx, groundY - 44 * sc); ctx.lineTo(sx, groundY); ctx.stroke(); }
+          // Park Walkway & Warm Fallen Leaf Carpet
           const gg = ctx.createLinearGradient(0, groundY, 0, H);
-          gg.addColorStop(0, "#5c2612"); gg.addColorStop(0.5, "#3b170b"); gg.addColorStop(1, "#1e0c06");
+          gg.addColorStop(0, "#3b1c0e"); gg.addColorStop(1, "#1a0b05");
           ctx.fillStyle = gg; ctx.fillRect(0, groundY, W, H - groundY);
-          // 1 Large Sprawling Autumn Maple Tree Right Beside the Bench (Right Side)
-          const tx = W * 0.82, ty = groundY + 14 * sc;
-          ctx.fillStyle = "#2b160c";
-          ctx.beginPath(); ctx.moveTo(tx - 24 * sc, ty); ctx.quadraticCurveTo(tx - 16 * sc, ty - 140 * sc, tx - 38 * sc, ty - 230 * sc);
-          ctx.lineTo(tx + 24 * sc, ty - 230 * sc); ctx.quadraticCurveTo(tx + 14 * sc, ty - 130 * sc, tx + 28 * sc, ty); ctx.closePath(); ctx.fill();
-          // Layered Golden, Amber & Crimson Foliage Canopy Swaying Gently
-          const blobs = [[-75,-215,68,"#d97706"],[-15,-255,78,"#ea580c"],[55,-220,70,"#b91c1c"],[-115,-175,54,"#f59e0b"],[20,-185,62,"#dc2626"],[-45,-190,56,"#fbbf24"]];
-          for (let i = 0; i < blobs.length; i++) {
-            const [ox, oy, rr, col] = blobs[i];
-            const sw = Math.sin(t * 1.2 + i) * 4 * sc;
-            ctx.fillStyle = col; ctx.globalAlpha = 0.84;
-            ctx.beginPath(); ctx.arc(tx + ox * sc + sw, ty + oy * sc, rr * sc, 0, Math.PI * 2); ctx.fill();
+          // Scattered Fallen Maple Leaves on Ground
+          const leafCols = ["#dc2626", "#ea580c", "#f59e0b", "#b91c1c", "#fbbf24"];
+          for (let i = 0; i < 42; i++) {
+            const fx = ((i * 0.618033) % 1) * W, fy = groundY + 6 * sc + ((i * 37) % 100) * 0.01 * (H - groundY - 8 * sc);
+            ctx.fillStyle = leafCols[i % leafCols.length];
+            ctx.beginPath(); ctx.ellipse(fx, fy, (5 + (i % 4) * 1.8) * sc, (2.4 + (i % 2)) * sc, (i % 5) * 0.5, 0, Math.PI * 2); ctx.fill();
+          }
+          // Detailed Wooden Slatted Park Bench with Cast-Iron Legs (Center-Left)
+          const bx = W * 0.50, by = groundY + 4 * sc;
+          ctx.fillStyle = "rgba(0,0,0,0.38)"; ctx.beginPath(); ctx.ellipse(bx, by + 6 * sc, 72 * sc, 7 * sc, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#1c1917";
+          ctx.fillRect(bx - 56 * sc, by - 24 * sc, 6 * sc, 30 * sc); ctx.fillRect(bx + 50 * sc, by - 24 * sc, 6 * sc, 30 * sc);
+          ctx.fillRect(bx - 54 * sc, by - 52 * sc, 5 * sc, 30 * sc); ctx.fillRect(bx + 49 * sc, by - 52 * sc, 5 * sc, 30 * sc);
+          const slatCols = ["#b45309", "#c2410c", "#9a3412"];
+          for (let s = 0; s < 3; s++) {
+            ctx.fillStyle = slatCols[s]; ctx.fillRect(bx - 64 * sc, by - 50 * sc + s * 10 * sc, 128 * sc, 7 * sc);
+          }
+          ctx.fillStyle = "#d97706"; ctx.fillRect(bx - 68 * sc, by - 19 * sc, 136 * sc, 8 * sc);
+          // Realistic Gnarled Autumn Maple Tree Standing Beside Bench (Right)
+          const tx = W * 0.77;
+          ctx.fillStyle = "#23140d";
+          ctx.beginPath();
+          ctx.moveTo(tx - 24 * sc, groundY + 8 * sc);
+          ctx.quadraticCurveTo(tx - 15 * sc, groundY - 75 * sc, tx - 12 * sc, groundY - 148 * sc);
+          ctx.lineTo(tx + 12 * sc, groundY - 148 * sc);
+          ctx.quadraticCurveTo(tx + 17 * sc, groundY - 75 * sc, tx + 28 * sc, groundY + 8 * sc);
+          ctx.closePath(); ctx.fill();
+          // Forked Organic Tree Limbs reaching out into canopy
+          ctx.strokeStyle = "#2c1810"; ctx.lineCap = "round";
+          const limbs = [
+            [-6, -135, -72, -192, 9], [-4, -142, -32, -215, 7],
+            [4, -140, 38, -212, 7.5], [8, -132, 76, -182, 8],
+            [-42, -168, -94, -172, 4.5], [40, -165, 92, -158, 4.5]
+          ];
+          for (const [x1, y1, x2, y2, lw] of limbs) {
+            ctx.lineWidth = lw * sc;
+            ctx.beginPath(); ctx.moveTo(tx + x1 * sc, groundY + y1 * sc); ctx.quadraticCurveTo(tx + (x1 + x2) * 0.45 * sc, groundY + (y1 + y2) * 0.52 * sc, tx + x2 * sc, groundY + y2 * sc); ctx.stroke();
+          }
+          // Multi-layered Textured Autumn Foliage Clusters (48 organic small leaf puffs — ZERO cartoonish big circles!)
+          const canopyPalette = ["#7f1d1d", "#991b1b", "#b91c1c", "#c2410c", "#ea580c", "#d97706", "#f59e0b", "#fbbf24"];
+          const sway = Math.sin(t * 0.9) * 3.5 * sc;
+          for (let i = 0; i < 48; i++) {
+            const ang = (i * 2.39996); // golden angle organic phyllotaxis distribution
+            const rad = Math.sqrt(i / 48) * 112 * sc;
+            const lx = tx + Math.cos(ang) * rad * 1.18 + sway * (0.5 + (i % 3) * 0.25);
+            const ly = groundY - 196 * sc + Math.sin(ang) * rad * 0.72;
+            const rx = (18 + (i % 5) * 4.5) * sc, ry = (11 + (i % 4) * 3.2) * sc;
+            ctx.fillStyle = canopyPalette[Math.min(canopyPalette.length - 1, Math.floor((1 - (ly - (groundY - 285 * sc)) / (175 * sc)) * canopyPalette.length))];
+            ctx.globalAlpha = 0.86;
+            ctx.beginPath(); ctx.ellipse(lx, ly, rx, ry, ang * 0.3, 0, Math.PI * 2); ctx.fill();
           }
           ctx.globalAlpha = 1;
-          // Wooden Park Bench Right Beside the Big Tree!
-          const bx = W * 0.56, by = groundY + 8 * sc, bw = 152 * sc;
-          ctx.fillStyle = "#1e293b";
-          ctx.fillRect(bx - bw * 0.44, by - 44 * sc, 6 * sc, 52 * sc);
-          ctx.fillRect(bx + bw * 0.40, by - 44 * sc, 6 * sc, 52 * sc);
-          ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#451a03"; ctx.lineWidth = 1.4;
-          for (let slat = 0; slat < 4; slat++) {
-            const sy = by - (44 - slat * 9) * sc;
-            ctx.fillRect(bx - bw * 0.5, sy, bw, 7 * sc); ctx.strokeRect(bx - bw * 0.5, sy, bw, 7 * sc);
+          ctx.restore();
+          break;
+        }
+        case "sceneHalloween": {
+          // Rich Halloween Night Scene (NO lightning): Harvest Blood Moon, Haunted Castle, Spooky Tree + Spider Web, Glowing Carved Pumpkins, Ghost, Bats & Flying Witch
+          const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
+          const groundY = H * 0.80;
+          ctx.save();
+          // Huge Glowing Harvest Orange Moon
+          const mx = W * 0.72, my = H * 0.28, mr = 64 * sc;
+          radialBloom(ctx, mx, my, mr * 2.8, "rgba(249, 115, 22, 0.28)");
+          const mg = ctx.createRadialGradient(mx - mr * 0.2, my - mr * 0.2, mr * 0.1, mx, my, mr);
+          mg.addColorStop(0, "#fef08a"); mg.addColorStop(0.55, "#fb923c"); mg.addColorStop(1, "#c2410c");
+          ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+          // Witch on Broomstick Gliding Across the Moon!
+          const wx = mx + Math.sin(t * 0.65) * 120 * sc, wy = my - 10 * sc + Math.cos(t * 1.1) * 14 * sc;
+          ctx.fillStyle = "#09040f";
+          ctx.beginPath(); ctx.moveTo(wx - 28 * sc, wy + 5 * sc); ctx.lineTo(wx + 24 * sc, wy - 2 * sc); ctx.lineTo(wx + 26 * sc, wy + 2 * sc); ctx.lineTo(wx - 28 * sc, wy + 8 * sc); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(wx - 26 * sc, wy + 6 * sc); ctx.lineTo(wx - 38 * sc, wy + 1 * sc); ctx.lineTo(wx - 36 * sc, wy + 12 * sc); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(wx - 6 * sc, wy + 2 * sc); ctx.lineTo(wx + 4 * sc, wy - 14 * sc); ctx.lineTo(wx + 10 * sc, wy + 1 * sc); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(wx - 4 * sc, wy - 13 * sc); ctx.lineTo(wx + 12 * sc, wy - 13 * sc); ctx.lineTo(wx + 5 * sc, wy - 27 * sc); ctx.closePath(); ctx.fill();
+          // Distant Spooky Hill & Haunted Castle Silhouette
+          ctx.fillStyle = "#0b0614";
+          ctx.beginPath(); ctx.moveTo(0, H); ctx.quadraticCurveTo(W * 0.25, groundY - 30 * sc, W * 0.52, groundY); ctx.quadraticCurveTo(W * 0.78, groundY - 40 * sc, W, groundY - 12 * sc); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+          const cx = W * 0.84, cy = groundY - 26 * sc;
+          ctx.fillRect(cx - 34 * sc, cy - 58 * sc, 68 * sc, 62 * sc);
+          ctx.fillRect(cx - 48 * sc, cy - 84 * sc, 20 * sc, 88 * sc);
+          ctx.fillRect(cx + 28 * sc, cy - 92 * sc, 22 * sc, 96 * sc);
+          ctx.beginPath(); ctx.moveTo(cx - 52 * sc, cy - 84 * sc); ctx.lineTo(cx - 38 * sc, cy - 116 * sc); ctx.lineTo(cx - 24 * sc, cy - 84 * sc); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(cx + 24 * sc, cy - 92 * sc); ctx.lineTo(cx + 39 * sc, cy - 128 * sc); ctx.lineTo(cx + 54 * sc, cy - 92 * sc); ctx.fill();
+          ctx.fillStyle = "#facc15"; ctx.fillRect(cx - 42 * sc, cy - 68 * sc, 6 * sc, 10 * sc); ctx.fillRect(cx + 36 * sc, cy - 72 * sc, 6 * sc, 10 * sc); ctx.fillRect(cx - 6 * sc, cy - 38 * sc, 12 * sc, 16 * sc);
+          // Hanging Spider Web + Bobbing Spider on Top-Left
+          ctx.strokeStyle = "rgba(226, 232, 240, 0.22)"; ctx.lineWidth = 1.1;
+          for (let a = 0; a <= 5; a++) { const ang = (a / 5) * Math.PI * 0.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * 125 * sc, Math.sin(ang) * 125 * sc); ctx.stroke(); }
+          for (let r = 28; r <= 112; r += 28) { ctx.beginPath(); ctx.arc(0, 0, r * sc, 0, Math.PI * 0.5); ctx.stroke(); }
+          const spY = 74 * sc + Math.sin(t * 2.1) * 16 * sc, spX = 86 * sc;
+          ctx.strokeStyle = "rgba(226,232,240,0.4)"; ctx.beginPath(); ctx.moveTo(spX, 0); ctx.lineTo(spX, spY); ctx.stroke();
+          ctx.fillStyle = "#09040f"; ctx.beginPath(); ctx.arc(spX, spY, 7 * sc, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#1e1b4b"; ctx.lineWidth = 1.6 * sc;
+          for (let l = -1; l <= 1; l += 2) for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(spX, spY); ctx.lineTo(spX + l * 14 * sc, spY + k * 7 * sc); ctx.stroke(); }
+          // Friendly Spooky Translucent Floating Ghost
+          const gx = W * 0.22 + Math.sin(t * 0.9) * 24 * sc, gy = H * 0.44 + Math.cos(t * 1.5) * 14 * sc;
+          ctx.fillStyle = "rgba(241, 245, 249, 0.72)";
+          ctx.beginPath(); ctx.arc(gx, gy, 18 * sc, Math.PI, 0); ctx.lineTo(gx + 18 * sc, gy + 28 * sc); ctx.quadraticCurveTo(gx + 9 * sc, gy + 20 * sc, gx, gy + 28 * sc); ctx.quadraticCurveTo(gx - 9 * sc, gy + 20 * sc, gx - 18 * sc, gy + 28 * sc); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#09040f"; ctx.beginPath(); ctx.arc(gx - 6 * sc, gy - 2 * sc, 2.8 * sc, 0, Math.PI * 2); ctx.arc(gx + 6 * sc, gy - 2 * sc, 2.8 * sc, 0, Math.PI * 2); ctx.fill();
+          // 3 Glowing Carved Jack-o'-Lantern Pumpkins in Foreground
+          function drawPumpkin(px, py, pr) {
+            const flicker = 0.78 + 0.22 * Math.sin(t * 9 + px);
+            radialBloom(ctx, px, py, pr * 2.2, `rgba(251, 146, 60, ${(0.24 * flicker).toFixed(2)})`);
+            ctx.fillStyle = "#166534"; ctx.fillRect(px - pr * 0.14, py - pr * 1.12, pr * 0.28, pr * 0.34);
+            ctx.fillStyle = "#c2410c"; ctx.beginPath(); ctx.ellipse(px - pr * 0.42, py, pr * 0.56, pr * 0.82, 0, 0, Math.PI * 2); ctx.ellipse(px + pr * 0.42, py, pr * 0.56, pr * 0.82, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ea580c"; ctx.beginPath(); ctx.ellipse(px, py, pr * 0.62, pr * 0.86, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = `rgba(254, 240, 138, ${flicker.toFixed(2)})`;
+            ctx.beginPath(); ctx.moveTo(px - pr * 0.42, py - pr * 0.12); ctx.lineTo(px - pr * 0.18, py - pr * 0.36); ctx.lineTo(px - pr * 0.08, py - pr * 0.12); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(px + pr * 0.42, py - pr * 0.12); ctx.lineTo(px + pr * 0.18, py - pr * 0.36); ctx.lineTo(px + pr * 0.08, py - pr * 0.12); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(px - pr * 0.44, py + pr * 0.16); ctx.lineTo(px - pr * 0.22, py + pr * 0.36); ctx.lineTo(px, py + pr * 0.22); ctx.lineTo(px + pr * 0.22, py + pr * 0.36); ctx.lineTo(px + pr * 0.44, py + pr * 0.16); ctx.lineTo(px + pr * 0.24, py + pr * 0.48); ctx.lineTo(px - pr * 0.24, py + pr * 0.48); ctx.closePath(); ctx.fill();
           }
-          ctx.fillStyle = "#92400e"; ctx.fillRect(bx - bw * 0.52, by - 6 * sc, bw * 1.04, 8 * sc);
+          drawPumpkin(W * 0.64, groundY + 12 * sc, 28 * sc);
+          drawPumpkin(W * 0.74, groundY + 18 * sc, 20 * sc);
+          drawPumpkin(W * 0.16, groundY + 16 * sc, 22 * sc);
+          // Swooping Bats
+          ctx.fillStyle = "#09040f";
+          for (let b = 0; b < 5; b++) {
+            const bx = ((W * (0.35 + b * 0.11) + t * (26 + b * 5)) % (W + 40)) - 20;
+            const by = H * (0.20 + (b % 3) * 0.09) + Math.sin(t * 3 + b) * 10 * sc;
+            const wing = Math.sin(t * 10 + b * 2) * 6 * sc;
+            ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx - 8 * sc, by - 8 * sc + wing, bx - 14 * sc, by + wing); ctx.lineTo(bx - 5 * sc, by + 3 * sc); ctx.lineTo(bx, by + 1 * sc); ctx.lineTo(bx + 5 * sc, by + 3 * sc); ctx.lineTo(bx + 14 * sc, by + wing); ctx.quadraticCurveTo(bx + 8 * sc, by - 8 * sc + wing, bx, by); ctx.fill();
+          }
+          ctx.restore();
+          break;
+        }
+        case "sceneRainyCafe": {
+          // Cozy Rainy Night Cafe: Striped Warm Awning, Hanging Pendant Lamp, City Bokeh Outside, Wooden Counter & 2 Steaming Hot Coffee Cups
+          const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
+          const deskY = H * 0.78;
+          ctx.save();
+          // Out-of-focus Warm City Street Bokeh Lights Through Rainy Window
+          const bokehs = [[0.14,0.44,24,"rgba(251,191,36,0.18)"],[0.24,0.52,18,"rgba(248,113,113,0.16)"],[0.36,0.46,28,"rgba(56,189,248,0.14)"],[0.54,0.48,22,"rgba(251,146,60,0.18)"],[0.86,0.45,26,"rgba(253,224,71,0.16)"]];
+          for (const [bx, by, br, col] of bokehs) {
+            radialBloom(ctx, W * bx, H * by, br * 2.2 * sc, col);
+          }
+          // Striped Cafe Awning Along Top Edge
+          const awH = 38 * sc, stripes = 14, sw = W / stripes;
+          for (let i = 0; i < stripes; i++) {
+            ctx.fillStyle = i % 2 === 0 ? "#451a03" : "#78350f";
+            ctx.fillRect(i * sw, 0, sw + 1, awH);
+            ctx.beginPath(); ctx.arc((i + 0.5) * sw, awH, sw * 0.5, 0, Math.PI); ctx.fill();
+          }
+          // Warm Hanging Cafe Pendant Lamp (Right)
+          const lampX = W * 0.78, lampY = H * 0.26;
+          ctx.strokeStyle = "#292524"; ctx.lineWidth = 2.4 * sc;
+          ctx.beginPath(); ctx.moveTo(lampX, awH); ctx.lineTo(lampX, lampY); ctx.stroke();
+          // Warm Light Cone Shining Down on Coffee Cups
+          const cone = ctx.createRadialGradient(lampX, lampY + 18 * sc, 10 * sc, lampX, deskY, 220 * sc);
+          cone.addColorStop(0, "rgba(254, 240, 138, 0.36)"); cone.addColorStop(0.55, "rgba(245, 158, 11, 0.12)"); cone.addColorStop(1, "rgba(245, 158, 11, 0)");
+          ctx.fillStyle = cone;
+          ctx.beginPath(); ctx.moveTo(lampX - 18 * sc, lampY + 10 * sc); ctx.lineTo(lampX + 18 * sc, lampY + 10 * sc); ctx.lineTo(lampX + 145 * sc, deskY + 20 * sc); ctx.lineTo(lampX - 145 * sc, deskY + 20 * sc); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#1c1917"; ctx.beginPath(); ctx.moveTo(lampX - 28 * sc, lampY + 12 * sc); ctx.quadraticCurveTo(lampX, lampY - 14 * sc, lampX + 28 * sc, lampY + 12 * sc); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(lampX, lampY + 12 * sc, 7 * sc, 0, Math.PI); ctx.fill();
+          // Warm Wooden Cafe Counter Table
+          const wood = ctx.createLinearGradient(0, deskY, 0, H);
+          wood.addColorStop(0, "#451a03"); wood.addColorStop(0.25, "#2d1204"); wood.addColorStop(1, "#180a02");
+          ctx.fillStyle = wood; ctx.fillRect(0, deskY, W, H - deskY);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.20)"; ctx.fillRect(0, deskY, W, 2.5 * sc);
+          // Prominent Steaming Ceramic Coffee Cup #1 (Main Hero Cup on Right) + Cup #2 (Smaller Espresso Cup beside it)
+          function drawCoffeeCup(cx, cy, r) {
+            // Saucer
+            ctx.fillStyle = "#e7e5e4"; ctx.beginPath(); ctx.ellipse(cx, cy + 4 * sc, r * 1.45, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+            // Handle
+            ctx.strokeStyle = "#f5f5f4"; ctx.lineWidth = 4.2 * sc;
+            ctx.beginPath(); ctx.arc(cx + r * 0.92, cy - r * 0.56, r * 0.38, -Math.PI * 0.45, Math.PI * 0.48); ctx.stroke();
+            // Cup Body
+            const cg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy);
+            cg.addColorStop(0, "#fafaf9"); cg.addColorStop(0.7, "#d6d3d1"); cg.addColorStop(1, "#a8a29e");
+            ctx.fillStyle = cg;
+            ctx.beginPath(); ctx.moveTo(cx - r, cy - r * 1.05); ctx.lineTo(cx + r, cy - r * 1.05); ctx.quadraticCurveTo(cx + r * 0.85, cy + 4 * sc, cx, cy + 4 * sc); ctx.quadraticCurveTo(cx - r * 0.85, cy + 4 * sc, cx - r, cy - r * 1.05); ctx.closePath(); ctx.fill();
+            // Rich Espresso Top Rim
+            ctx.fillStyle = "#451a03"; ctx.beginPath(); ctx.ellipse(cx, cy - r * 1.05, r * 0.96, r * 0.24, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.ellipse(cx, cy - r * 1.05, r * 0.52, r * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+            // Animated Rising Steam Curls!
+            for (let s = 0; s < 3; s++) {
+              const p = (t * 0.45 + s * 0.33) % 1;
+              const sx = cx + (s - 1) * r * 0.42 + Math.sin(t * 2.2 + s * 2) * 8 * sc;
+              const sy = cy - r * 1.25 - p * 68 * sc;
+              ctx.strokeStyle = `rgba(255, 251, 235, ${((1 - p) * 0.48).toFixed(2)})`;
+              ctx.lineWidth = (2.2 + p * 2.4) * sc; ctx.lineCap = "round";
+              ctx.beginPath(); ctx.moveTo(sx, sy + 14 * sc); ctx.quadraticCurveTo(sx + 8 * sc, sy + 6 * sc, sx - 4 * sc, sy - 6 * sc); ctx.stroke();
+            }
+          }
+          drawCoffeeCup(W * 0.76, deskY + 4 * sc, 28 * sc);
+          drawCoffeeCup(W * 0.86, deskY + 8 * sc, 19 * sc);
+          ctx.restore();
+          break;
+        }
+        case "sceneGamingRgb": {
+          // Rich Neon Gaming RGB Scene: Ambient RGB Wall Lightbar, Detailed Gamepad Controller, Gaming Headset, Mechanical Keys & Floating Symbols
+          const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
+          ctx.save();
+          // Sweeping Dual RGB Backlight Glow
+          const hueShift = (t * 36) % 360;
+          radialBloom(ctx, W * 0.22, H * 0.32, 240 * sc, `hsla(${hueShift}, 92%, 58%, 0.18)`);
+          radialBloom(ctx, W * 0.78, H * 0.52, 260 * sc, `hsla(${(hueShift + 140) % 360}, 92%, 58%, 0.20)`);
+          // Neon Circuit Grid Traces on Background
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.14)"; ctx.lineWidth = 1.4 * sc;
+          for (let i = 0; i < 6; i++) {
+            const y = H * (0.15 + i * 0.14);
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W * 0.18, y); ctx.lineTo(W * 0.24, y + 18 * sc); ctx.lineTo(W * 0.42, y + 18 * sc); ctx.stroke();
+          }
+          // Hero Neon Gamepad Controller (Right-Center)
+          const gx = W * 0.76, gy = H * 0.50 + Math.sin(t * 1.6) * 6 * sc;
+          ctx.save(); ctx.translate(gx, gy); ctx.rotate(-0.08);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.88)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.6 * sc;
+          ctx.beginPath();
+          ctx.moveTo(-64 * sc, -26 * sc); ctx.lineTo(64 * sc, -26 * sc);
+          ctx.quadraticCurveTo(96 * sc, -24 * sc, 102 * sc, 34 * sc);
+          ctx.quadraticCurveTo(100 * sc, 62 * sc, 76 * sc, 56 * sc);
+          ctx.lineTo(44 * sc, 24 * sc); ctx.lineTo(-44 * sc, 24 * sc);
+          ctx.lineTo(-76 * sc, 56 * sc); ctx.quadraticCurveTo(-100 * sc, 62 * sc, -102 * sc, 34 * sc);
+          ctx.quadraticCurveTo(-96 * sc, -24 * sc, -64 * sc, -26 * sc); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // RGB Touchpad Bar
+          ctx.fillStyle = `hsla(${(hueShift + 180) % 360}, 95%, 62%, 0.85)`; ctx.fillRect(-26 * sc, -20 * sc, 52 * sc, 16 * sc);
+          // D-Pad (Left)
+          ctx.fillStyle = "#e2e8f0"; ctx.fillRect(-62 * sc, -4 * sc, 24 * sc, 7 * sc); ctx.fillRect(-53.5 * sc, -12.5 * sc, 7 * sc, 24 * sc);
+          // Dual Analog Sticks
+          ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2 * sc;
+          ctx.beginPath(); ctx.arc(-28 * sc, 14 * sc, 11 * sc, 0, Math.PI * 2); ctx.arc(28 * sc, 14 * sc, 11 * sc, 0, Math.PI * 2); ctx.stroke();
+          // 4 Glowing Colored Action Buttons (Triangle, Circle, Cross, Square)
+          const btns = [[54,-12,"#22c55e"],[66,0,"#ef4444"],[54,12,"#38bdf8"],[42,0,"#ec4899"]];
+          for (const [bx, by, col] of btns) {
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(bx * sc, by * sc, 4.6 * sc, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+          // Neon Gaming Headset Silhouette (Top-Left)
+          const hx = W * 0.20, hy = H * 0.34 + Math.cos(t * 1.4) * 5 * sc;
+          ctx.strokeStyle = "#ec4899"; ctx.lineWidth = 3.2 * sc;
+          ctx.beginPath(); ctx.arc(hx, hy, 34 * sc, Math.PI, 0); ctx.stroke();
+          ctx.fillStyle = "#1e1b4b"; ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2.2 * sc;
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(hx - 42 * sc, hy - 4 * sc, 16 * sc, 30 * sc, 6 * sc) : ctx.rect(hx - 42 * sc, hy - 4 * sc, 16 * sc, 30 * sc); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect ? ctx.roundRect(hx + 26 * sc, hy - 4 * sc, 16 * sc, 30 * sc, 6 * sc) : ctx.rect(hx + 26 * sc, hy - 4 * sc, 16 * sc, 30 * sc); ctx.fill(); ctx.stroke();
+          // Floating Neon Geometric Gaming Symbols (△ ○ × □)
+          const syms = [
+            { x: 0.14, y: 0.70, k: 0, c: "#22c55e" }, { x: 0.32, y: 0.22, k: 1, c: "#ef4444" },
+            { x: 0.56, y: 0.24, k: 2, c: "#38bdf8" }, { x: 0.62, y: 0.78, k: 3, c: "#ec4899" },
+            { x: 0.88, y: 0.22, k: 0, c: "#a855f7" }, { x: 0.88, y: 0.80, k: 1, c: "#facc15" }
+          ];
+          for (let i = 0; i < syms.length; i++) {
+            const s = syms[i], sx = W * s.x, sy = H * s.y + Math.sin(t * 1.8 + i) * 9 * sc, r = 11 * sc;
+            ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.4 + i);
+            ctx.strokeStyle = s.c; ctx.lineWidth = 2.2 * sc;
+            if (s.k === 0) { ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r, r * 0.8); ctx.lineTo(-r, r * 0.8); ctx.closePath(); ctx.stroke(); }
+            else if (s.k === 1) { ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2); ctx.stroke(); }
+            else if (s.k === 2) { ctx.beginPath(); ctx.moveTo(-r * 0.7, -r * 0.7); ctx.lineTo(r * 0.7, r * 0.7); ctx.moveTo(r * 0.7, -r * 0.7); ctx.lineTo(-r * 0.7, r * 0.7); ctx.stroke(); }
+            else { ctx.strokeRect(-r * 0.75, -r * 0.75, r * 1.5, r * 1.5); }
+            ctx.restore();
+          }
+          // Glowing RGB Desk Strip along Bottom
+          const rgbBar = ctx.createLinearGradient(0, H, W, H);
+          rgbBar.addColorStop(0, `hsla(${hueShift}, 95%, 60%, 0.85)`);
+          rgbBar.addColorStop(0.5, `hsla(${(hueShift + 120) % 360}, 95%, 60%, 0.85)`);
+          rgbBar.addColorStop(1, `hsla(${(hueShift + 240) % 360}, 95%, 60%, 0.85)`);
+          ctx.fillStyle = rgbBar; ctx.fillRect(0, H - 4 * sc, W, 4 * sc);
+          ctx.restore();
+          break;
+        }
+        case "sceneMidAutumn": {
+          // Mid-Autumn Festival: Huge Golden Full Moon, Glowing Star Lantern (Đèn Ông Sao), Red Silk Lanterns & Floating Sky Lanterns
+          const sc = Math.max(0.45, Math.min(1.25, minDim / 680));
+          ctx.save();
+          // Golden Full Moon
+          const mx = W * 0.76, my = H * 0.28, mr = 66 * sc;
+          radialBloom(ctx, mx, my, mr * 2.8, "rgba(250, 204, 21, 0.28)");
+          ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+          // Glowing Hanging Star Lantern (Đèn Ông Sao) on Right-Lower
+          const sx = W * 0.82 + Math.sin(t * 1.3) * 6 * sc, sy = H * 0.62;
+          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.6 * sc;
+          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, sy - 34 * sc); ctx.stroke();
+          radialBloom(ctx, sx, sy, 62 * sc, "rgba(239, 68, 68, 0.34)");
+          ctx.fillStyle = "#dc2626"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.4 * sc;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 === 0 ? 34 * sc : 14 * sc;
+            i === 0 ? ctx.moveTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr) : ctx.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Hanging Red-Gold Silk Lanterns on Top-Left
+          const lants = [[0.14, 0.24, 20], [0.24, 0.32, 16]];
+          for (let i = 0; i < lants.length; i++) {
+            const lx = W * lants[i][0] + Math.sin(t * 1.4 + i) * 5 * sc, ly = H * lants[i][1], lr = lants[i][2] * sc;
+            ctx.strokeStyle = "#facc15"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, ly - lr); ctx.stroke();
+            radialBloom(ctx, lx, ly, lr * 2.4, "rgba(249, 115, 22, 0.32)");
+            ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.ellipse(lx, ly, lr * 0.85, lr, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#facc15"; ctx.fillRect(lx - lr * 0.35, ly - lr - 3 * sc, lr * 0.7, 5 * sc); ctx.fillRect(lx - lr * 0.35, ly + lr - 2 * sc, lr * 0.7, 5 * sc);
+          }
+          // Rising Warm Floating Sky Lanterns (Đèn Trời)
+          for (let k = 0; k < 10; k++) {
+            const life = (t * (0.04 + (k % 3) * 0.015) + k * 0.11) % 1;
+            const kx = ((k * 0.17 + 0.08) % 0.88) * W + Math.sin(t * 1.1 + k) * 14 * sc;
+            const ky = H * (1.05 - life * 1.15);
+            const kr = (6 + (k % 3) * 3) * sc;
+            radialBloom(ctx, kx, ky, kr * 2.8, "rgba(251, 146, 60, 0.28)");
+            ctx.fillStyle = "#fb923c"; ctx.fillRect(kx - kr * 0.65, ky - kr, kr * 1.3, kr * 1.6);
+            ctx.fillStyle = "#fef08a"; ctx.fillRect(kx - kr * 0.35, ky + kr * 0.1, kr * 0.7, kr * 0.5);
+          }
           ctx.restore();
           break;
         }

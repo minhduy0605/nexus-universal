@@ -30,10 +30,6 @@
       "type": "sceneHalloween"
     },
     {
-      "type": "lightning",
-      "color": "#a855f7"
-    },
-    {
       "type": "sparks",
       "count": 20,
       "color": "#fb923c"
