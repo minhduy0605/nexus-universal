@@ -5,7 +5,7 @@
 **Liquid Glass AI HUD & 60FPS Live Canvas Extension cho Gemini, ChatGPT & Claude**
 
 [![Tải Extension v1.7.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.7.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
-[![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(54_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
+[![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(30+_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
 
 ![Version](https://img.shields.io/badge/version-1.7.0-3b82f6?style=flat-square)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square)
