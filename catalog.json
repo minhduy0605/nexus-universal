@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "hubUrl": "https://minhduy0605.github.io/nexus-universal/",
   "rendererUrl": "https://minhduy0605.github.io/ev-universal-ai-hud/renderer.html",
   "userscriptUrl": "https://raw.githubusercontent.com/minhduy0605/ev-universal-ai-hud/main/ev_universal_ai_hud.user.js",
@@ -270,38 +270,48 @@
     },
     {
       "id": "SAKURA-3D",
-      "name": "Sakura Dusk",
-      "origin": "Spring Dusk",
+      "name": "Hoa Anh Đào Nhật",
+      "origin": "Sakura Twilight",
       "category": "art",
       "accentColor": "#fb7185",
       "accentRgb": "251, 113, 133",
       "secondaryColor": "#fda4af",
-      "description": "Hoàng hôn tím hồng lãng mạn với cành đào ven góc và cánh hoa xoay 3D mượt mà.",
+      "description": "Cành anh đào Nhật nở rộ hoa 5 cánh khía đặc trưng dưới ánh trăng hoàng hôn tím cùng cánh hoa bay xoay 3D.",
       "file": "themes/SAKURA-3D.json"
     },
     {
       "id": "SPRING-BLOSSOM",
-      "name": "Xuân Đào Nở",
-      "origin": "Mùa Xuân",
+      "name": "Xuân & Tết Việt",
+      "origin": "Xuân Tết Cổ Truyền",
       "category": "lifestyle",
-      "accentColor": "#fb7185",
-      "accentRgb": "251, 113, 133",
-      "secondaryColor": "#fde047",
-      "description": "Cành đào xuân nở rộ trong nắng sớm nhẹ nhàng, cánh hoa hồng phớt bay cùng đom đóm đầu mùa.",
+      "accentColor": "#facc15",
+      "accentRgb": "250, 204, 21",
+      "secondaryColor": "#f472b6",
+      "description": "Không khí Xuân Tết Việt hội tụ cả hoa mai vàng, hoa đào hồng, đèn lồng đỏ đung đưa và cánh hoa bay lấp lánh.",
       "file": "themes/SPRING-BLOSSOM.json",
       "desc": "Sắc xuân dịu nhẹ với cành anh đào, cánh hoa hồng bay trong gió và đàn bướm nhỏ vỗ cánh phát sáng."
     },
     {
       "id": "SUMMER-OCEAN",
-      "name": "Hè Biển Đêm",
-      "origin": "Mùa Hè",
+      "name": "Bãi Biển Hè",
+      "origin": "Mùa Hè Nhiệt Đới",
       "category": "lifestyle",
-      "accentColor": "#06b6d4",
-      "accentRgb": "6, 182, 212",
-      "secondaryColor": "#38bdf8",
-      "description": "Đêm hè đại dương phát quang với sứa biển trôi lơ lửng, bầu trời sao và tia sáng lam mát dịu.",
+      "accentColor": "#38bdf8",
+      "accentRgb": "56, 189, 248",
+      "secondaryColor": "#facc15",
+      "description": "Bãi biển mùa hè nhiệt đới với hàng dừa xanh đung đưa bên bãi cát vàng và từng đợt sóng biển trắng xô bờ.",
       "file": "themes/SUMMER-OCEAN.json",
       "desc": "Biển đêm mùa hè xanh ngọc với sóng biển nhấp nhô, bóng cây dừa ven bờ và sứa phát quang lơ lửng."
+    },
+    {
+      "id": "LIGHTHOUSE-NIGHT",
+      "name": "Đèn Biển Đêm",
+      "origin": "Hải Đăng Biển Đêm",
+      "category": "lifestyle",
+      "accentColor": "#facc15",
+      "accentRgb": "250, 204, 21",
+      "secondaryColor": "#38bdf8",
+      "description": "Ngọn hải đăng trên mỏm đá tảng quét luồng đèn pha rực sáng qua bầu trời đêm sao, sóng biển lấp lánh và tàu chạy ngoài chân trời."
     },
     {
       "id": "AUTUMN-MAPLE",
@@ -311,7 +321,7 @@
       "accentColor": "#f97316",
       "accentRgb": "249, 115, 22",
       "secondaryColor": "#facc15",
-      "description": "Rừng thu chiều tà ấm áp với lá phong đỏ cam vàng rơi chậm và ánh nắng xiên xuyên kẽ cây.",
+      "description": "Công viên mùa thu lãng mạn với ghế băng gỗ đặt cạnh cây phong tán lớn và thảm lá vàng đỏ rơi xoay 60fps.",
       "file": "themes/AUTUMN-MAPLE.json",
       "desc": "Rừng thu ấm áp với lá phong đỏ cam 5 thùy xoay rơi theo gió cùng tia nắng chiều xuyên nhẹ."
     },
@@ -335,21 +345,9 @@
       "accentColor": "#ef4444",
       "accentRgb": "239, 68, 68",
       "secondaryColor": "#22c55e",
-      "description": "Cây thông Noel phát sáng góc phải kèm sao vàng, đèn nháy, hộp quà, bông tuyết 6 cánh rơi và tuyết bám trên mép khung chat.",
+      "description": "Đêm Giáng Sinh ấm áp với sàn tuyết trắng, cây thông nhiều tầng, hộp quà dưới gốc, ông già Noel cưỡi tuần lộc bay qua trăng và tuyết rơi.",
       "file": "themes/NOEL-NIGHT.json",
       "desc": "Hình nền vẽ tay cây thông Giáng Sinh tối OLED chuẩn điện ảnh, kết hợp bông tuyết pha lê rơi 60fps và tuyết bám khung nhập."
-    },
-    {
-      "id": "TET-HOA-MAI",
-      "name": "Tết Hoa Mai Vàng",
-      "origin": "Tết Nguyên Đán",
-      "category": "lifestyle",
-      "accentColor": "#facc15",
-      "accentRgb": "250, 204, 21",
-      "secondaryColor": "#ef4444",
-      "description": "Cặp đèn lồng đỏ treo góc phải đung đưa cùng cành mai, cánh hoa mai vàng rơi và kim tuyến cát tường ngày Tết.",
-      "file": "themes/TET-HOA-MAI.json",
-      "desc": "Hình nền cành hoa mai vàng 5 cánh và đèn lồng lụa đỏ chuẩn điện ảnh tối OLED kết hợp cánh hoa mai vàng rơi nhẹ 60fps."
     },
     {
       "id": "MID-AUTUMN",
@@ -400,7 +398,7 @@
       "accentColor": "#38bdf8",
       "accentRgb": "56, 189, 248",
       "secondaryColor": "#facc15",
-      "description": "Nền gạch Rubik 3D tối chuẩn OLED không icon rối mắt, từng ô vuông và đường vân khối Rubik nổi rõ ràng kèm hiệu ứng sáng chuyển động.",
+      "description": "Khối Rubik 3x3 3D cỡ lớn tự động xoay tầng 90 độ mượt mà chuẩn speedcubing, 6 màu sắc nét nổi rõ rãnh đen.",
       "file": "themes/RUBIK-CUBE.json",
       "desc": "Khối Rubik 3x3 nổi 3D đủ 6 màu sắc nét cùng các công thức giải khối lập phương bay lơ lửng."
     },
@@ -412,7 +410,7 @@
       "accentColor": "#c084fc",
       "accentRgb": "192, 132, 252",
       "secondaryColor": "#fbbf24",
-      "description": "Góc học đêm cực chill với ly cà phê bốc khói, nốt nhạc lofi trôi nhẹ, mưa ngoài cửa sổ và hạt phim êm mắt.",
+      "description": "Góc học tập lofi ấm cúng không mưa với bàn gỗ, đèn bàn tỏa ánh vàng ấm, chồng sách vở đang mở và ống bút.",
       "file": "themes/LOFI-STUDY.json",
       "desc": "Góc học tập Lofi ấm áp với đèn treo Edison, chồng sách, ly cà phê bốc khói, nốt nhạc và mưa nhẹ ngoài cửa sổ."
     },
@@ -427,18 +425,6 @@
       "description": "Phong cách Gaming RGB 2D với full bộ icon neon tay cầm, tai nghe, bàn phím cơ, chuột, cúp và viền đèn LED chuyển động.",
       "file": "themes/GAMING-RGB.json",
       "desc": "Góc Gaming với biểu tượng tay cầm phát sáng và dải đèn LED RGB đổi màu mượt dọc cạnh dưới màn hình."
-    },
-    {
-      "id": "ESPORTS-GRID",
-      "name": "Esports Tactical",
-      "origin": "Competitive HUD",
-      "category": "lifestyle",
-      "accentColor": "#ef4444",
-      "accentRgb": "239, 68, 68",
-      "secondaryColor": "#38bdf8",
-      "description": "Đấu trường Esports tốc độ cao với lưới Synthwave 3D, tâm ngắm HUD chiến thuật và sóng xung kích đỏ điện.",
-      "file": "themes/ESPORTS-GRID.json",
-      "desc": "Đấu trường Esports với cúp vô địch vàng, song kiếm năng lượng đỏ và lưới sàn Synthwave."
     },
     {
       "id": "RAINY-CAFE",
@@ -472,7 +458,7 @@
       "accentColor": "#2dd4bf",
       "accentRgb": "45, 212, 191",
       "secondaryColor": "#38bdf8",
-      "description": "Phòng thí nghiệm lượng tử với lưới lục giác phân tử, radar quét dữ liệu và bản vẽ kỹ thuật tinh gọn.",
+      "description": "Phòng thí nghiệm lượng tử với nguyên tử 3D quay và loạt công thức Toán Lý Hóa bay xoay vòng quanh quỹ đạo.",
       "file": "themes/QUANTUM-LAB.json",
       "desc": "Phòng thí nghiệm STEM với mô hình nguyên tử Bohr có electron quay quanh hạt nhân và ký hiệu Toán Lý bay nhẹ."
     },
@@ -532,7 +518,7 @@
       "accentColor": "#22c55e",
       "accentRgb": "34, 197, 94",
       "secondaryColor": "#a855f7",
-      "description": "Biểu tượng phóng xạ Gamma xanh lục xoay chậm góc phải kèm sóng chấn động và hồ quang năng lượng.",
+      "description": "Hình bóng Hulk cơ bắp khổng lồ với đôi mắt xanh Gamma rực sáng cùng sóng chấn động năng lượng.",
       "file": "themes/HULK-GAMMA.json",
       "desc": "Biểu tượng phóng xạ Gamma xoay mạnh kèm vết nứt năng lượng xanh lá phát sáng."
     },
@@ -544,7 +530,7 @@
       "accentColor": "#a855f7",
       "accentRgb": "168, 85, 247",
       "secondaryColor": "#facc15",
-      "description": "Vòng 6 viên Đá Vô Cực đủ màu xoay quanh Đá Tâm Trí vàng rực trên nền vũ trụ Titan sâu thẳm.",
+      "description": "Chân dung Titan Thanos giáp vàng tím cùng 6 viên Đá Vô Cực phát sáng xoay quanh quỹ đạo năng lượng.",
       "file": "themes/THANOS-TITAN.json",
       "desc": "Vòng năng lượng Titan hội tụ đủ 6 viên Đá Vô Cực phát sáng đủ màu giữa bầu trời sao sâu thẳm."
     },
@@ -570,7 +556,7 @@
       "secondaryColor": "#f59e0b",
       "desc": "Chiến binh báo đen Wakanda với móng vuốt năng lượng Vibranium tím rực, hạt năng lượng 60fps và viền sáng khung chat.",
       "file": "themes/BLACK-PANTHER.json",
-      "description": ""
+      "description": "Chiến binh Báo Đen Wakanda với mặt nạ phát sáng tím, vòng nanh bạc Vibranium và lưới năng lượng động học 60fps."
     },
     {
       "id": "MOON-KNIGHT",

@@ -3,84 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N.E.X.U.S. // Universal — Web Hub (54 Nền 60fps)</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2304060d' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2300e5ff'/%3E%3C/svg%3E" />
+  <title>N.E.X.U.S. // Universal — Kho Nền 60fps</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2305070b' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="grid-mesh"></div>
+    <div class="ambient-sheen"></div>
   </div>
 
   <header class="hub-hero">
     <div class="hero-inner">
       <div class="hero-top">
-        <span class="version-badge">N.E.X.U.S. // UNIVERSAL · v1.0.0</span>
-        <div class="stat-pills">
-          <span class="pill">54 Nền 60fps</span>
-          <span class="pill">3 Web AI</span>
-          <span class="pill">0% Bloat · CSP Safe</span>
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="version-badge">N.E.X.U.S. Universal v1.7.0</span>
+        </div>
+        <div class="stat-pills" aria-label="Thông số nhanh">
+          <span class="pill">30+ nền 60fps</span>
+          <span class="pill">Gemini, ChatGPT, Claude</span>
+          <span class="pill">Thuần Canvas2D</span>
         </div>
       </div>
 
-      <h1 class="hero-title">Kho Nền Động Liquid Glass &amp; Stark HUD</h1>
-      <p class="hero-desc">
-        Extension Manifest V3 siêu nhẹ cho <strong>Gemini, ChatGPT và Claude</strong>, đồng bộ nền động trực tiếp không nhúng nặng vào máy.
-        Xem thử các mẫu nền OLED bên dưới, bấm <strong>⚡ Gửi HUD</strong> hoặc sao chép <strong>Mã ID</strong> để kích hoạt ngay.
-      </p>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title">Kho nền động Liquid Glass cho không gian AI của bạn.</h1>
+          <p class="hero-desc">
+            Extension Manifest V3 siêu nhẹ vẽ toàn bộ hiệu ứng 60fps bằng code thuần. Xem trực tiếp từng mẫu nền OLED bên dưới, bấm <strong>Gửi HUD</strong> hoặc sao chép mã ID để kích hoạt tức thì trên Gemini, ChatGPT và Claude.
+          </p>
 
-      <div class="hero-actions">
-        <a
-          id="btn-install-script"
-          class="btn-primary"
-          href="./downloads/nexus-universal-extension-v1.zip"
-          download
-        >
-          ⬇ Tải Extension v1.0.0 (.zip)
-        </a>
-        <button id="btn-open-importer" class="btn-secondary" type="button">
-          + Nạp / Tạo nền mới
-        </button>
-        <a
-          class="btn-secondary"
-          href="https://github.com/minhduy0605/nexus-universal"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Xem mã nguồn GitHub
-        </a>
-        <span id="hud-bridge-badge" class="bridge-badge" hidden>● HUD v1.0.0 đã kết nối</span>
-      </div>
+          <div class="hero-actions">
+            <a
+              id="btn-install-script"
+              class="btn-primary"
+              href="./downloads/nexus-universal-extension-v1.zip"
+              download
+            >
+              Tải Extension v1.7.0 (.zip)
+            </a>
+            <button id="btn-open-importer" class="btn-secondary" type="button">
+              Tạo hoặc nạp nền mới
+            </button>
+            <a
+              class="btn-ghost"
+              href="https://github.com/minhduy0605/nexus-universal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Mã nguồn GitHub
+            </a>
+            <span id="hud-bridge-badge" class="bridge-badge" hidden>HUD v1.7.0 đã kết nối</span>
+          </div>
+        </div>
 
-      <div class="steps-strip">
-        <div class="step-chip"><span class="step-num">1</span> Tải &amp; giải nén <strong>Extension v1.0.0</strong> rồi <strong>Load unpacked</strong> vào Brave / Chrome</div>
-        <div class="step-chip"><span class="step-num">2</span> Chọn hoặc <strong>Nạp / Tạo nền</strong> tại Web Hub, bấm <strong>📋 Copy ID / Mã</strong> hoặc <strong>⚡ Gửi HUD</strong></div>
-        <div class="step-chip"><span class="step-num">3</span> Vào <strong>Gemini / ChatGPT / Claude</strong> bấm <strong>▶ Kích hoạt nền</strong> hoặc <strong>⏹ Gỡ nền</strong> xả sạch 100% RAM</div>
+        <ol class="steps-strip" aria-label="Quy trình 3 bước cài đặt">
+          <li class="step-chip">
+            <span class="step-num">1</span>
+            <span>Giải nén <strong>Extension v1.7.0</strong> rồi chọn Load unpacked trên Chrome hoặc Brave.</span>
+          </li>
+          <li class="step-chip">
+            <span class="step-num">2</span>
+            <span>Chọn nền yêu thích bên dưới, bấm <strong>Gửi HUD</strong> hoặc <strong>Copy ID</strong>.</span>
+          </li>
+          <li class="step-chip">
+            <span class="step-num">3</span>
+            <span>Mở <strong>Gemini, ChatGPT hoặc Claude</strong> để bật nền hoặc gỡ nền xả sạch RAM.</span>
+          </li>
+        </ol>
       </div>
     </div>
   </header>
 
   <main class="hub-main">
-    <section class="toolbar glass-panel" aria-label="Bộ lọc nền">
-      <div class="filter-tabs" role="tablist">
-        <button class="filter-tab active" data-cat="all" type="button">Tất cả <span id="count-all">54</span></button>
-        <button class="filter-tab" data-cat="suit" type="button">Suits <span id="count-suit">11</span></button>
-        <button class="filter-tab" data-cat="skill" type="button">Skills <span id="count-skill">6</span></button>
-        <button class="filter-tab" data-cat="art" type="button">Art Live <span id="count-art">8</span></button>
-        <button class="filter-tab" data-cat="hero" type="button">Marvel &amp; DC <span id="count-hero">12</span></button>
-        <button class="filter-tab" data-cat="lifestyle" type="button">4 Mùa &amp; Đời sống <span id="count-lifestyle">17</span></button>
-        <button class="filter-tab" data-cat="custom" type="button">Của tôi <span id="count-custom">0</span></button>
+    <section class="toolbar glass-panel" aria-label="Bộ lọc và tìm kiếm nền">
+      <div class="filter-tabs" role="tablist" aria-label="Nhóm nền">
+        <button class="filter-tab active" data-cat="all" type="button" role="tab" aria-selected="true">Tất cả <span id="count-all">53</span></button>
+        <button class="filter-tab" data-cat="suit" type="button" role="tab" aria-selected="false">Suits <span id="count-suit">11</span></button>
+        <button class="filter-tab" data-cat="skill" type="button" role="tab" aria-selected="false">Skills <span id="count-skill">6</span></button>
+        <button class="filter-tab" data-cat="art" type="button" role="tab" aria-selected="false">Art Live <span id="count-art">8</span></button>
+        <button class="filter-tab" data-cat="hero" type="button" role="tab" aria-selected="false">Marvel &amp; DC <span id="count-hero">12</span></button>
+        <button class="filter-tab" data-cat="lifestyle" type="button" role="tab" aria-selected="false">4 Mùa &amp; Đời sống <span id="count-lifestyle">16</span></button>
+        <button class="filter-tab" data-cat="custom" type="button" role="tab" aria-selected="false">Của tôi <span id="count-custom">0</span></button>
       </div>
       <div class="search-wrap">
         <input
           id="search-input"
           type="search"
-          placeholder="Tìm mã ID hoặc tên nền (VD: SPIDER-2099, KOI-POND)..."
+          placeholder="Tìm tên hoặc mã nền (VD: DOCTOR-DOOM, LIGHTHOUSE-NIGHT)"
           autocomplete="off"
           aria-label="Tìm kiếm nền"
         />
@@ -91,7 +104,7 @@
   </main>
 
   <footer class="hub-footer">
-    <p>Hỗ trợ 12 nền tảng: Gemini, ChatGPT, Claude, DeepSeek, Grok, Perplexity, Mistral, Poe, Copilot, Qwen, Kimi &amp; NotebookLM · Chuẩn 0 <code>innerHTML</code> Trusted Types.</p>
+    <p>Hỗ trợ 3 nền tảng AI: Gemini, ChatGPT và Claude. Chuẩn 0 <code>innerHTML</code> Trusted Types.</p>
   </footer>
 
   <!-- Fullscreen Interactive Preview Modal -->
@@ -115,10 +128,10 @@
           <input id="modal-dim" type="range" min="0" max="80" value="18" />
           <strong id="modal-dim-val">18%</strong>
         </label>
-        <button id="modal-push-btn" class="btn-primary btn-sm" type="button" hidden>⚡ Gửi sang HUD</button>
-        <button id="modal-copy-btn" class="btn-primary btn-sm" type="button">📋 Copy ID</button>
-        <button id="modal-json-btn" class="btn-secondary btn-sm" type="button">{ } Copy JSON</button>
-        <button id="modal-close-btn" class="btn-secondary btn-sm" type="button" aria-label="Đóng xem thử">✕ Đóng</button>
+        <button id="modal-push-btn" class="btn-primary btn-sm" type="button" hidden>Gửi sang HUD</button>
+        <button id="modal-copy-btn" class="btn-primary btn-sm" type="button">Copy ID</button>
+        <button id="modal-json-btn" class="btn-secondary btn-sm" type="button">Copy JSON</button>
+        <button id="modal-close-btn" class="btn-secondary btn-sm" type="button" aria-label="Đóng xem thử">Đóng</button>
       </div>
     </div>
   </div>
@@ -128,16 +141,16 @@
     <div class="importer-card glass-panel">
       <div class="imp-head">
         <div>
-          <span class="version-badge">WEB HUB STUDIO · CUSTOM THEME IMPORTER</span>
-          <h2 id="imp-modal-title" class="imp-title">Nạp hoặc Tạo Nền Động 60fps Mới</h2>
-          <p class="imp-sub">Thêm nền vào kho Web Hub, xem thử 60fps trực tiếp và đẩy thẳng sang HUD hoặc xuất file <code>.json</code> lên GitHub.</p>
+          <span class="version-badge">Web Hub Studio</span>
+          <h2 id="imp-modal-title" class="imp-title">Tạo hoặc nạp nền động 60fps</h2>
+          <p class="imp-sub">Xem thử trực tiếp 60fps, lưu vào kho Web Hub hoặc xuất file <code>.json</code> để đưa lên GitHub.</p>
         </div>
-        <button id="imp-close-btn" class="btn-secondary btn-sm" type="button" aria-label="Đóng Studio">✕ Đóng</button>
+        <button id="imp-close-btn" class="btn-secondary btn-sm" type="button" aria-label="Đóng Studio">Đóng</button>
       </div>
 
       <div class="imp-tabs" role="tablist">
-        <button class="imp-tab active" data-imp-tab="form" type="button">🎨 Tạo nhanh bằng Form</button>
-        <button class="imp-tab" data-imp-tab="json" type="button">{ } Nạp file .JSON / Dán mã</button>
+        <button class="imp-tab active" data-imp-tab="form" type="button">Tạo nhanh bằng Form</button>
+        <button class="imp-tab" data-imp-tab="json" type="button">Nạp file .JSON / Dán mã</button>
       </div>
 
       <div class="imp-grid">
@@ -164,16 +177,16 @@
               <label class="imp-field">
                 <span>Màu nhấn chính (Accent)</span>
                 <div class="imp-color-row">
-                  <input id="imp-color" type="color" value="#00e5ff" />
-                  <input id="imp-color-hex" type="text" value="#00e5ff" maxlength="16" />
+                  <input id="imp-color" type="color" value="#38bdf8" />
+                  <input id="imp-color-hex" type="text" value="#38bdf8" maxlength="16" />
                 </div>
               </label>
               <label class="imp-field">
                 <span>Màu nền Trên / Giữa / Dưới</span>
                 <div class="imp-bg-row">
-                  <input id="imp-bg0" type="color" value="#030713" title="Màu nền trên" />
-                  <input id="imp-bg2" type="color" value="#071024" title="Màu nền giữa" />
-                  <input id="imp-bg1" type="color" value="#040a18" title="Màu nền dưới" />
+                  <input id="imp-bg0" type="color" value="#05070b" title="Màu nền trên" />
+                  <input id="imp-bg2" type="color" value="#0a111f" title="Màu nền giữa" />
+                  <input id="imp-bg1" type="color" value="#060a14" title="Màu nền dưới" />
                 </div>
               </label>
               <label class="imp-field">
@@ -198,12 +211,12 @@
 
           <div id="imp-pane-json" class="imp-pane">
             <div id="imp-dropzone" class="imp-dropzone" tabindex="0" role="button">
-              <strong>⬇ Kéo thả file .json vào đây hoặc bấm để chọn file</strong>
-              <span>Hỗ trợ chuẩn JSON v1.0 (có mảng <code>layers</code>) — Tự động đồng bộ Preview</span>
+              <strong>Kéo thả file .json vào đây hoặc bấm để chọn file</strong>
+              <span>Hỗ trợ chuẩn JSON v1.7.0 (mảng <code>layers</code>), tự động cập nhật bản xem thử.</span>
               <input id="imp-file-input" type="file" accept=".json,application/json" hidden />
             </div>
             <div class="imp-json-bar">
-              <span>Đặc tả JSON (chỉnh sửa trực tiếp được):</span>
+              <span>Đặc tả JSON (chỉnh sửa trực tiếp):</span>
               <button id="imp-load-sample-btn" class="btn-secondary btn-sm" type="button">Nạp mẫu chuẩn</button>
             </div>
             <textarea id="imp-json-text" class="imp-textarea" spellcheck="false" aria-label="Nội dung JSON nền"></textarea>
@@ -215,20 +228,20 @@
         <div class="imp-right">
           <div class="imp-preview-wrap">
             <canvas id="imp-preview-canvas"></canvas>
-            <span class="imp-preview-badge">LIVE PREVIEW 60FPS</span>
+            <span class="imp-preview-badge">Xem thử 60fps</span>
           </div>
           <p class="imp-hint">
-            Muốn thêm vĩnh viễn vào GitHub Pages: bấm <strong>⬇ Tải file .json</strong> bỏ vào thư mục <code>themes/</code> và dán đoạn tạo sẵn từ <strong>📋 Copy dòng catalog.json</strong> vào <code>catalog.json</code>.
+            Để thêm cố định vào GitHub Pages: tải file <code>.json</code> vào thư mục <code>themes/</code> rồi dán dòng mục lục vào <code>catalog.json</code>.
           </p>
         </div>
       </div>
 
       <div class="imp-actions">
-        <button id="imp-save-btn" class="btn-primary btn-sm" type="button">💾 Lưu vào Web Hub</button>
-        <button id="imp-push-btn" class="btn-primary btn-sm" type="button" hidden>⚡ Lưu &amp; Gửi sang HUD</button>
-        <button id="imp-copy-code-btn" class="btn-secondary btn-sm" type="button">📋 Copy Mã nạp HUD</button>
-        <button id="imp-download-btn" class="btn-secondary btn-sm" type="button">⬇ Tải file .json</button>
-        <button id="imp-catalog-btn" class="btn-secondary btn-sm" type="button">📋 Copy dòng catalog.json</button>
+        <button id="imp-save-btn" class="btn-primary btn-sm" type="button">Lưu vào Web Hub</button>
+        <button id="imp-push-btn" class="btn-primary btn-sm" type="button" hidden>Lưu &amp; Gửi sang HUD</button>
+        <button id="imp-copy-code-btn" class="btn-secondary btn-sm" type="button">Copy mã nạp HUD</button>
+        <button id="imp-download-btn" class="btn-secondary btn-sm" type="button">Tải file .json</button>
+        <button id="imp-catalog-btn" class="btn-secondary btn-sm" type="button">Copy dòng catalog.json</button>
       </div>
     </div>
   </div>

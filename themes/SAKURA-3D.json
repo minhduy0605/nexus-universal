@@ -1,16 +1,16 @@
 {
   "id": "SAKURA-3D",
-  "name": "Sakura Dusk",
-  "origin": "Spring Dusk",
+  "name": "Hoa Anh Đào Nhật",
+  "origin": "Sakura Twilight",
   "category": "art",
   "accentColor": "#fb7185",
   "accentRgb": "251, 113, 133",
   "secondaryColor": "#fda4af",
-  "description": "Hoàng hôn tím hồng lãng mạn với cành đào ven góc và cánh hoa xoay 3D mượt mà.",
+  "description": "Cành anh đào Nhật nở rộ hoa 5 cánh khía đặc trưng dưới ánh trăng hoàng hôn tím cùng cánh hoa bay xoay 3D.",
   "bg": [
-    "#18071d",
-    "#3c1334",
-    "#270d28"
+    "#14081e",
+    "#281138",
+    "#0c0514"
   ],
   "vignetteRgb": "251, 113, 133",
   "blooms": [
@@ -31,15 +31,16 @@
   ],
   "layers": [
     {
-      "type": "sakuraBranch"
+      "type": "stars",
+      "count": 46
+    },
+    {
+      "type": "sceneSakuraBloom"
     },
     {
       "type": "petals",
-      "count": 44,
-      "colors": [
-        "rgba(251, 113, 133, 0.76)",
-        "rgba(253, 164, 175, 0.62)"
-      ]
+      "count": 36,
+      "color": "#fbcfe8"
     }
   ],
   "dockEffect": "petals"

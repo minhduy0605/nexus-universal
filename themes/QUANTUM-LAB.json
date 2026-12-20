@@ -6,7 +6,7 @@
   "accentColor": "#2dd4bf",
   "accentRgb": "45, 212, 191",
   "secondaryColor": "#38bdf8",
-  "description": "Phòng thí nghiệm lượng tử với lưới lục giác phân tử, radar quét dữ liệu và bản vẽ kỹ thuật tinh gọn.",
+  "description": "Phòng thí nghiệm lượng tử với nguyên tử 3D quay và loạt công thức Toán Lý Hóa bay xoay vòng quanh quỹ đạo.",
   "bg": [
     "#031312",
     "#072220",
@@ -31,7 +31,12 @@
   ],
   "layers": [
     {
-      "type": "stemAtom"
+      "type": "sceneQuantumLab"
+    },
+    {
+      "type": "sparks",
+      "count": 18,
+      "color": "#5eead4"
     }
   ],
   "desc": "Phòng thí nghiệm STEM với mô hình nguyên tử Bohr có electron quay quanh hạt nhân và ký hiệu Toán Lý bay nhẹ."

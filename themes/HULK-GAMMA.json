@@ -6,7 +6,7 @@
   "accentColor": "#22c55e",
   "accentRgb": "34, 197, 94",
   "secondaryColor": "#a855f7",
-  "description": "Biểu tượng phóng xạ Gamma xanh lục xoay chậm góc phải kèm sóng chấn động và hồ quang năng lượng.",
+  "description": "Hình bóng Hulk cơ bắp khổng lồ với đôi mắt xanh Gamma rực sáng cùng sóng chấn động năng lượng.",
   "bg": [
     "#041408",
     "#0a2912",
@@ -31,14 +31,11 @@
   ],
   "layers": [
     {
-      "type": "heroEmblem",
-      "variant": "gammaTrefoil",
-      "x": 0.78,
-      "y": 0.48
+      "type": "sceneHulk"
     },
     {
       "type": "sparks",
-      "count": 24,
+      "count": 26,
       "color": "#4ade80"
     }
   ],

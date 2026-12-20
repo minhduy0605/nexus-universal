@@ -1,16 +1,16 @@
 {
   "id": "SPRING-BLOSSOM",
-  "name": "Xuân Đào Nở",
-  "origin": "Mùa Xuân",
+  "name": "Xuân & Tết Việt",
+  "origin": "Xuân Tết Cổ Truyền",
   "category": "lifestyle",
-  "accentColor": "#fb7185",
-  "accentRgb": "251, 113, 133",
-  "secondaryColor": "#fde047",
-  "description": "Cành đào xuân nở rộ trong nắng sớm nhẹ nhàng, cánh hoa hồng phớt bay cùng đom đóm đầu mùa.",
+  "accentColor": "#facc15",
+  "accentRgb": "250, 204, 21",
+  "secondaryColor": "#f472b6",
+  "description": "Không khí Xuân Tết Việt hội tụ cả hoa mai vàng, hoa đào hồng, đèn lồng đỏ đung đưa và cánh hoa bay lấp lánh.",
   "bg": [
-    "#1a0b18",
-    "#30132a",
-    "#140814"
+    "#1e050b",
+    "#380c16",
+    "#120307"
   ],
   "vignetteRgb": "251, 113, 133",
   "blooms": [
@@ -31,17 +31,19 @@
   ],
   "layers": [
     {
-      "type": "sakuraBranch"
+      "type": "sceneSpringTet"
     },
     {
       "type": "petals",
-      "count": 26,
-      "color": "#f9a8d4"
+      "count": 28,
+      "color": "#facc15"
     },
     {
-      "type": "butterflies"
+      "type": "fireflies",
+      "count": 18,
+      "color": "#fde047"
     }
   ],
   "desc": "Sắc xuân dịu nhẹ với cành anh đào, cánh hoa hồng bay trong gió và đàn bướm nhỏ vỗ cánh phát sáng.",
-  "dockEffect": "petals"
+  "dockEffect": "petals-gold"
 }

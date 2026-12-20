@@ -6,10 +6,10 @@
   "accentColor": "#f97316",
   "accentRgb": "249, 115, 22",
   "secondaryColor": "#facc15",
-  "description": "Rừng thu chiều tà ấm áp với lá phong đỏ cam vàng rơi chậm và ánh nắng xiên xuyên kẽ cây.",
+  "description": "Công viên mùa thu lãng mạn với ghế băng gỗ đặt cạnh cây phong tán lớn và thảm lá vàng đỏ rơi xoay 60fps.",
   "bg": [
-    "#1c0c06",
-    "#36180a",
+    "#1f1008",
+    "#3a1b0d",
     "#140905"
   ],
   "vignetteRgb": "249, 115, 22",
@@ -31,12 +31,12 @@
   ],
   "layers": [
     {
-      "type": "sunbeams",
-      "color": "rgba(251, 146, 60, 0.14)"
+      "type": "sceneAutumnPark"
     },
     {
-      "type": "mapleLeaves",
-      "count": 30
+      "type": "petals",
+      "count": 32,
+      "color": "#f97316"
     }
   ],
   "desc": "Rừng thu ấm áp với lá phong đỏ cam 5 thùy xoay rơi theo gió cùng tia nắng chiều xuyên nhẹ.",

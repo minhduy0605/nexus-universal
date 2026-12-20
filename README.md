@@ -4,10 +4,10 @@
 
 **Liquid Glass AI HUD & 60FPS Live Canvas Extension cho Gemini, ChatGPT & Claude**
 
-[![Tải Extension v1.6.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.6.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
+[![Tải Extension v1.7.0](https://img.shields.io/badge/⬇_TẢI_EXTENSION_v1.7.0_(.ZIP)-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=060a14)](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)
 [![Mở Web Hub](https://img.shields.io/badge/🌐_MỞ_WEB_HUB_(54_NỀN)-00ff88?style=for-the-badge&logo=githubpages&logoColor=060a14)](https://minhduy0605.github.io/nexus-universal/)
 
-![Version](https://img.shields.io/badge/version-1.4.0-3b82f6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.7.0-3b82f6?style=flat-square)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-6366f1?style=flat-square)
 ![Platforms](https://img.shields.io/badge/AI-Gemini%20%7C%20ChatGPT%20%7C%20Claude-ec4899?style=flat-square)
 ![Privacy](https://img.shields.io/badge/100%25_Local-CSP_Safe-10b981?style=flat-square)
@@ -38,9 +38,9 @@
 | :---: | :---: |
 | <img src="docs/screenshots/chatgpt.png" alt="ChatGPT Liquid Glass" width="100%" /> | <img src="docs/screenshots/claude.png" alt="Claude Liquid Glass" width="100%" /> |
 
-### 2. Stark Fabricator 3D & Web Hub 54 Nền
+### 2. Stark Fabricator 3D & Web Hub 30+ nền
 
-| Stark Fabricator 3D (Chọn nền ngay trong AI) | Web Hub GitHub Pages (54 Nền OLED 60fps) |
+| Stark Fabricator 3D (Chọn nền ngay trong AI) | Web Hub GitHub Pages (30+ nền OLED 60fps) |
 | :---: | :---: |
 | <img src="docs/screenshots/fabricator.png" alt="Stark Fabricator 3D" width="100%" /> | <img src="docs/screenshots/webhub.png" alt="N.E.X.U.S. Web Hub" width="100%" /> |
 
@@ -65,7 +65,7 @@
 ## Hướng dẫn cài đặt chi tiết (có hình minh họa)
 
 ### Bước 1: Tải & giải nén Extension
-Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.6.0**:
+Bấm nút bên dưới để tải trực tiếp gói cài đặt **v1.7.0**:
 
 > **[⬇ Tải ngay `nexus-universal-extension-v1.zip`](https://github.com/minhduy0605/nexus-universal/raw/main/downloads/nexus-universal-extension-v1.zip)**
 
@@ -101,7 +101,7 @@ Giải nén file vừa tải ra một thư mục cố định trên máy (ví d�
 
 ### Bước 3: Chọn nền 60fps & nạp Video Intro / Video nền
 1. Mở [Gemini](https://gemini.google.com/), [ChatGPT](https://chatgpt.com/) hoặc [Claude](https://claude.ai/) rồi bấm `F5`.
-2. Mở [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) để xem trước **54 nền động**, bấm **⚡ Gửi HUD** (tự đồng bộ thẳng vào máy) hoặc **Copy ID** rồi dán vào **Stark Fabricator 3D** (`Alt + E`).
+2. Mở [N.E.X.U.S. Web Hub](https://minhduy0605.github.io/nexus-universal/) để xem trước **30+ nền động**, bấm **⚡ Gửi HUD** (tự đồng bộ thẳng vào máy) hoặc **Copy ID** rồi dán vào **Stark Fabricator 3D** (`Alt + E`).
 3. Để thêm Video Intro hoặc Video nền cá nhân (`.mp4` / `.webm`), bấm nút bánh răng góc dưới (hoặc nút **Kho Media** trong Popup) rồi kéo thả file vào:
 
 <p align="center">
@@ -130,7 +130,7 @@ Mở bảng **Cài đặt** bằng cách bấm nút **⚙ Cài đặt** ở góc
 | **👤 Đổi tên & Thiết lập** | Mở lại bảng thiết lập lần đầu để đổi biệt danh chào mừng (mặc định là `USER`) và chọn chế độ mặc định. |
 | **⚡ Tốc độ nền** | Đổi tốc độ chuyển động của nền động Canvas (`0.5×`, `1×`, `2×`). |
 | **⏹ Tắt nền hiện tại** | Gỡ nền đang chạy, trả giao diện AI về mặc định và xả sạch RAM/GPU. |
-| **🌐 Mở kho 54+ nền (Web Hub)** | Mở trang Web Hub để xem trước và gửi trực tiếp 54 nền động về HUD. |
+| **🌐 Mở kho 54+ nền (Web Hub)** | Mở trang Web Hub để xem trước và gửi trực tiếp 30+ nền động về HUD. |
 
 ### 3. Bật / Tắt hiệu ứng
 | Công tắc | Tác dụng |
@@ -181,13 +181,13 @@ nexus-universal/
 ├── index.html                  # Giao diện Web Hub trên GitHub Pages
 ├── app.js                      # Logic Web Hub & cầu nối đồng bộ HUD
 ├── styles.css                  # CSS của Web Hub
-├── catalog.json                # Danh mục 54 nền động
+├── catalog.json                # Danh mục 30+ nền động
 ├── themes/                     # 54 file JSON định nghĩa từng nền
 ├── downloads/
-│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.6.0
+│   └── nexus-universal-extension-v1.zip   # Gói tải nhanh Extension v1.7.0
 ├── docs/
 │   └── screenshots/            # Ảnh trưng bày trên README
-└── extension/                  # Mã nguồn Extension Manifest V3 (v1.6.0)
+└── extension/                  # Mã nguồn Extension Manifest V3 (v1.7.0)
     ├── manifest.json
     ├── background.js
     ├── content/ev-hud.js

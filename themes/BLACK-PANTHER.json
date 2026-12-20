@@ -6,7 +6,7 @@
   "accentColor": "#a855f7",
   "accentRgb": "168, 85, 247",
   "secondaryColor": "#f59e0b",
-  "desc": "Chiến binh báo đen Wakanda với móng vuốt năng lượng Vibranium tím rực, hạt năng lượng 60fps và viền sáng khung chat.",
+  "desc": "Chân dung Black Panther Wakanda cùng lưới Vibranium và vệt cào năng lượng tím.",
   "bg": [
     "#080414",
     "#160a2e",
@@ -30,5 +30,6 @@
       "r": 0.48,
       "color": "rgba(168, 85, 247, 0.24)"
     }
-  ]
+  ],
+  "description": "Chiến binh Báo Đen Wakanda với mặt nạ phát sáng tím, vòng nanh bạc Vibranium và lưới năng lượng động học 60fps."
 }

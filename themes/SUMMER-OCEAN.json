@@ -1,16 +1,16 @@
 {
   "id": "SUMMER-OCEAN",
-  "name": "Hè Biển Đêm",
-  "origin": "Mùa Hè",
+  "name": "Bãi Biển Hè",
+  "origin": "Mùa Hè Nhiệt Đới",
   "category": "lifestyle",
-  "accentColor": "#06b6d4",
-  "accentRgb": "6, 182, 212",
-  "secondaryColor": "#38bdf8",
-  "description": "Đêm hè đại dương phát quang với sứa biển trôi lơ lửng, bầu trời sao và tia sáng lam mát dịu.",
+  "accentColor": "#38bdf8",
+  "accentRgb": "56, 189, 248",
+  "secondaryColor": "#facc15",
+  "description": "Bãi biển mùa hè nhiệt đới với hàng dừa xanh đung đưa bên bãi cát vàng và từng đợt sóng biển trắng xô bờ.",
   "bg": [
-    "#021622",
-    "#072c3e",
-    "#03131c"
+    "#0c4a6e",
+    "#0284c7",
+    "#082f49"
   ],
   "vignetteRgb": "6, 182, 212",
   "blooms": [
@@ -31,15 +31,7 @@
   ],
   "layers": [
     {
-      "type": "stars",
-      "count": 36
-    },
-    {
-      "type": "jellyfish",
-      "count": 5
-    },
-    {
-      "type": "oceanWaves"
+      "type": "sceneSummerBeach"
     }
   ],
   "desc": "Biển đêm mùa hè xanh ngọc với sóng biển nhấp nhô, bóng cây dừa ven bờ và sứa phát quang lơ lửng."

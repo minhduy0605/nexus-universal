@@ -1,0 +1,34 @@
+{
+  "id": "LIGHTHOUSE-NIGHT",
+  "name": "Đèn Biển Đêm",
+  "origin": "Hải Đăng Biển Đêm",
+  "category": "lifestyle",
+  "accentColor": "#facc15",
+  "accentRgb": "250, 204, 21",
+  "secondaryColor": "#38bdf8",
+  "description": "Ngọn hải đăng trên mỏm đá tảng quét luồng đèn pha rực sáng qua bầu trời đêm sao, sóng biển lấp lánh và tàu chạy ngoài chân trời.",
+  "desc": "Hải đăng trên mỏm đá tảng quét đèn pha sáng rực, sóng biển đêm và bóng tàu chạy xa.",
+  "bg": [
+    "#040a1a",
+    "#0a1936",
+    "#020612"
+  ],
+  "vignetteRgb": "250, 204, 21",
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.44,
+      "r": 0.42,
+      "color": "rgba(250, 204, 21, 0.16)"
+    }
+  ],
+  "layers": [
+    {
+      "type": "stars",
+      "count": 76
+    },
+    {
+      "type": "sceneLighthouse"
+    }
+  ]
+}

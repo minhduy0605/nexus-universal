@@ -6,7 +6,7 @@
   "accentColor": "#ef4444",
   "accentRgb": "239, 68, 68",
   "secondaryColor": "#22c55e",
-  "description": "Cây thông Noel phát sáng góc phải kèm sao vàng, đèn nháy, hộp quà, bông tuyết 6 cánh rơi và tuyết bám trên mép khung chat.",
+  "description": "Đêm Giáng Sinh ấm áp với sàn tuyết trắng, cây thông nhiều tầng, hộp quà dưới gốc, ông già Noel cưỡi tuần lộc bay qua trăng và tuyết rơi.",
   "bg": [
     "#041210",
     "#092420",
@@ -24,14 +24,14 @@
   "layers": [
     {
       "type": "stars",
-      "count": 48
+      "count": 56
     },
     {
       "type": "sceneNoel"
     },
     {
       "type": "snowflakes",
-      "count": 58
+      "count": 62
     }
   ],
   "dockEffect": "snow",

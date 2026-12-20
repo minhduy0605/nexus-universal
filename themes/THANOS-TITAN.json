@@ -6,7 +6,7 @@
   "accentColor": "#a855f7",
   "accentRgb": "168, 85, 247",
   "secondaryColor": "#facc15",
-  "description": "Vòng 6 viên Đá Vô Cực đủ màu xoay quanh Đá Tâm Trí vàng rực trên nền vũ trụ Titan sâu thẳm.",
+  "description": "Chân dung Titan Thanos giáp vàng tím cùng 6 viên Đá Vô Cực phát sáng xoay quanh quỹ đạo năng lượng.",
   "bg": [
     "#120624",
     "#240c42",
@@ -31,18 +31,15 @@
   ],
   "layers": [
     {
-      "type": "stars",
-      "count": 64
+      "type": "sceneThanos"
     },
     {
-      "type": "heroEmblem",
-      "variant": "infinityGauntlet",
-      "x": 0.78,
-      "y": 0.48
+      "type": "stars",
+      "count": 56
     },
     {
       "type": "sparks",
-      "count": 18,
+      "count": 20,
       "color": "#facc15"
     }
   ],
