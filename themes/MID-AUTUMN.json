@@ -8,34 +8,34 @@
   "secondaryColor": "#f97316",
   "description": "Đêm Trung Thu 2D rực rỡ với trăng rằm, đèn ông sao, lồng đèn, múa lân và rồng vàng đỏ cùng đom đóm lấp lánh.",
   "bg": [
-    "#080d24",
-    "#151a3a",
-    "#070a1a"
+    "#070b22",
+    "#141a42",
+    "#050817"
   ],
   "vignetteRgb": "251, 191, 36",
   "blooms": [
     {
-      "x": 0.62,
-      "y": 0.18,
-      "r": 0.36,
-      "color": "rgba(251, 191, 36, 0.14)"
+      "x": 0.72,
+      "y": 0.24,
+      "r": 0.44,
+      "color": "rgba(251, 191, 36, 0.20)"
     }
   ],
   "layers": [
     {
       "type": "stars",
-      "count": 48
+      "count": 62
+    },
+    {
+      "type": "sceneMidAutumn"
     },
     {
       "type": "fireflies",
-      "count": 26,
+      "count": 20,
       "color": "#fde68a"
     }
   ],
   "desc": "Đêm Trung Thu 2D với trăng rằm, đèn ông sao, lồng đèn, lân và rồng vàng đỏ sống động.",
-  "bgImage": "assets/wallpapers/mid-autumn.webp",
-  "bgImageOpacity": 0.94,
-  "bgImageScrim": 0.08,
   "vignetteAlpha": 0.08,
   "dockEffect": "petals-gold"
 }

@@ -8,21 +8,31 @@
   "secondaryColor": "#fde68a",
   "description": "Nền 2D Trà Sữa Trân Châu đường đen sắc nét với sắc kem be ấm áp, ly trà sữa dễ thương và dàn trân châu đen chuyển động bồng bềnh.",
   "bg": [
-    "#f5e6cc",
-    "#e6c79c",
-    "#b88450"
+    "#2b1d14",
+    "#463020",
+    "#1e130c"
   ],
   "vignetteRgb": "217, 119, 6",
-  "blooms": [],
+  "blooms": [
+    {
+      "x": 0.5,
+      "y": 0.35,
+      "r": 0.56,
+      "color": "rgba(230, 185, 130, 0.20)"
+    }
+  ],
   "layers": [
     {
+      "type": "sceneBoba2d"
+    },
+    {
       "type": "bobaPearls",
-      "count": 26
+      "count": 28
     },
     {
       "type": "fireflies",
       "count": 14,
-      "color": "#fef3c7"
+      "color": "#fde68a"
     }
   ],
   "desc": "Trà sữa trân châu 2D sắc nét, màu be kem rõ ràng cùng dàn trân châu đen chuyển động mượt ở đáy.",
@@ -32,8 +42,5 @@
     "secondary": "#f472b6"
   },
   "dockEffect": "boba",
-  "bgImage": "assets/wallpapers/boba-milktea.webp",
-  "bgImageOpacity": 0.98,
-  "bgImageScrim": 0.0,
   "vignetteAlpha": 0.04
 }

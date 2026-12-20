@@ -8,20 +8,31 @@
   "secondaryColor": "#94a3b8",
   "desc": "Nghệ thuật đen trắng Moon Knight dưới trăng lưỡi liềm Ai Cập kết hợp bầu trời sao lấp lánh 60fps.",
   "bg": [
-    "#05070c",
-    "#0c101a",
-    "#030408"
+    "#050712",
+    "#0e1326",
+    "#03040a"
   ],
-  "bgImage": "assets/wallpapers/moon-knight.webp",
   "layers": [
     {
       "type": "stars",
-      "count": 48
+      "count": 70
+    },
+    {
+      "type": "sceneMoonKnight"
     },
     {
       "type": "fireflies",
       "count": 14,
-      "color": "#f8fafc"
+      "color": "#e2e8f0"
     }
-  ]
+  ],
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.34,
+      "r": 0.46,
+      "color": "rgba(226, 232, 240, 0.16)"
+    }
+  ],
+  "dockEffect": null
 }

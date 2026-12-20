@@ -8,22 +8,27 @@
   "secondaryColor": "#ef4444",
   "desc": "The Flash lao đi trong luồng sét vàng Speed Force sạch chữ, kết hợp vệt tốc độ và tia sét 60fps.",
   "bg": [
-    "#240505",
-    "#400909",
-    "#140303"
+    "#140406",
+    "#2a080d",
+    "#0b0204"
   ],
-  "bgImage": "assets/wallpapers/the-flash.webp",
   "dockEffect": "lightning",
   "layers": [
     {
-      "type": "speedLines",
-      "count": 22,
-      "color": "rgba(250, 204, 21, 0.45)"
+      "type": "sceneFlash"
     },
     {
-      "type": "lightning",
-      "color": "#fde047",
-      "freq": 0.32
+      "type": "sparks",
+      "count": 32,
+      "color": "#facc15"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.46,
+      "r": 0.46,
+      "color": "rgba(239, 68, 68, 0.24)"
     }
   ]
 }

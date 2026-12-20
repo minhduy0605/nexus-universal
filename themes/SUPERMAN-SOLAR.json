@@ -8,21 +8,31 @@
   "secondaryColor": "#a855f7",
   "desc": "Superman đơn độc giữa bầu trời tím trăng khuyết với đôi mắt tia nhiệt đỏ rực, kết hợp hạt năng lượng 60fps.",
   "bg": [
-    "#140826",
-    "#240e42",
-    "#0b0517"
+    "#060c1f",
+    "#102048",
+    "#050918"
   ],
-  "bgImage": "assets/wallpapers/superman-solar.webp",
   "dockEffect": "lightning",
   "layers": [
     {
       "type": "stars",
-      "count": 40
+      "count": 55
+    },
+    {
+      "type": "sceneSuperman"
     },
     {
       "type": "sparks",
-      "count": 20,
-      "color": "#f87171"
+      "count": 22,
+      "color": "#fde047"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.28,
+      "r": 0.46,
+      "color": "rgba(250, 204, 21, 0.22)"
     }
   ]
 }

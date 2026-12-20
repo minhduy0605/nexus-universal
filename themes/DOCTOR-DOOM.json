@@ -8,22 +8,27 @@
   "secondaryColor": "#34d399",
   "desc": "Mặt nạ thép Doctor Doom trong sắc xanh lục Latveria chuẩn OLED tối cùng tia sét ma pháp 60fps.",
   "bg": [
-    "#03100a",
-    "#061f14",
-    "#020906"
+    "#030b08",
+    "#071f16",
+    "#020705"
   ],
-  "bgImage": "assets/wallpapers/doctor-doom.webp",
   "dockEffect": "lightning",
   "layers": [
     {
-      "type": "lightning",
-      "color": "#34d399",
-      "freq": 0.24
+      "type": "sceneDoom"
     },
     {
-      "type": "sparks",
-      "count": 20,
-      "color": "#10b981"
+      "type": "fireflies",
+      "count": 24,
+      "color": "#34d399"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.48,
+      "r": 0.44,
+      "color": "rgba(16, 185, 129, 0.20)"
     }
   ]
 }

@@ -8,45 +8,38 @@
   "secondaryColor": "#a855f7",
   "description": "Đêm Halloween 2D với bí ngô khắc mặt phát sáng, phù thủy cưỡi chổi, bóng ma, nhện giăng tơ và quỷ bóng đêm.",
   "bg": [
-    "#12061e",
-    "#220c32",
-    "#09040f"
+    "#10051c",
+    "#210b36",
+    "#08030e"
   ],
   "vignetteRgb": "249, 115, 22",
   "blooms": [
     {
-      "x": 0.25,
-      "y": 0.22,
-      "r": 0.34,
-      "color": "rgba(249, 115, 22, 0.14)"
-    },
-    {
-      "x": 0.78,
-      "y": 0.76,
-      "r": 0.32,
-      "color": "rgba(168, 85, 247, 0.12)"
+      "x": 0.2,
+      "y": 0.24,
+      "r": 0.44,
+      "color": "rgba(249, 115, 22, 0.20)"
     }
   ],
   "layers": [
     {
-      "type": "sparks",
-      "count": 28,
-      "color": "#f97316"
+      "type": "stars",
+      "count": 44
     },
     {
-      "type": "fireflies",
-      "count": 14,
-      "color": "#c084fc"
+      "type": "sceneHalloween"
     },
     {
       "type": "lightning",
       "color": "#a855f7"
+    },
+    {
+      "type": "sparks",
+      "count": 20,
+      "color": "#fb923c"
     }
   ],
   "desc": "Đêm Halloween 2D có bí ngô khắc hình, ma, nhện, quỷ sừng và phù thủy bay qua trăng.",
-  "bgImage": "assets/wallpapers/halloween-night.webp",
-  "bgImageOpacity": 0.94,
-  "bgImageScrim": 0.08,
   "vignetteAlpha": 0.1,
   "dockEffect": "lightning"
 }

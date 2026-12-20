@@ -8,22 +8,27 @@
   "secondaryColor": "#14b8a6",
   "desc": "Vua biển Aquaman cầm đinh ba vàng giữa sóng biển hoàng hôn kết hợp mưa biển 60fps đập khung chat.",
   "bg": [
-    "#0c1317",
-    "#18242b",
-    "#070c0f"
+    "#021018",
+    "#052536",
+    "#010a10"
   ],
-  "bgImage": "assets/wallpapers/aquaman-atlantis.webp",
   "dockEffect": "rain",
   "layers": [
     {
-      "type": "rain",
-      "count": 44,
-      "color": "rgba(186, 230, 253, 0.34)"
+      "type": "sceneAquaman"
     },
     {
       "type": "fireflies",
-      "count": 14,
-      "color": "#fbbf24"
+      "count": 18,
+      "color": "#5eead4"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.48,
+      "r": 0.46,
+      "color": "rgba(20, 184, 166, 0.22)"
     }
   ]
 }

@@ -8,22 +8,31 @@
   "secondaryColor": "#818cf8",
   "desc": "Búa thần Mjolnir giữa luồng ánh sáng Bifrost kết hợp sấm sét Asgard chẻ ngang 60fps và tia sét bám khung chat.",
   "bg": [
-    "#080d1e",
-    "#121b38",
-    "#050914"
+    "#050918",
+    "#0d1a38",
+    "#040712"
   ],
-  "bgImage": "assets/wallpapers/thor-storm.webp",
   "dockEffect": "lightning",
   "layers": [
     {
+      "type": "sceneThor"
+    },
+    {
       "type": "lightning",
-      "color": "#7dd3fc",
-      "freq": 0.34
+      "color": "#38bdf8"
     },
     {
       "type": "sparks",
-      "count": 22,
+      "count": 28,
       "color": "#bae6fd"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.8,
+      "y": 0.46,
+      "r": 0.46,
+      "color": "rgba(56, 189, 248, 0.22)"
     }
   ]
 }

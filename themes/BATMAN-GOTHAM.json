@@ -8,17 +8,27 @@
   "secondaryColor": "#facc15",
   "desc": "Batman đứng trên mái nhà Gotham phong cách Noir cổ điển, kết hợp mưa đêm 60fps đập mép khung chat bắn nước lên.",
   "bg": [
-    "#07080d",
-    "#12151f",
-    "#040508"
+    "#05070e",
+    "#0e1320",
+    "#03050a"
   ],
-  "bgImage": "assets/wallpapers/batman-gotham.webp",
   "dockEffect": "rain",
   "layers": [
     {
+      "type": "sceneBatman"
+    },
+    {
       "type": "rain",
       "count": 64,
-      "color": "rgba(203, 213, 225, 0.38)"
+      "color": "rgba(148, 163, 184, 0.34)"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.28,
+      "r": 0.42,
+      "color": "rgba(250, 204, 21, 0.14)"
     }
   ]
 }

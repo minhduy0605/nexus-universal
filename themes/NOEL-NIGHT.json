@@ -8,39 +8,32 @@
   "secondaryColor": "#22c55e",
   "description": "Cây thông Noel phát sáng góc phải kèm sao vàng, đèn nháy, hộp quà, bông tuyết 6 cánh rơi và tuyết bám trên mép khung chat.",
   "bg": [
-    "#040c14",
-    "#0a1826",
-    "#040a10"
+    "#041210",
+    "#092420",
+    "#030b0a"
   ],
   "vignetteRgb": "239, 68, 68",
   "blooms": [
     {
-      "x": 0.78,
-      "y": 0.24,
-      "r": 0.46,
-      "color": "rgba(239, 68, 68, 0.16)"
-    },
-    {
-      "x": 0.24,
-      "y": 0.74,
+      "x": 0.8,
+      "y": 0.56,
       "r": 0.44,
-      "color": "rgba(34, 197, 94, 0.14)",
-      "px": -0.6,
-      "py": -0.5
+      "color": "rgba(250, 204, 21, 0.14)"
     }
   ],
   "layers": [
     {
-      "type": "snowflakes",
-      "count": 58
+      "type": "stars",
+      "count": 48
     },
     {
-      "type": "fireflies",
-      "count": 14,
-      "color": "#fde047"
+      "type": "sceneNoel"
+    },
+    {
+      "type": "snowflakes",
+      "count": 58
     }
   ],
   "dockEffect": "snow",
-  "desc": "Hình nền vẽ tay cây thông Giáng Sinh tối OLED chuẩn điện ảnh, kết hợp bông tuyết pha lê rơi 60fps và tuyết bám khung nhập.",
-  "bgImage": "assets/wallpapers/noel-night.webp"
+  "desc": "Hình nền vẽ tay cây thông Giáng Sinh tối OLED chuẩn điện ảnh, kết hợp bông tuyết pha lê rơi 60fps và tuyết bám khung nhập."
 }

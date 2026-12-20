@@ -8,22 +8,27 @@
   "secondaryColor": "#f87171",
   "desc": "Bóng dáng Scarlet Witch giữa hào quang phép thuật Hỗn Mang đỏ thẫm kết hợp tia lửa đỏ bay 60fps.",
   "bg": [
-    "#1a0306",
-    "#30060c",
-    "#100204"
+    "#120307",
+    "#260710",
+    "#090204"
   ],
-  "bgImage": "assets/wallpapers/wanda-chaos.webp",
   "dockEffect": "lightning",
   "layers": [
     {
-      "type": "sparks",
-      "count": 28,
-      "color": "#f87171"
+      "type": "sceneWanda"
     },
     {
-      "type": "fireflies",
-      "count": 14,
-      "color": "#ef4444"
+      "type": "sparks",
+      "count": 30,
+      "color": "#f87171"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.76,
+      "y": 0.48,
+      "r": 0.48,
+      "color": "rgba(220, 38, 38, 0.24)"
     }
   ]
 }

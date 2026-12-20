@@ -8,22 +8,27 @@
   "secondaryColor": "#f59e0b",
   "desc": "Chiến binh báo đen Wakanda với móng vuốt năng lượng Vibranium tím rực, hạt năng lượng 60fps và viền sáng khung chat.",
   "bg": [
-    "#0e061c",
-    "#1d0c38",
-    "#080312"
+    "#080414",
+    "#160a2e",
+    "#05030b"
   ],
-  "bgImage": "assets/wallpapers/black-panther.webp",
   "dockEffect": "lightning",
   "layers": [
+    {
+      "type": "sceneBlackPanther"
+    },
     {
       "type": "sparks",
       "count": 28,
       "color": "#c084fc"
-    },
+    }
+  ],
+  "blooms": [
     {
-      "type": "fireflies",
-      "count": 12,
-      "color": "#f59e0b"
+      "x": 0.78,
+      "y": 0.48,
+      "r": 0.48,
+      "color": "rgba(168, 85, 247, 0.24)"
     }
   ]
 }

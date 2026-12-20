@@ -8,40 +8,35 @@
   "secondaryColor": "#d97706",
   "description": "Quán cà phê lofi đêm mưa dưới mái hiên sáng đèn, bàn gỗ cùng ly cà phê nóng bốc khói và mưa rơi bắn nước lên khung chat.",
   "bg": [
-    "#170f0a",
-    "#291b10",
-    "#0f0a06"
+    "#130c08",
+    "#24170f",
+    "#0b0704"
   ],
   "vignetteRgb": "245, 158, 11",
   "blooms": [
     {
-      "x": 0.74,
-      "y": 0.74,
-      "r": 0.3,
-      "color": "rgba(245, 158, 11, 0.14)"
+      "x": 0.82,
+      "y": 0.78,
+      "r": 0.36,
+      "color": "rgba(245, 158, 11, 0.18)"
     }
   ],
   "layers": [
     {
+      "type": "sceneRainyCafe"
+    },
+    {
       "type": "rain",
-      "count": 64,
-      "color": "rgba(186, 230, 253, 0.38)"
+      "count": 68,
+      "color": "rgba(186, 230, 253, 0.36)"
     },
     {
       "type": "coffeeSteam",
-      "x": 0.755,
-      "y": 0.69
-    },
-    {
-      "type": "fireflies",
-      "count": 12,
-      "color": "#fde68a"
+      "x": 0.82,
+      "y": 0.78
     }
   ],
   "desc": "Lofi cà phê mưa dưới mái hiên sáng đèn ấm áp, ly cà phê nóng bốc khói và hạt mưa bắn nước.",
   "dockEffect": "rain",
-  "bgImage": "assets/wallpapers/rainy-cafe.webp",
-  "bgImageOpacity": 0.95,
-  "bgImageScrim": 0.06,
   "vignetteAlpha": 0.08
 }

@@ -8,41 +8,41 @@
   "secondaryColor": "#06b6d4",
   "description": "Phong cách Gaming RGB 2D với full bộ icon neon tay cầm, tai nghe, bàn phím cơ, chuột, cúp và viền đèn LED chuyển động.",
   "bg": [
-    "#080716",
-    "#140f2c",
-    "#060510"
+    "#060512",
+    "#110d28",
+    "#04030c"
   ],
   "vignetteRgb": "168, 85, 247",
   "blooms": [
     {
-      "x": 0.15,
+      "x": 0.16,
       "y": 0.5,
-      "r": 0.34,
-      "color": "rgba(168, 85, 247, 0.14)"
+      "r": 0.38,
+      "color": "rgba(168, 85, 247, 0.16)"
     },
     {
-      "x": 0.85,
+      "x": 0.84,
       "y": 0.5,
-      "r": 0.34,
-      "color": "rgba(6, 182, 212, 0.14)"
+      "r": 0.38,
+      "color": "rgba(6, 182, 212, 0.16)"
     }
   ],
   "layers": [
     {
+      "type": "sceneGamingRgb"
+    },
+    {
       "type": "sparks",
-      "count": 30,
+      "count": 28,
       "color": "#38bdf8"
     },
     {
       "type": "fireflies",
-      "count": 16,
+      "count": 14,
       "color": "#e879f9"
     }
   ],
   "desc": "Gaming RGB 2D chuẩn OLED đầy đủ biểu tượng tay cầm, tai nghe, bàn phím, chuột và ánh sáng neon.",
   "dockEffect": "rgb",
-  "bgImage": "assets/wallpapers/gaming-rgb.webp",
-  "bgImageOpacity": 0.95,
-  "bgImageScrim": 0.05,
   "vignetteAlpha": 0.08
 }

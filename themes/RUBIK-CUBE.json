@@ -38,7 +38,6 @@
     }
   ],
   "desc": "Nền ghép ô khối Rubik sắc nét, các đường vân rãnh Rubik hiện rõ ràng cùng hiệu ứng đổi sáng mượt.",
-  "bgImage": null,
   "vignetteAlpha": 0.14,
   "dockEffect": "rgb"
 }

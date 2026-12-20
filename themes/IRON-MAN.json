@@ -8,22 +8,32 @@
   "secondaryColor": "#ef4444",
   "desc": "Giáp Iron Man phóng tia Repulsor xanh rực không chữ, kết hợp hạt năng lượng Stark 60fps và viền điện khung chat.",
   "bg": [
-    "#090e1f",
-    "#141c38",
-    "#060914"
+    "#0c0509",
+    "#1d0912",
+    "#060812"
   ],
-  "bgImage": "assets/wallpapers/iron-man.webp",
   "dockEffect": "lightning",
   "layers": [
+    {
+      "type": "sceneIronMan"
+    },
     {
       "type": "sparks",
       "count": 26,
       "color": "#38bdf8"
     },
     {
-      "type": "fireflies",
-      "count": 12,
+      "type": "sparks",
+      "count": 14,
       "color": "#facc15"
+    }
+  ],
+  "blooms": [
+    {
+      "x": 0.78,
+      "y": 0.48,
+      "r": 0.44,
+      "color": "rgba(56, 189, 248, 0.22)"
     }
   ]
 }

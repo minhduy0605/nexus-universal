@@ -33,7 +33,6 @@
     }
   ],
   "desc": "Hố đen vũ trụ chuyển động 60fps với đĩa bồi tụ xoay thực, vật chất xoắn ốc và vòng thấu kính hấp dẫn.",
-  "bgImage": null,
   "vignetteAlpha": 0.1,
   "dockEffect": null
 }

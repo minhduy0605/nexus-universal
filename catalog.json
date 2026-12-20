@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "hubUrl": "https://minhduy0605.github.io/nexus-universal/",
   "rendererUrl": "https://minhduy0605.github.io/ev-universal-ai-hud/renderer.html",
   "userscriptUrl": "https://raw.githubusercontent.com/minhduy0605/ev-universal-ai-hud/main/ev_universal_ai_hud.user.js",
@@ -337,8 +337,7 @@
       "secondaryColor": "#22c55e",
       "description": "Cây thông Noel phát sáng góc phải kèm sao vàng, đèn nháy, hộp quà, bông tuyết 6 cánh rơi và tuyết bám trên mép khung chat.",
       "file": "themes/NOEL-NIGHT.json",
-      "desc": "Hình nền vẽ tay cây thông Giáng Sinh tối OLED chuẩn điện ảnh, kết hợp bông tuyết pha lê rơi 60fps và tuyết bám khung nhập.",
-      "bgImage": "assets/wallpapers/noel-night.webp"
+      "desc": "Hình nền vẽ tay cây thông Giáng Sinh tối OLED chuẩn điện ảnh, kết hợp bông tuyết pha lê rơi 60fps và tuyết bám khung nhập."
     },
     {
       "id": "TET-HOA-MAI",
@@ -350,8 +349,7 @@
       "secondaryColor": "#ef4444",
       "description": "Cặp đèn lồng đỏ treo góc phải đung đưa cùng cành mai, cánh hoa mai vàng rơi và kim tuyến cát tường ngày Tết.",
       "file": "themes/TET-HOA-MAI.json",
-      "desc": "Hình nền cành hoa mai vàng 5 cánh và đèn lồng lụa đỏ chuẩn điện ảnh tối OLED kết hợp cánh hoa mai vàng rơi nhẹ 60fps.",
-      "bgImage": "assets/wallpapers/tet-hoa-mai.webp"
+      "desc": "Hình nền cành hoa mai vàng 5 cánh và đèn lồng lụa đỏ chuẩn điện ảnh tối OLED kết hợp cánh hoa mai vàng rơi nhẹ 60fps."
     },
     {
       "id": "MID-AUTUMN",
@@ -363,8 +361,7 @@
       "secondaryColor": "#f97316",
       "description": "Đêm Trung Thu 2D rực rỡ với trăng rằm, đèn ông sao, lồng đèn, múa lân và rồng vàng đỏ cùng đom đóm lấp lánh.",
       "file": "themes/MID-AUTUMN.json",
-      "desc": "Trăng rằm vàng rực cùng đèn ông sao 5 cánh truyền thống và hàng chục đèn trời bay lên giữa trời đêm Trung Thu.",
-      "bgImage": "assets/wallpapers/mid-autumn.webp"
+      "desc": "Trăng rằm vàng rực cùng đèn ông sao 5 cánh truyền thống và hàng chục đèn trời bay lên giữa trời đêm Trung Thu."
     },
     {
       "id": "HALLOWEEN-NIGHT",
@@ -376,8 +373,7 @@
       "secondaryColor": "#a855f7",
       "description": "Đêm Halloween 2D với bí ngô khắc mặt phát sáng, phù thủy cưỡi chổi, bóng ma, nhện giăng tơ và quỷ bóng đêm.",
       "file": "themes/HALLOWEEN-NIGHT.json",
-      "desc": "Đêm Halloween với trăng cam ma mị, bí ngô Jack-o'-lantern phát sáng, bóng ma dễ thương và đàn dơi vỗ cánh bay.",
-      "bgImage": "assets/wallpapers/halloween-night.webp"
+      "desc": "Đêm Halloween với trăng cam ma mị, bí ngô Jack-o'-lantern phát sáng, bóng ma dễ thương và đàn dơi vỗ cánh bay."
     },
     {
       "id": "BOBA-MILKTEA",
@@ -394,8 +390,7 @@
         "hex": "#f5d0a9",
         "rgb": "245, 208, 169",
         "secondary": "#f472b6"
-      },
-      "bgImage": "assets/wallpapers/boba-milktea.webp"
+      }
     },
     {
       "id": "RUBIK-CUBE",
@@ -431,8 +426,7 @@
       "secondaryColor": "#06b6d4",
       "description": "Phong cách Gaming RGB 2D với full bộ icon neon tay cầm, tai nghe, bàn phím cơ, chuột, cúp và viền đèn LED chuyển động.",
       "file": "themes/GAMING-RGB.json",
-      "desc": "Góc Gaming với biểu tượng tay cầm phát sáng và dải đèn LED RGB đổi màu mượt dọc cạnh dưới màn hình.",
-      "bgImage": "assets/wallpapers/gaming-rgb.webp"
+      "desc": "Góc Gaming với biểu tượng tay cầm phát sáng và dải đèn LED RGB đổi màu mượt dọc cạnh dưới màn hình."
     },
     {
       "id": "ESPORTS-GRID",
@@ -456,8 +450,7 @@
       "secondaryColor": "#d97706",
       "description": "Quán cà phê lofi đêm mưa dưới mái hiên sáng đèn, bàn gỗ cùng ly cà phê nóng bốc khói và mưa rơi bắn nước lên khung chat.",
       "file": "themes/RAINY-CAFE.json",
-      "desc": "Quán cà phê mưa đêm với ánh đèn vàng hổ phách, ly cà phê nóng bốc khói và hạt mưa trượt trên kính.",
-      "bgImage": "assets/wallpapers/rainy-cafe.webp"
+      "desc": "Quán cà phê mưa đêm với ánh đèn vàng hổ phách, ly cà phê nóng bốc khói và hạt mưa trượt trên kính."
     },
     {
       "id": "BLACK-HOLE",
@@ -505,8 +498,7 @@
       "secondaryColor": "#34d399",
       "description": "Mặt nạ thép trùm mũ lục bảo với đôi mắt xanh rực của Doctor Doom kèm tia sét ma thuật Latveria.",
       "file": "themes/DOCTOR-DOOM.json",
-      "desc": "Mặt nạ thép Doctor Doom trong sắc xanh lục Latveria chuẩn OLED tối cùng tia sét ma pháp 60fps.",
-      "bgImage": "assets/wallpapers/doctor-doom.webp"
+      "desc": "Mặt nạ thép Doctor Doom trong sắc xanh lục Latveria chuẩn OLED tối cùng tia sét ma pháp 60fps."
     },
     {
       "id": "IRON-MAN",
@@ -518,8 +510,7 @@
       "secondaryColor": "#ef4444",
       "description": "Lò phản ứng Arc Reactor phát sáng xoay chậm góc phải trên nền giáp Stark đỏ vàng kim và mạch năng lượng.",
       "file": "themes/IRON-MAN.json",
-      "desc": "Giáp Iron Man phóng tia Repulsor xanh rực không chữ, kết hợp hạt năng lượng Stark 60fps và viền điện khung chat.",
-      "bgImage": "assets/wallpapers/iron-man.webp"
+      "desc": "Giáp Iron Man phóng tia Repulsor xanh rực không chữ, kết hợp hạt năng lượng Stark 60fps và viền điện khung chat."
     },
     {
       "id": "THOR-STORM",
@@ -531,8 +522,7 @@
       "secondaryColor": "#818cf8",
       "description": "Búa thần Mjolnir khắc rune Asgard lơ lửng góc phải giữa mây giông và những tia sét xanh chớp liên hoàn.",
       "file": "themes/THOR-STORM.json",
-      "desc": "Búa thần Mjolnir giữa luồng ánh sáng Bifrost kết hợp sấm sét Asgard chẻ ngang 60fps và tia sét bám khung chat.",
-      "bgImage": "assets/wallpapers/thor-storm.webp"
+      "desc": "Búa thần Mjolnir giữa luồng ánh sáng Bifrost kết hợp sấm sét Asgard chẻ ngang 60fps và tia sét bám khung chat."
     },
     {
       "id": "HULK-GAMMA",
@@ -568,8 +558,7 @@
       "secondaryColor": "#f87171",
       "description": "Vương miện đỏ thẫm Scarlet Witch lơ lửng trong vòng ma thuật lục giác cùng dải năng lượng hỗn mang.",
       "file": "themes/WANDA-CHAOS.json",
-      "desc": "Bóng dáng Scarlet Witch giữa hào quang phép thuật Hỗn Mang đỏ thẫm kết hợp tia lửa đỏ bay 60fps.",
-      "bgImage": "assets/wallpapers/wanda-chaos.webp"
+      "desc": "Bóng dáng Scarlet Witch giữa hào quang phép thuật Hỗn Mang đỏ thẫm kết hợp tia lửa đỏ bay 60fps."
     },
     {
       "id": "BLACK-PANTHER",
@@ -581,8 +570,7 @@
       "secondaryColor": "#f59e0b",
       "desc": "Chiến binh báo đen Wakanda với móng vuốt năng lượng Vibranium tím rực, hạt năng lượng 60fps và viền sáng khung chat.",
       "file": "themes/BLACK-PANTHER.json",
-      "description": "",
-      "bgImage": "assets/wallpapers/black-panther.webp"
+      "description": ""
     },
     {
       "id": "MOON-KNIGHT",
@@ -594,8 +582,7 @@
       "secondaryColor": "#94a3b8",
       "description": "Phi tiêu trăng lưỡi liềm trắng bạc của Moon Knight tỏa sáng lạnh giữa bầu trời đêm Ai Cập đầy sao.",
       "file": "themes/MOON-KNIGHT.json",
-      "desc": "Nghệ thuật đen trắng Moon Knight dưới trăng lưỡi liềm Ai Cập kết hợp bầu trời sao lấp lánh 60fps.",
-      "bgImage": "assets/wallpapers/moon-knight.webp"
+      "desc": "Nghệ thuật đen trắng Moon Knight dưới trăng lưỡi liềm Ai Cập kết hợp bầu trời sao lấp lánh 60fps."
     },
     {
       "id": "BATMAN-GOTHAM",
@@ -607,8 +594,7 @@
       "secondaryColor": "#facc15",
       "description": "Đèn chiếu Bat-Signal rọi thẳng lên bầu trời mây mưa thành phố Gotham đen thép đầy uy lực.",
       "file": "themes/BATMAN-GOTHAM.json",
-      "desc": "Batman đứng trên mái nhà Gotham phong cách Noir cổ điển, kết hợp mưa đêm 60fps đập mép khung chat bắn nước lên.",
-      "bgImage": "assets/wallpapers/batman-gotham.webp"
+      "desc": "Batman đứng trên mái nhà Gotham phong cách Noir cổ điển, kết hợp mưa đêm 60fps đập mép khung chat bắn nước lên."
     },
     {
       "id": "SUPERMAN-SOLAR",
@@ -620,8 +606,7 @@
       "secondaryColor": "#a855f7",
       "description": "Khiên kim cương biểu tượng Superman đỏ vàng rực rỡ giữa tia nắng mặt trời Krypton và bầu trời sao.",
       "file": "themes/SUPERMAN-SOLAR.json",
-      "desc": "Superman đơn độc giữa bầu trời tím trăng khuyết với đôi mắt tia nhiệt đỏ rực, kết hợp hạt năng lượng 60fps.",
-      "bgImage": "assets/wallpapers/superman-solar.webp"
+      "desc": "Superman đơn độc giữa bầu trời tím trăng khuyết với đôi mắt tia nhiệt đỏ rực, kết hợp hạt năng lượng 60fps."
     },
     {
       "id": "THE-FLASH",
@@ -633,8 +618,7 @@
       "secondaryColor": "#ef4444",
       "description": "Biểu tượng tia sét vàng Speed Force trong vòng đỏ rực kèm chớp điện vàng cam và vệt tốc độ ánh sáng.",
       "file": "themes/THE-FLASH.json",
-      "desc": "The Flash lao đi trong luồng sét vàng Speed Force sạch chữ, kết hợp vệt tốc độ và tia sét 60fps.",
-      "bgImage": "assets/wallpapers/the-flash.webp"
+      "desc": "The Flash lao đi trong luồng sét vàng Speed Force sạch chữ, kết hợp vệt tốc độ và tia sét 60fps."
     },
     {
       "id": "AQUAMAN-ATLANTIS",
@@ -646,8 +630,7 @@
       "secondaryColor": "#14b8a6",
       "description": "Đinh ba vàng quyền năng của vua biển Aquaman tỏa sáng dưới làn nước Atlantis cùng sứa phát quang.",
       "file": "themes/AQUAMAN-ATLANTIS.json",
-      "desc": "Vua biển Aquaman cầm đinh ba vàng giữa sóng biển hoàng hôn kết hợp mưa biển 60fps đập khung chat.",
-      "bgImage": "assets/wallpapers/aquaman-atlantis.webp"
+      "desc": "Vua biển Aquaman cầm đinh ba vàng giữa sóng biển hoàng hôn kết hợp mưa biển 60fps đập khung chat."
     }
   ],
   "project": "N.E.X.U.S. // Universal"
