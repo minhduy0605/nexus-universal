@@ -88,7 +88,8 @@ try { window.postMessage({ type: "EV_HUB_PING" }, location.origin); } catch {}
 async function loadSpec(item) {
   if (specCache.has(item.id)) return specCache.get(item.id);
   if (item.isCustom && item.spec) { specCache.set(item.id, item.spec); return item.spec; }
-  const path = item.file.startsWith("./") ? item.file : "./" + item.file;
+  const rawFile = item.file || `themes/${item.id}.json`;
+  const path = rawFile.startsWith("./") ? rawFile : "./" + rawFile;
   let spec;
   if (/\.json(\?.*)?$/i.test(path)) {
     const res = await fetch(path);

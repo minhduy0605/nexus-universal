@@ -1,5 +1,5 @@
 {
-  "version": "1.9.1",
+  "version": "1.9.3",
   "hubUrl": "https://minhduy0605.github.io/nexus-universal/",
   "rendererUrl": "https://minhduy0605.github.io/ev-universal-ai-hud/renderer.html",
   "userscriptUrl": "https://raw.githubusercontent.com/minhduy0605/ev-universal-ai-hud/main/ev_universal_ai_hud.user.js",
@@ -311,7 +311,8 @@
       "accentColor": "#facc15",
       "accentRgb": "250, 204, 21",
       "secondaryColor": "#38bdf8",
-      "description": "Ngọn hải đăng trên mỏm đá tảng quét luồng đèn pha rực sáng qua bầu trời đêm sao, sóng biển lấp lánh và tàu chạy ngoài chân trời."
+      "description": "Ngọn hải đăng trên mỏm đá tảng quét luồng đèn pha rực sáng qua bầu trời đêm sao, sóng biển lấp lánh và tàu chạy ngoài chân trời.",
+      "file": "themes/LIGHTHOUSE-NIGHT.json"
     },
     {
       "id": "AUTUMN-MAPLE",

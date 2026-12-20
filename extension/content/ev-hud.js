@@ -396,8 +396,8 @@
       ${p}.ev-prompt-dock.ev-prompt-dock {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.25px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.62)) !important;
         border-radius: 28px !important;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.18), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)), inset 0 -1px 0 rgba(var(--ev-accent-rgb, 0, 229, 255), 0.18) !important;
@@ -411,8 +411,8 @@
       ${p}.ev-user-bubble.ev-user-bubble {
         background: linear-gradient(135deg, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 0%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 55%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.25px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.62)) !important;
         border-radius: 28px !important;
         box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24), 0 0 16px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.16), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)), inset 0 -1px 0 rgba(var(--ev-accent-rgb, 0, 229, 255), 0.14) !important;
@@ -565,8 +565,8 @@
       html.ev-hud-on .cdk-overlay-container [role="menu"],
       html.ev-hud-on .cdk-overlay-container [role="listbox"],
       html.ev-hud-on .cdk-overlay-container [role="dialog"] {
-        backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 12px)) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 12px)) saturate(140%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border-radius: 18px !important;
       }
       html.ev-hud-on .ev-glass-pill.ev-glass-pill,
@@ -653,8 +653,8 @@
       html.ev-hud-on input-area-v2 .input-area-container.input-area-container {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.25px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.62)) !important;
         border-radius: 28px !important;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.18) !important;
@@ -694,8 +694,8 @@
       html.ev-hud-on [data-ev-dock="1"] {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.25px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.62)) !important;
         border-radius: 28px !important;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.18), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)) !important;
@@ -709,8 +709,8 @@
       html.ev-hud-on:not(.ev-no-glass) [data-ev-glass="1"][data-ev-glass="1"] {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.15px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.58)) !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 0 10px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.12) !important;
       }
@@ -723,15 +723,15 @@
         border-radius: 999px !important;
       }
       html.ev-hud-on:not(.ev-no-glass) [data-ev-popup="1"] {
-        backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 12px)) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 12px)) saturate(140%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border-radius: 18px !important;
       }
       html.ev-hud-on:not(.ev-no-code-glass) [data-ev-code-shell="1"] {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.15px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.58)) !important;
         border-radius: 18px !important;
         box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24), 0 0 14px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.12) !important;
@@ -769,24 +769,24 @@
       html.ev-hud-on.ev-site-claude nav [aria-current="page"] {
         background: rgba(var(--ev-accent-rgb, 0, 229, 255), 0.12) !important;
         background-color: rgba(var(--ev-accent-rgb, 0, 229, 255), 0.12) !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1px solid rgba(var(--ev-accent-rgb, 0, 229, 255), 0.50) !important;
         border-radius: 10px !important;
       }
       html.ev-hud-on.ev-site-claude:not(.ev-no-glass) [data-ev-claude-glass="1"] {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 55%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.58)) !important;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)) !important;
       }
       html.ev-hud-on.ev-site-claude:not(.ev-no-code-glass) [data-ev-claude-code="1"] {
         background: rgba(var(--ev-glass-base-rgb, 8, 12, 22), max(var(--ev-glass-bg-a, 0), 0.24)) !important;
         background-color: rgba(var(--ev-glass-base-rgb, 8, 12, 22), max(var(--ev-glass-bg-a, 0), 0.24)) !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(125%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(125%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 10px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 10px)) !important;
         border: 1px solid rgba(var(--ev-accent-rgb, 0, 229, 255), 0.36) !important;
         border-radius: 12px !important;
       }
@@ -858,7 +858,7 @@
       }
       html.ev-hud-on #ev-bg-stage { display: block; }
       #ev-bg-canvas, #ev-bg-video { filter: blur(var(--ev-bg-blur, 0px)); transform: scale(var(--ev-bg-scale, 1)); transition: filter 0.22s ease, transform 0.22s ease; }
-      #ev-bg-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+      #ev-bg-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; transform: translateZ(0); will-change: transform; contain: strict; }
       #ev-bg-video-wrap { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; display: none; }
       #ev-bg-video { width: 100%; height: 100%; object-fit: cover; display: block; }
       #ev-bg-dim-veil { position: absolute; inset: 0; pointer-events: none; }
@@ -873,10 +873,11 @@
       #ev-sidebar-frost {
         position: fixed; top: 0; left: 0; bottom: 0; width: 0px; pointer-events: none; z-index: 0; opacity: 0;
         background: rgba(8, 11, 18, var(--ev-sidebar-tint, 0.28));
-        backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(165%);
-        -webkit-backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(165%);
+        backdrop-filter: blur(min(var(--ev-sidebar-blur, 10px), 16px));
+        -webkit-backdrop-filter: blur(min(var(--ev-sidebar-blur, 10px), 16px));
         border-right: 1px solid rgba(255, 255, 255, 0.08);
-        transition: width 0.16s ease, opacity 0.2s ease, backdrop-filter 0.16s ease, background 0.16s ease;
+        transform: translateZ(0); contain: layout style paint;
+        transition: width 0.16s ease, opacity 0.18s ease;
       }
       html.ev-hud-on #ev-sidebar-frost.show { opacity: 1; }
 
@@ -907,7 +908,7 @@
         background: transparent !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important;
       }
       html.ev-hud-on chat-app { position: relative; z-index: 1; }
-      /* Sidebar blur handled by dedicated GPU-composited #ev-sidebar-frost layer (v1.9.1) */
+      /* Sidebar blur handled by dedicated GPU-composited #ev-sidebar-frost layer (v1.9.3) */
       html.ev-hud-on, html.ev-hud-on body, html.ev-hud-on chat-app {
         font-family: "Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
       }
@@ -956,8 +957,8 @@
       html.ev-hud-on fieldset.input-area:not(.ev-glass-clear):not(:has(.ev-prompt-dock)) {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 52%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: transparent !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(135%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1.25px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.62)) !important;
         border-radius: 28px !important;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(var(--ev-accent-rgb, 0, 229, 255), 0.18), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)) !important;
@@ -998,8 +999,8 @@
       html.ev-hud-on [role="complementary"] {
         background: rgba(8, 12, 22, 0.76) !important;
         background-image: none !important;
-        backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 10px)) saturate(125%) !important;
-        -webkit-backdrop-filter: blur(max(var(--ev-glass-blur, 8px), 10px)) saturate(125%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 10px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 10px)) !important;
         border: 1px solid rgba(var(--ev-accent-rgb, 0, 229, 255), 0.32) !important;
         border-left: 1.5px solid rgba(var(--ev-accent-rgb, 0, 229, 255), 0.56) !important;
         border-radius: 16px !important;
@@ -1051,8 +1052,8 @@
       html.ev-hud-on.ev-site-chatgpt:not(.ev-no-glass) [data-ev-chatgpt-glass="1"] {
         background: linear-gradient(135deg, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) 0%, rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-tint-a, 0)) 55%, rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a2, 0)) 100%) !important;
         background-color: rgba(var(--ev-glass-base-rgb, 8, 12, 22), var(--ev-glass-bg-a, 0)) !important;
-        backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-glass-blur, 8px)) saturate(130%) !important;
+        backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
+        -webkit-backdrop-filter: blur(min(var(--ev-glass-blur, 8px), 12px)) !important;
         border: 1px solid rgba(var(--ev-accent-rgb, 0, 229, 255), var(--ev-glass-border-a, 0.58)) !important;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, var(--ev-glass-spec-a, 0.28)) !important;
       }
@@ -1432,7 +1433,7 @@ function drawCoverImage(ctx, img, W, H, t = 0, px = 0, py = 0, opts = {}) {
 
     function syncSize() {
       if (s.unmounted) return;
-      const scale = 0.65;
+      const scale = 0.56;
       s.W = Math.max(1, Math.round((window.innerWidth || 1280) * scale));
       s.H = Math.max(1, Math.round((window.innerHeight || 720) * scale));
       if (canvas.width !== s.W) canvas.width = s.W;
@@ -7079,15 +7080,45 @@ function drawCoverImage(ctx, img, W, H, t = 0, px = 0, py = 0, opts = {}) {
     btnMuteVideo.textContent = v === 0 ? "🔇 Tắt" : "🔊 Bật";
   }
 
-  function onIntroEnded() { if (state.stage === "video" && !state.videoFading) freezeVideoAndBoot(); }
+  let introFadeRaf = null;
+  function stopIntroFadeRaf() {
+    if (introFadeRaf !== null) { cancelAnimationFrame(introFadeRaf); introFadeRaf = null; }
+  }
+  function tickIntroAudioFade() {
+    introFadeRaf = null;
+    if (state.stage !== "video" || state.videoFading) return;
+    const d = introVideo.duration;
+    if (!Number.isFinite(d) || d <= 0.6) return;
+    const rem = d - introVideo.currentTime;
+    if (rem <= 0.15) {
+      try { introVideo.volume = 0; } catch {}
+      freezeVideoAndBoot();
+      return;
+    }
+    const fadeDur = Math.min(3.0, Math.max(0.8, d * 0.25));
+    const ratio = clampNum((rem - 0.15) / Math.max(0.1, fadeDur - 0.15), 0, 1, 0);
+    const baseVol = clampNum(state.introVol, 0, 100, 80) / 100;
+    if (baseVol > 0 && !introVideo.muted) {
+      try { introVideo.volume = baseVol * ratio * ratio; } catch {}
+    }
+    introFadeRaf = requestAnimationFrame(tickIntroAudioFade);
+  }
+  function onIntroEnded() { stopIntroFadeRaf(); if (state.stage === "video" && !state.videoFading) freezeVideoAndBoot(); }
   function onIntroTimeUpdate() {
     if (state.stage !== "video" || state.videoFading) return;
     const d = introVideo.duration;
-    if (Number.isFinite(d) && d > 0.6 && introVideo.currentTime >= d - 0.15) freezeVideoAndBoot();
+    if (!Number.isFinite(d) || d <= 0.6) return;
+    const rem = d - introVideo.currentTime;
+    if (rem <= 0.15) { stopIntroFadeRaf(); freezeVideoAndBoot(); return; }
+    const fadeDur = Math.min(3.0, Math.max(0.8, d * 0.25));
+    if (rem <= fadeDur + 0.15 && introFadeRaf === null) {
+      introFadeRaf = requestAnimationFrame(tickIntroAudioFade);
+    }
   }
-  function onIntroError() { if (state.stage === "video") { stopIntroHard(); showStage("boot"); } }
-  function onIntroPlay() { if (state.stage !== "video") { try { introVideo.pause(); introVideo.muted = true; introVideo.volume = 0; } catch {} } }
+  function onIntroError() { stopIntroFadeRaf(); if (state.stage === "video") { stopIntroHard(); showStage("boot"); } }
+  function onIntroPlay() { if (state.stage !== "video") { stopIntroFadeRaf(); try { introVideo.pause(); introVideo.muted = true; introVideo.volume = 0; } catch {} } }
   function detachIntroListeners() {
+    stopIntroFadeRaf();
     introVideo.removeEventListener("ended", onIntroEnded);
     introVideo.removeEventListener("timeupdate", onIntroTimeUpdate);
     introVideo.removeEventListener("error", onIntroError);
