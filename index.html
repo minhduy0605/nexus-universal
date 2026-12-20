@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090d'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='6.5' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Cpath d='M10 22V10l12 12V10' fill='none' stroke='%2338bdf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>N.E.X.U.S. // Kho Nền Động 144Hz cho Gemini, Claude & ChatGPT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +34,7 @@
       <a href="#top" class="brand">
         <span class="brand-badge" aria-hidden="true">N</span>
         <span class="brand-name">N.E.X.U.S.</span>
-        <span class="brand-ver">v1.9</span>
+        <span class="brand-ver">v1.9.1</span>
       </a>
 
       <div class="topbar-right">
@@ -41,6 +42,10 @@
           <span class="bridge-dot" aria-hidden="true"></span>
           <span id="hub-bridge-text">Sẵn sàng kết nối HUD</span>
         </span>
+        <button type="button" id="open-studio-btn" class="btn-studio">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Tự tạo nền</span>
+        </button>
         <a class="btn-download" href="./downloads/nexus-universal-extension-v1.zip" download>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Tải Extension</span>
@@ -73,6 +78,7 @@
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="chill">Đô thị &amp; Đời sống <span class="cat-cnt" data-cnt="chill">8</span></button>
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cosmic">Vũ trụ &amp; Khoa học <span class="cat-cnt" data-cnt="cosmic">5</span></button>
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="spider">Spider-Verse <span class="cat-cnt" data-cnt="spider">17</span></button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="custom">Của tôi <span class="cat-cnt" data-cnt="custom">0</span></button>
       </div>
 
       <div class="search-wrap">
@@ -110,6 +116,80 @@
   </div>
 
   <!-- Toast Notification -->
+    <!-- Custom Theme Studio Modal -->
+  <div id="studio-modal" class="studio-modal" hidden role="dialog" aria-modal="true" aria-labelledby="studio-title">
+    <div class="studio-card">
+      <div class="studio-head">
+        <div>
+          <span class="studio-kicker">WEB HUB STUDIO</span>
+          <h2 id="studio-title">Tự tạo hoặc nạp nền tùy chỉnh</h2>
+        </div>
+        <button type="button" id="studio-close-btn" class="btn-modal-close" aria-label="Đóng Studio">&times;</button>
+      </div>
+      <div class="studio-tabs">
+        <button type="button" class="studio-tab active" data-stab="form">Tạo nhanh bằng Form</button>
+        <button type="button" class="studio-tab" data-stab="json">Nhập / Xuất JSON</button>
+      </div>
+      <div class="studio-body">
+        <div class="studio-preview-col">
+          <div class="studio-canvas-wrap">
+            <canvas id="studio-canvas" width="420" height="240"></canvas>
+            <span class="studio-live-badge">144Hz Live Preview</span>
+          </div>
+          <p class="studio-hint">Nền tự tạo sẽ lưu cục bộ trong mục <strong>Của tôi</strong> và có thể gửi trực tiếp sang HUD chỉ với 1 bấm.</p>
+        </div>
+        <div class="studio-form-col">
+          <div id="studio-pane-form" class="studio-pane active">
+            <div class="field-row">
+              <label class="field-label">Tên nền
+                <input id="st-name" type="text" value="Neon Horizon" maxlength="40" />
+              </label>
+              <label class="field-label">Mã ID
+                <input id="st-id" type="text" value="MY-NEON-HORIZON" maxlength="36" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field-label">Màu chủ đạo
+                <div class="color-row">
+                  <input id="st-color" type="color" value="#38bdf8" />
+                  <input id="st-hex" type="text" value="#38bdf8" maxlength="9" />
+                </div>
+              </label>
+              <label class="field-label">Kiểu hiệu ứng
+                <select id="st-preset">
+                  <option value="web">Lưới tơ 3D điện tử</option>
+                  <option value="rain">Mưa đêm Neon</option>
+                  <option value="petals">Cánh hoa rơi 3D</option>
+                  <option value="fireflies">Đom đóm phát sáng</option>
+                  <option value="portal">Cổng năng lượng</option>
+                  <option value="lightning">Tia sét điện áp</option>
+                  <option value="stars">Bầu trời sao vũ trụ</option>
+                  <option value="waves">Sóng Lofi tối giản</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-label">Mô tả ngắn
+              <input id="st-desc" type="text" value="Nền tùy chỉnh tạo trực tiếp từ N.E.X.U.S. Web Hub Studio." maxlength="120" />
+            </label>
+          </div>
+          <div id="studio-pane-json" class="studio-pane">
+            <label class="field-label">Dán hoặc chỉnh sửa JSON nền
+              <textarea id="st-json" rows="9" spellcheck="false"></textarea>
+            </label>
+            <div class="json-actions">
+              <button type="button" id="st-apply-json" class="btn-secondary-sm">Áp dụng JSON vào xem thử</button>
+              <button type="button" id="st-copy-json" class="btn-secondary-sm">Copy JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="studio-foot">
+        <button type="button" id="st-save-btn" class="btn-studio-secondary">Lưu vào Của tôi</button>
+        <button type="button" id="st-push-btn" class="btn-studio-primary">Lưu &amp; Gửi sang HUD</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./app.js"></script>

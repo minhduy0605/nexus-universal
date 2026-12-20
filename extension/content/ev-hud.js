@@ -870,6 +870,15 @@
         transition: opacity 0.24s ease, left 0.18s ease;
       }
       html.ev-hud-on #ev-energy-seam.show { opacity: 1; }
+      #ev-sidebar-frost {
+        position: fixed; top: 0; left: 0; bottom: 0; width: 0px; pointer-events: none; z-index: 0; opacity: 0;
+        background: rgba(8, 11, 18, var(--ev-sidebar-tint, 0.28));
+        backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(165%);
+        -webkit-backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(165%);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        transition: width 0.16s ease, opacity 0.2s ease, backdrop-filter 0.16s ease, background 0.16s ease;
+      }
+      html.ev-hud-on #ev-sidebar-frost.show { opacity: 1; }
 
       /* 100% Transparent Main Shell & Left Sidebar */
       html.ev-hud-on, html.ev-hud-on body, html.ev-hud-on chat-app, html.ev-hud-on .bard-app,
@@ -898,18 +907,7 @@
         background: transparent !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important;
       }
       html.ev-hud-on chat-app { position: relative; z-index: 1; }
-      /* Authoritative Apple Frosted Sidebar Blur (v1.9.0 — never overridden) */
-      html.ev-hud-on bard-sidenav,
-      html.ev-hud-on mat-sidenav,
-      html.ev-hud-on side-navigation-v2,
-      html.ev-hud-on.ev-site-universal aside,
-      html.ev-hud-on.ev-site-universal nav[aria-label] {
-        background: rgba(8, 11, 18, var(--ev-sidebar-tint, 0.24)) !important;
-        background-color: rgba(8, 11, 18, var(--ev-sidebar-tint, 0.24)) !important;
-        backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(155%) !important;
-        -webkit-backdrop-filter: blur(var(--ev-sidebar-blur, 10px)) saturate(155%) !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-      }
+      /* Sidebar blur handled by dedicated GPU-composited #ev-sidebar-frost layer (v1.9.1) */
       html.ev-hud-on, html.ev-hud-on body, html.ev-hud-on chat-app {
         font-family: "Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
       }
@@ -1016,7 +1014,7 @@
         --background: transparent !important; --surface-base: transparent !important;
       }
       html.ev-hud-on.ev-site-universal body { background: transparent !important; background-color: transparent !important; }
-      html.ev-hud-on.ev-site-universal body > div:not(#ev-spidey-root):not(#ev-bg-stage):not(#ev-energy-seam):not([data-radix-popper-content-wrapper]):not([data-floating-ui-portal]):not([role="dialog"]),
+      html.ev-hud-on.ev-site-universal body > div:not(#ev-spidey-root):not(#ev-bg-stage):not(#ev-energy-seam):not(#ev-sidebar-frost):not([data-radix-popper-content-wrapper]):not([data-floating-ui-portal]):not([role="dialog"]),
       html.ev-hud-on.ev-site-universal #__next, html.ev-hud-on.ev-site-universal #root,
       html.ev-hud-on.ev-site-universal #app, html.ev-hud-on.ev-site-universal main { position: relative; z-index: 1; }
       html.ev-hud-on.ev-site-universal #__next, html.ev-hud-on.ev-site-universal #root,
@@ -1210,7 +1208,8 @@
   bgStage.append(bgCanvas, bgVideoWrap);
 
   const energySeamEl = el("div", { id: "ev-energy-seam", "aria-hidden": "true" });
-  (document.body || document.documentElement).prepend(bgStage);
+  const sidebarFrostEl = el("div", { id: "ev-sidebar-frost", "aria-hidden": "true" });
+  (document.body || document.documentElement).prepend(bgStage, sidebarFrostEl);
   (document.body || document.documentElement).appendChild(energySeamEl);
 
   let activeCanvasUnmount = null;
@@ -5164,10 +5163,14 @@ function drawCoverImage(ctx, img, W, H, t = 0, px = 0, py = 0, opts = {}) {
       }
     }
     if (seamX !== null && seamX < vw * 0.45) {
-      energySeamEl.style.left = Math.round(seamX) + "px";
+      const wPx = Math.round(seamX) + "px";
+      energySeamEl.style.left = wPx;
       energySeamEl.classList.add("show");
+      sidebarFrostEl.style.width = wPx;
+      sidebarFrostEl.classList.toggle("show", state.sidebarBlur > 0);
     } else {
       energySeamEl.classList.remove("show");
+      sidebarFrostEl.classList.remove("show");
     }
   }
 
@@ -6700,7 +6703,12 @@ function drawCoverImage(ctx, img, W, H, t = 0, px = 0, py = 0, opts = {}) {
       );
       if (eff) document.documentElement.classList.add("ev-dock-" + eff);
     }
-    if (!active) energySeamEl.classList.remove("show");
+    if (!active) {
+      energySeamEl.classList.remove("show");
+      sidebarFrostEl.classList.remove("show");
+    } else {
+      sidebarFrostEl.classList.toggle("show", state.sidebarBlur > 0 && energySeamEl.classList.contains("show"));
+    }
   }
 
   function updateFabLabel() {
